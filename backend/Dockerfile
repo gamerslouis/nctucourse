@@ -6,20 +6,22 @@ USER app
 WORKDIR /home/app
 
 FROM base AS builder
-# Install packages
-COPY requirements.txt /requirements.txt
-RUN pip install --user -r /requirements.txt
+COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+# Install packages into /home/app/.venv
+COPY pyproject.toml uv.lock /home/app/
+RUN uv sync --frozen --no-dev --no-install-project
 
 FROM base
 
 # update PATH environment variable
-ENV PATH=/home/app/.local/bin:$PATH
+ENV PATH=/home/app/.venv/bin:$PATH
 ENV PYTHONUNBUFFERED=1
 ENV PRODUCTION_ENV=1
 ENV DJANGO_SETTINGS_MODULE=nctucourse.settings.production
 
 # copy only the dependencies installation from the 1st stage image
-COPY --from=builder /home/app/.local /home/app/.local
+COPY --from=builder /home/app/.venv /home/app/.venv
 COPY . /home/app/
 WORKDIR /home/app
 
