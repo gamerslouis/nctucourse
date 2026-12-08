@@ -11,7 +11,7 @@
 - [ ] 自動化部署腳本優化
 
 ## Setup development environment
-Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.9 is installed automatically by uv)
+Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installed automatically by uv, see `backend/.python-version`)
 
 1. clone project
     ```
