@@ -1,4 +1,4 @@
-FROM python:3.9-alpine AS base
+FROM python:3.13-alpine AS base
 
 # Add user app
 RUN adduser -s /bin/sh -h /home/app -u 1000 -D app
