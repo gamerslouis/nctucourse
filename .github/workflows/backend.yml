@@ -2,6 +2,7 @@ name: Backend
 
 on:
   push:
+    branches: [master]
     paths:
       - 'backend/**'
       - '.github/workflows/backend.yml'
@@ -61,8 +62,8 @@ jobs:
 
   check-deploy:
     runs-on: ubuntu-latest
-    # Non-fatal: reports pre-existing warnings (HSTS, SSL redirect, secure cookies, DRF W001).
-    continue-on-error: true
+    # Warnings (HSTS, SSL redirect, secure cookies, DRF W001) are reported but do not fail;
+    # errors (e.g. CSRF_TRUSTED_ORIGINS without scheme) exit non-zero and fail the job.
     defaults:
       run:
         working-directory: backend
