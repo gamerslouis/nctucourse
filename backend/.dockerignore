@@ -120,3 +120,5 @@ crawler/storage
 # e2e-only settings (used from source by the Playwright harness, never in the image)
 nctucourse/settings/e2e.py
 nctucourse/settings/e2e_urls.py
+tests/
+.pytest_cache/

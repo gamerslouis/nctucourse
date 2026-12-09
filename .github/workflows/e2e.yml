@@ -45,7 +45,6 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
         with:
-          python-version-file: backend/.python-version
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
 
