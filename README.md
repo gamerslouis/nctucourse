@@ -11,7 +11,7 @@
 - [ ] 自動化部署腳本優化
 
 ## Setup development environment
-Require nodejs v16 and python3
+Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installed automatically by uv, see `backend/.python-version`)
 
 1. clone project
     ```
@@ -28,10 +28,8 @@ Require nodejs v16 and python3
 3. install backend dependencies
     ```
     cd nctucourse/backend
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install -r requirements.txt
-    python3 manage.py migrate
+    uv sync
+    uv run python manage.py migrate
     ```
 
 4. setup nycu oauth
@@ -56,14 +54,13 @@ Require nodejs v16 and python3
    ```
    ```
    cd nctucourse/backend
-   source venv/bin/activate
-   python3 manage.py runserver
+   uv run python manage.py runserver
    ```
 
 6. Start crawler to collect course data
    ```
    cd nctucourse/backend
-   source venv/bin/activate
+   uv sync
    cd ../crawler
-   python3 main.py -s 1102 -t course
+   uv run --project ../backend python main.py -s 1102 -t course
    ```
