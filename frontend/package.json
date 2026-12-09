@@ -9,7 +9,7 @@
     "@material-ui/styles": "^4.11.4",
     "axios": "^1.22.0",
     "axios-hooks": "^5.1.1",
-    "clsx": "^1.1.1",
+    "clsx": "^2.1.1",
     "html2canvas": "^1.4.1",
     "lodash": "^4.18.1",
     "notistack": "^1.0.0",
