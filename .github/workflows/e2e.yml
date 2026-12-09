@@ -30,9 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # One Node for everything. The Playwright runner needs Node >= 20; CRA 3 (webpack 4) works on
-      # it too, but needs --openssl-legacy-provider, which e2e/harness/env.mjs adds automatically.
-      # When the frontend moves to Vite/pnpm only the "Install frontend" step and E2E_FRONTEND_CMD change.
+      # One Node for everything (Vite 8 / Vitest 5 need Node >= 22.12, the Playwright runner >= 20).
       # pnpm must be installed before setup-node, which calls `pnpm store path` for the cache
       - uses: pnpm/action-setup@v4
         with:
@@ -42,7 +40,9 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: e2e/pnpm-lock.yaml
+          cache-dependency-path: |
+            e2e/pnpm-lock.yaml
+            frontend/pnpm-lock.yaml
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -53,9 +53,9 @@ jobs:
         working-directory: backend
         run: uv sync --frozen
 
-      - name: Install frontend (yarn - current toolchain)
+      - name: Install frontend
         working-directory: frontend
-        run: yarn install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Install e2e dependencies
         working-directory: e2e
@@ -67,7 +67,7 @@ jobs:
 
       - name: Run e2e suite
         working-directory: e2e
-        # E2E_FRONTEND_CMD defaults to `yarn start` in ../frontend; override for other toolchains
+        # E2E_FRONTEND_CMD defaults to the Vite dev server in ../frontend
         run: pnpm test
 
       - name: Upload Playwright report

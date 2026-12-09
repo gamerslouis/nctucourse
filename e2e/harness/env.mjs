@@ -33,7 +33,11 @@ export const resultFile =
   process.env.E2E_RESULT_FILE || path.join(courseDataDir, `result-${semester}.json`);
 
 // Commands. Anything here can be replaced wholesale from the environment.
-export const frontendCmd = process.env.E2E_FRONTEND_CMD || 'yarn start';
+// Default: the Vite dev server (pnpm) bound to the host/port of E2E_BASE_URL. For the production
+// bundle use e.g. E2E_FRONTEND_CMD="pnpm build && pnpm exec vite preview --config ../e2e/harness/preview.config.mjs"
+// (see README, "Against the production build").
+export const frontendCmd = process.env.E2E_FRONTEND_CMD ||
+  `pnpm exec vite --host ${new URL(baseURL).hostname} --port ${portOf(baseURL)} --strictPort`;
 // Prefix used to run manage.py (migrate/shell/updatesem).
 export const pythonCmd = process.env.E2E_PYTHON_CMD || 'uv run python';
 // Full command for the Django dev server; {port} is substituted.
@@ -45,20 +49,10 @@ export const dbPath =
 
 export const reuseServers = process.env.E2E_REUSE_SERVERS === '1';
 
-// Environment given to the frontend dev server command.
-// CRA 3 (webpack 4) needs the legacy OpenSSL provider on Node >= 17 and CI=true so the dev
-// server does not exit when stdin is closed. Both are harmless for other toolchains.
-const nodeMajor = Number(process.versions.node.split('.')[0]);
+// Environment given to the frontend command. VITE_HOST is where the app finds the API in dev
+// (src/Util/dev.js). The preview config reads E2E_API_URL / E2E_FRONTEND_PORT from here too.
 export const frontendEnv = {
-  BROWSER: 'none',
-  CI: 'true',
-  HOST: new URL(baseURL).hostname,
-  PORT: String(frontendPort),
-  NODE_OPTIONS: [process.env.NODE_OPTIONS, nodeMajor >= 17 ? '--openssl-legacy-provider' : '']
-    .filter(Boolean).join(' '),
-  // Where the app finds the API. CRA reads REACT_APP_HOST; Vite-style setups may read
-  // VITE_API_URL / VITE_API_HOST (or whatever E2E_FRONTEND_CMD's toolchain expects).
-  REACT_APP_HOST: apiURL,
-  VITE_API_URL: apiURL,
-  VITE_API_HOST: apiURL,
+  VITE_HOST: apiURL,
+  E2E_API_URL: apiURL,
+  E2E_FRONTEND_PORT: String(frontendPort),
 };
