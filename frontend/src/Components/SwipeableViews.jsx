@@ -1,4 +1,4 @@
-import React, { Children, useRef, useState } from 'react'
+import React, { Children, useEffect, useRef, useState } from 'react'
 
 // Minimal in-repo replacement for react-swipeable-views (unmaintained, React 18 incompatible).
 // Same DOM shape: root > flex container (translated) > one wrapper per slide.
@@ -8,24 +8,36 @@ import React, { Children, useRef, useState } from 'react'
 // animating; only the release of a touch gesture animates.
 const LOCK_PX = 5          // movement needed before deciding horizontal vs vertical
 const SWIPE_RATIO = 0.3    // fraction of the width that commits a swipe
-const FLICK_SPEED = 0.3    // px/ms that commits a swipe regardless of distance
+const FLICK_SPEED = 0.3    // px/ms that commits a swipe regardless of distance...
+const FLICK_MIN_PX = 20    // ...as long as the finger travelled at least this far (ignores tap jitter)
 const RESISTANCE = 3       // overscroll damping at the first/last slide
+
+// True when the touch began inside a nested element that scrolls horizontally on its own.
+const startsInHorizontalScroller = (node, root) => {
+    for (; node && node !== root; node = node.parentElement) {
+        if (node.scrollWidth > node.clientWidth && /auto|scroll/.test(getComputedStyle(node).overflowX)) return true
+    }
+    return false
+}
 
 const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
     const rootRef = useRef(null)
     const gesture = useRef(null)
     const [dragX, setDragX] = useState(null) // px offset while a horizontal drag is in progress
-    const [animated, setAnimated] = useState(false)
-    const [shownIndex, setShownIndex] = useState(index)
-    const swipeCommitted = useRef(false)
-    if (shownIndex !== index) {
-        // derived state: animate an index change only when it follows a committed swipe
-        setShownIndex(index)
-        setAnimated(swipeCommitted.current)
-        swipeCommitted.current = false
-    }
+    // Slide index the last touch gesture settled on; the track only animates while `index` equals it, so a plain
+    // change of the `index` prop (tab click) never animates.
+    const [animateTo, setAnimateTo] = useState(null)
+    const animated = animateTo === index
+    useEffect(() => {
+        if (animateTo !== null && animateTo !== index) setAnimateTo(null)
+    }, [animateTo, index])
     const slides = Children.toArray(children)
     const last = slides.length - 1
+
+    const cancel = () => {
+        if (gesture.current?.locked) setAnimateTo(index)
+        reset()
+    }
 
     const reset = () => {
         gesture.current = null
@@ -33,6 +45,10 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
     }
 
     const handleTouchStart = e => {
+        if (e.touches.length > 1 || startsInHorizontalScroller(e.target, rootRef.current)) {
+            gesture.current = null
+            return
+        }
         const t = e.touches[0]
         gesture.current = { x: t.clientX, y: t.clientY, time: Date.now(), locked: null, dx: 0, lastTime: 0 }
     }
@@ -59,14 +75,16 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
         if (g && g.locked) {
             const width = rootRef.current.offsetWidth
             const speed = Math.abs(g.dx) / Math.max(g.lastTime - g.time, 1)
-            if (Math.abs(g.dx) > width * SWIPE_RATIO || speed > FLICK_SPEED) {
+            if (Math.abs(g.dx) > width * SWIPE_RATIO || (speed > FLICK_SPEED && Math.abs(g.dx) > FLICK_MIN_PX)) {
                 const next = index + (g.dx < 0 ? 1 : -1)
                 if (next >= 0 && next <= last) {
-                    swipeCommitted.current = true
+                    setAnimateTo(next)
                     onChangeIndex?.(next, index)
+                    reset()
+                    return
                 }
             }
-            setAnimated(true) // snap back or settle with a transition
+            setAnimateTo(index) // snap back with a transition
         }
         reset()
     }
@@ -80,7 +98,7 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
-            onTouchCancel={reset}
+            onTouchCancel={cancel}
         >
             <div
                 style={{

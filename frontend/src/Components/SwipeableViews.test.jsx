@@ -67,6 +67,24 @@ describe('SwipeableViews', () => {
     expect(onChangeIndex).toHaveBeenCalledWith(1, 0);
   });
 
+  it('ignores tap jitter even when it is fast', () => {
+    const { root, onChangeIndex } = setup({ index: 0 });
+    swipe(root, -6, { ms: 10 });
+    expect(onChangeIndex).not.toHaveBeenCalled();
+  });
+
+  it('ignores a swipe that starts inside a horizontally scrolling child', () => {
+    const { container, root, onChangeIndex } = setup({ index: 0 });
+    const inner = container.querySelector('div > div > div > div');
+    Object.defineProperty(inner, 'scrollWidth', { value: 900 });
+    Object.defineProperty(inner, 'clientWidth', { value: 300 });
+    inner.style.overflowX = 'auto';
+    fireEvent.touchStart(inner, { touches: [{ clientX: 200, clientY: 100 }] });
+    fireEvent.touchMove(root, { touches: [{ clientX: 0, clientY: 100 }] });
+    fireEvent.touchEnd(root);
+    expect(onChangeIndex).not.toHaveBeenCalled();
+  });
+
   it('ignores a short slow drag, and snaps back', () => {
     const { root, onChangeIndex, track } = setup({ index: 0 });
     swipe(root, -40);
