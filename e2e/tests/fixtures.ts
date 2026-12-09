@@ -63,10 +63,10 @@ export async function routeToAnonymousApi(page: Page) {
 export async function captureGoogleBegin(page: Page) {
   const methods: string[] = [];
   const bodies: (string | null)[] = [];
-  await page.route('**/api/login/google-oauth2*', (route) => {
+  await page.route(/\/api\/login\/google-oauth2\/?(\?.*)?$/, (route) => {
     methods.push(route.request().method());
     bodies.push(route.request().postData());
     return route.abort();
   });
-  return Object.assign(methods, { bodies });
+  return { methods, bodies };
 }

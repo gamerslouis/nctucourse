@@ -1,7 +1,7 @@
 import React from 'react'
 import { withStyles } from '@material-ui/core/styles'
 import { Card, Container, Divider, Hidden, TextField, Typography, Button } from '@material-ui/core';
-import GoogleButton from '../Components/GoogleLoginButton'
+import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
 import { setNickname } from '../Redux/Actions'
 import { Check, Edit } from '@material-ui/icons';
@@ -85,7 +85,7 @@ class Profile extends React.PureComponent {
                                         <Typography style={{ height: '28px' }} align="center">{user.social[0].uid}</Typography>
                                         <Button onClick={() => disconnect(user.social[0].id)} variant="contained">解除綁定</Button>
                                     </>
-                                    : <GoogleButton>綁定Google帳號</GoogleButton>
+                                    : <GoogleLoginButton>綁定Google帳號</GoogleLoginButton>
                             }
                         </div>
                     </Hidden>
@@ -107,7 +107,7 @@ class Profile extends React.PureComponent {
                                             <Typography style={{ height: '40px', lineHeight: '40px', verticalAlign: 'center' }}>Google 信箱：&nbsp;&nbsp;&nbsp;&nbsp;{user.social[0].uid}</Typography>
                                             <Button onClick={() => disconnect(user.social[0].id)} variant="contained">解除綁定</Button>
                                         </>
-                                        : <GoogleButton>綁定Google帳號</GoogleButton>
+                                        : <GoogleLoginButton>綁定Google帳號</GoogleLoginButton>
                                 }
                             </div>
                         </div>

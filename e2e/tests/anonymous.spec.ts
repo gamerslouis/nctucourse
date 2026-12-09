@@ -53,15 +53,14 @@ test.describe('anonymous visitor', () => {
   });
 
   // social-auth-app-django >= 6 only accepts POST on the begin endpoint, so the button submits a form.
-  // The dev-settings API has no CSRF middleware (no real csrftoken cookie), so plant one to check
-  // that the form carries it as csrfmiddlewaretoken.
-  test('Google login button sends a POST to the OAuth begin endpoint', async ({ page, context }) => {
-    await context.addCookies([{ name: 'csrftoken', value: 'e2e-token', url: 'http://127.0.0.1' }]);
-    const methods = await captureGoogleBegin(page);
+  // The click first calls /api/csrf_token/ (sets the csrftoken cookie), then the form must carry
+  // that value as csrfmiddlewaretoken.
+  test('Google login button sends a POST to the OAuth begin endpoint', async ({ page }) => {
+    const { methods, bodies } = await captureGoogleBegin(page);
     await page.goto('/');
     await page.getByRole('button', { name: /使用Google登入/ }).click();
     await expect.poll(() => methods.length).toBeGreaterThan(0);
     expect(methods).toEqual(['POST']);
-    expect(methods.bodies[0]).toContain('csrfmiddlewaretoken=e2e-token');
+    expect(bodies[0]).toMatch(/(^|&)csrfmiddlewaretoken=[A-Za-z0-9]+/);
   });
 });

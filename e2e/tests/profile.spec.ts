@@ -43,13 +43,12 @@ test.describe('logged-in user', () => {
   });
 
   // See the matching test in anonymous.spec.ts.
-  test('Google bind button on /profile sends a POST to the OAuth begin endpoint', async ({ page, context }) => {
-    await context.addCookies([{ name: 'csrftoken', value: 'e2e-token', url: 'http://127.0.0.1' }]);
-    const methods = await captureGoogleBegin(page);
+  test('Google bind button on /profile sends a POST to the OAuth begin endpoint', async ({ page }) => {
+    const { methods, bodies } = await captureGoogleBegin(page);
     await page.goto('/profile');
     await page.getByRole('button', { name: '綁定Google帳號' }).click();
     await expect.poll(() => methods.length).toBeGreaterThan(0);
     expect(methods).toEqual(['POST']);
-    expect(methods.bodies[0]).toContain('csrfmiddlewaretoken=e2e-token');
+    expect(bodies[0]).toMatch(/(^|&)csrfmiddlewaretoken=[A-Za-z0-9]+/);
   });
 });

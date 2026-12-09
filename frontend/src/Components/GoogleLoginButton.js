@@ -35,5 +35,11 @@ const postToGoogleOAuth = async () => {
 }
 
 export default function GoogleLoginButton(props) {
-    return <GoogleButton {...props} onClick={postToGoogleOAuth} />
+    const busy = React.useRef(false)
+    const onClick = () => {
+        if (busy.current) return
+        busy.current = true
+        postToGoogleOAuth().finally(() => { busy.current = false })
+    }
+    return <GoogleButton {...props} onClick={onClick} />
 }
