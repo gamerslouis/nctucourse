@@ -164,3 +164,10 @@ def test_google_login_begin_redirects_to_google(anon):
     r = anon.post('/api/login/google-oauth2/')
     assert r.status_code == 302
     assert r['Location'].startswith('https://accounts.google.com/o/oauth2/auth')
+
+
+def test_google_login_begin_rejects_get(anon):
+    # NOTE: BUG vs frontend. social-auth-app-django >= 6 makes the begin view POST-only,
+    # but frontend/src/Pages/login.js and profile.js link to it with a plain GET href,
+    # so the Google login / bind buttons get a 405. Flip this assertion once fixed.
+    assert anon.get('/api/login/google-oauth2/').status_code == 405
