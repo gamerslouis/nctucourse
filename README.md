@@ -11,7 +11,7 @@
 - [ ] 自動化部署腳本優化
 
 ## Setup development environment
-Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installed automatically by uv, see `backend/.python-version`)
+Require Node.js >= 22.12 (CI uses 24), [pnpm](https://pnpm.io/) 11 (`corepack enable` picks it up from `frontend/package.json`) and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installed automatically by uv, see `backend/.python-version`)
 
 1. clone project
     ```
@@ -22,7 +22,7 @@ Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installe
 2. install frontend dependencies
     ```
     cd nctucourse/frontend
-    yarn
+    pnpm install
     ```
 
 3. install backend dependencies
@@ -52,10 +52,11 @@ Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installe
 
 5. start both frontend and backend
    
-   Start frontend may take a lot of time. You should wait until `Starting the development server...` appear and then disappear
+   The frontend is a Vite dev server on http://127.0.0.1:3000 (the OAuth redirects of the dev backend expect this host and port).
+   By default it talks to the backend at http://127.0.0.1:8000; set `VITE_HOST` (e.g. in `frontend/.env.local`) to use another one.
    ```
    cd nctucourse/frontend
-   yarn start
+   pnpm dev
    ```
    ```
    cd nctucourse/backend
