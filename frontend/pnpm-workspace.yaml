@@ -1,2 +1,6 @@
 allowBuilds:
   styled-components: false
+overrides:
+  # react-swipeable-views (+ -core/-utils) pin @babel/runtime to the exact, vulnerable 7.0.0
+  # (GHSA-968p-4wvh-cqc8, fixed in 7.26.10); 7.x is backward compatible. Drop with the swipeable-views replacement.
+  "@babel/runtime@<7.26.10": "^7.26.10"
