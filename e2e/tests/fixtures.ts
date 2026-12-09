@@ -3,7 +3,6 @@ import { anonApiURL, apiURL, semester } from '../harness/env.mjs';
 
 export { expect };
 export const SEM = semester;
-export const API = apiURL;
 
 type Fixtures = {
   /** Plain HTTP client for the (auto-logged-in) backend. Used for seeding / verifying state. */
@@ -55,4 +54,17 @@ export async function routeToAnonymousApi(page: Page) {
   await page.route(`${apiURL}/**`, (route) =>
     route.continue({ url: route.request().url().replace(apiURL, anonApiURL) }),
   );
+}
+
+/**
+ * Intercepts navigations to the Google OAuth "begin" endpoint, records the HTTP method and aborts,
+ * so the browser never reaches Google.
+ */
+export async function captureGoogleBegin(page: Page) {
+  const methods: string[] = [];
+  await page.route('**/api/login/google-oauth2*', (route) => {
+    methods.push(route.request().method());
+    return route.abort();
+  });
+  return methods;
 }

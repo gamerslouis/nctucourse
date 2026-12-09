@@ -5,11 +5,10 @@
 //                      so requests are anonymous.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import {
-  anonApiPort, apiPort, backendCmd, backendDir, courseURL, dbPath, pythonCmd, resultFile, semester,
-} from './env.mjs';
 import path from 'node:path';
-import { e2eRoot } from './env.mjs';
+import {
+  anonApiPort, apiPort, backendCmd, backendDir, courseURL, dbPath, e2eRoot, pythonCmd, resultFile, semester,
+} from './env.mjs';
 
 const role = process.env.E2E_ROLE || 'main';
 const baseEnv = {

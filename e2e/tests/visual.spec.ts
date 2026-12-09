@@ -2,12 +2,12 @@ import { test, expect, SEM } from './fixtures';
 import { openSimulation } from './support/simulation';
 import { MONDAY_COURSE, WEEKDAY_COURSE, WEEKEND_ROOM_COURSE } from './support/courses';
 import { openSimulatorFresh } from './support/simulator';
+import { copyrightMask, settleForScreenshot } from './support/screenshot';
 
 // Visual regression (chromium/linux baselines in tests/__screenshots__). Fixed viewport comes
 // from the project (1440x900, DSF 1); CSS animations are disabled by the global expect config;
 // third-party fonts are blocked so the fallback CJK font is used everywhere.
 // Update with:  pnpm update-snapshots
-const FONTS = () => document.fonts.ready;
 
 test.beforeEach(async ({ api }) => {
   for (const c of [WEEKDAY_COURSE, MONDAY_COURSE, WEEKEND_ROOM_COURSE]) {
@@ -18,10 +18,9 @@ test.beforeEach(async ({ api }) => {
 test.describe('visual regression (desktop)', () => {
   test('credit simulator', async ({ page }) => {
     await openSimulatorFresh(page);
-    await page.mouse.move(0, 0);
-    await page.evaluate(FONTS);
+    await settleForScreenshot(page);
     await expect(page).toHaveScreenshot('simulator-desktop.png', {
-      mask: [page.getByText(/Copyright ©/).locator('..')], // contains the current year
+      mask: [copyrightMask(page)],
     });
   });
 });
@@ -34,8 +33,7 @@ test.describe('visual regression (tall viewport)', () => {
   test('timetable', async ({ page }) => {
     await openSimulation(page);
     await expect(page.getByRole('table')).toContainText(WEEKDAY_COURSE.name);
-    await page.mouse.move(0, 0);
-    await page.evaluate(FONTS);
+    await settleForScreenshot(page);
     await expect(page.getByRole('table')).toHaveScreenshot('timetable.png', {
       mask: [page.locator('.MuiFab-root')], // settings FAB floats over the table's bottom-right corner
     });
@@ -48,8 +46,7 @@ test.describe('visual regression (tall viewport)', () => {
     await expect(page.getByRole('table')).toContainText(WEEKEND_ROOM_COURSE.name);
     // wait for the (auto-hiding) warning snackbar so it cannot overlap the preview
     await expect(page.getByText('特別注意')).toBeHidden({ timeout: 20_000 });
-    await page.mouse.move(0, 0);
-    await page.evaluate(FONTS);
+    await settleForScreenshot(page);
     await expect(page.locator('#table')).toHaveScreenshot('export-table.png');
   });
 });

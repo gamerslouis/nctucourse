@@ -11,10 +11,10 @@ function trackDbRequests(page: Page) {
 }
 
 const storage = (page: Page) =>
-  page.evaluate(() => ({
+  page.evaluate((sem) => ({
     map: window.localStorage.getItem('database_map'),
-    cacheLength: (window.localStorage.getItem('db_cache_1151') ?? '').length,
-  }));
+    cacheLength: (window.localStorage.getItem(`db_cache_${sem}`) ?? '').length,
+  }), SEM);
 
 test.describe('course DB caching in localStorage', () => {
   test('first load downloads all.json once; reload and re-navigation use the cache', async ({ page }) => {

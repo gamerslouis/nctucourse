@@ -1,4 +1,4 @@
-import { test, expect, routeToAnonymousApi } from './fixtures';
+import { test, expect, routeToAnonymousApi, captureGoogleBegin, SEM } from './fixtures';
 
 // Project "anonymous": the API origin is routed to a second backend with auto-login disabled.
 test.beforeEach(async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('anonymous visitor', () => {
   });
 
   test('protected pages redirect anonymous users to the landing page with a login hint', async ({ page }) => {
-    for (const route of ['/simulation?sem=1151', '/gpa', '/simulator', '/profile']) {
+    for (const route of [`/simulation?sem=${SEM}`, '/gpa', '/simulator', '/profile']) {
       await page.goto(route);
       await expect(page).toHaveURL(/\/\?info=1$/);
       await expect(page.getByText('請先登入以使用該功能')).toBeVisible();
@@ -50,5 +50,17 @@ test.describe('anonymous visitor', () => {
     await page.goto('/this-route-does-not-exist');
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { name: '交大課程助理', level: 3 })).toBeVisible();
+  });
+
+  // Expected behavior: social-auth-app-django >= 6 only accepts POST on the begin endpoint, so the
+  // button must POST. The frontend still uses a plain GET link (HTTP 405 in production).
+  // See findings log "Google OAuth begin 405"; remove test.fail() once the frontend is fixed.
+  test('Google login button sends a POST to the OAuth begin endpoint', async ({ page }) => {
+    test.fail();
+    const methods = await captureGoogleBegin(page);
+    await page.goto('/');
+    await page.getByRole('link', { name: /使用Google登入/ }).click();
+    await expect.poll(() => methods.length).toBeGreaterThan(0);
+    expect(methods).toEqual(['POST']);
   });
 });

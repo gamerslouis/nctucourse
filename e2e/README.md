@@ -140,7 +140,7 @@ registrar's tab separated copy/paste format). Hand-computed expectations are in
 | 7 | simulator import / DnD / save / template round trip | `simulator.spec.ts` |
 | 8 | mobile + swipe | `mobile.spec.ts`, `swipe.spec.ts` |
 | 9 | deep links + reload | `simulation.spec.ts`, `gpa.spec.ts` |
-| 10 | nickname | `profile.spec.ts` |
+| 10 | nickname; Google login/bind buttons must POST (`test.fail()` until the frontend is fixed) | `profile.spec.ts`, `anonymous.spec.ts` |
 | 11 | visual regression | `visual.spec.ts`, `mobile-visual.spec.ts` |
 
 ## Troubleshooting

@@ -36,13 +36,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: pnpm
+          cache-dependency-path: e2e/pnpm-lock.yaml
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 11.1.1
           package_json_file: e2e/package.json
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version-file: backend/.python-version
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
 
       - name: Install backend (uv, Python from backend/.python-version)
         working-directory: backend

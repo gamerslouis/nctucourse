@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, captureGoogleBegin } from './fixtures';
 
 test.describe('logged-in user', () => {
   test('landing page for a logged-in user hides the login box and shows the profile menu', async ({ page }) => {
@@ -40,5 +40,15 @@ test.describe('logged-in user', () => {
     await row2.locator('svg').click();
     await expect(page.getByRole('button', { name: 'e2e_user' })).toBeVisible(); // empty nickname -> username again
     await expect.poll(async () => (await (await api.get('/api/accounts/me/')).json()).nickname).toBe('');
+  });
+
+  // See the matching test in anonymous.spec.ts: the bind button must POST, but is a GET link today.
+  test('Google bind button on /profile sends a POST to the OAuth begin endpoint', async ({ page }) => {
+    test.fail();
+    const methods = await captureGoogleBegin(page);
+    await page.goto('/profile');
+    await page.getByRole('link', { name: '綁定Google帳號' }).click();
+    await expect.poll(() => methods.length).toBeGreaterThan(0);
+    expect(methods).toEqual(['POST']);
   });
 });

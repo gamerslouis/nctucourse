@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const e2eRoot = path.resolve(here, '..');
-export const repoRoot = path.resolve(e2eRoot, '..');
+const repoRoot = path.resolve(e2eRoot, '..');
 
 const num = (v, d) => (v === undefined || v === '' ? d : Number(v));
 

@@ -22,6 +22,8 @@ if (!reuseServers && process.env.TEST_WORKER_INDEX === undefined) {
 const harness = (f: string) => `node ${JSON.stringify(path.join(e2eRoot, 'harness', f))}`;
 const serverTimeout = 240_000;
 
+const desktop = { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
+
 export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
@@ -47,12 +49,12 @@ export default defineConfig({
     {
       name: 'desktop',
       testIgnore: [/anonymous\.spec\.ts/, /mobile.*\.spec\.ts/],
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+      use: desktop,
     },
     {
       name: 'anonymous',
       testMatch: /anonymous\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+      use: desktop,
     },
     {
       name: 'mobile',

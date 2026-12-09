@@ -7,7 +7,7 @@ import { e2eRoot, frontendCmd, frontendDir, frontendEnv } from './env.mjs';
 const h = (f) => path.join(e2eRoot, 'harness', f);
 const procs = [];
 const start = (name, cmd, args, opts = {}) => {
-  const p = spawn(cmd, args, { stdio: 'inherit', shell: opts.shell ?? false, detached: true, ...opts });
+  const p = spawn(cmd, args, { stdio: 'inherit', detached: true, ...opts });
   procs.push(p);
   p.on('exit', (c) => { console.log(`[stack] ${name} exited (${c})`); });
 };
