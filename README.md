@@ -31,6 +31,11 @@ Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installe
     uv sync
     uv run python manage.py migrate
     ```
+   Run backend tests (no `.env` or network needed, SQLite in memory by default):
+    ```
+    uv run pytest                       # add --cov for coverage
+    TEST_DB_ENGINE=mysql DATABASE_USER=root DATABASE_PASSWORD=... uv run pytest   # against MySQL (DATABASE_HOST/PORT/NAME also read)
+    ```
 
 4. setup nycu oauth
     - Go to https://id.nycu.edu.tw/apply/app/
