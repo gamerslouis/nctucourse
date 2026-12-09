@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configureAxios } from './axiosSetup';
 import { useFakeXhr } from '../test/fakeXhr';
 
@@ -28,6 +28,14 @@ describe('axios HTTP contract (production config)', () => {
     await instance.delete('/api/simulation/user/', { data: { course_id: '1151_1234' } });
     expect(requests).toHaveLength(2);
     for (const r of requests) expect(header(r, 'X-XSRF-TOKEN')).toBe('tok123');
+  });
+
+  it('also works through the async Cookie Store API used by Chromium', async () => {
+    const get = async (name) => (name === 'csrftoken' ? { value: 'storetok' } : undefined);
+    vi.stubGlobal('cookieStore', { get });
+    const { instance, requests } = makeClient({ baseURL: '', dev: false });
+    await instance.post('/api/accounts/setnickname/', { nickname: 'x' });
+    expect(header(requests[0], 'X-XSRF-TOKEN')).toBe('storetok');
   });
 
   it('sends the XSRF header on GET as well (same-origin)', async () => {
@@ -112,6 +120,16 @@ describe('axios dev config', () => {
     await instance.get('/api/accounts/me/');
     expect(requests[0].url).toBe('http://127.0.0.1:8000/api/accounts/me/');
     expect(requests[0].withCredentials).toBe(true);
+  });
+
+  it('sends the XSRF header cross-origin when credentials are sent (as axios 0.21 did)', async () => {
+    document.cookie = 'csrftoken=devtok; path=/';
+    const { instance, requests } = makeClient({ baseURL: 'http://127.0.0.1:8000', dev: true });
+    await instance.post('/api/simulation/user/', { course_id: 'c' });
+    await instance.get('http://course.test/all.json', { withCredentials: false });
+    clearCookie();
+    expect(header(requests[0], 'X-XSRF-TOKEN')).toBe('devtok');
+    expect(header(requests[1], 'X-XSRF-TOKEN')).toBeFalsy();
   });
 
   it('can still turn credentials off per request (course DB)', async () => {
