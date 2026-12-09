@@ -1,6 +1,6 @@
 import { Grid, useMediaQuery } from "@material-ui/core"
 import React, { useContext } from "react"
-import { Droppable } from "react-beautiful-dnd"
+import { Droppable } from "@hello-pangea/dnd"
 import styled from "styled-components"
 import { SimulatorContext } from "../Context"
 import Category from "./Category"
