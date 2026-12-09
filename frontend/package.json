@@ -11,7 +11,7 @@
     "axios-hooks": "^5.1.1",
     "clsx": "^1.1.1",
     "html2canvas": "^1.4.1",
-    "lodash": "^4.17.21",
+    "lodash": "^4.18.1",
     "notistack": "^1.0.0",
     "react": "^16.13.1",
     "react-beautiful-dnd": "^13.0.0",
