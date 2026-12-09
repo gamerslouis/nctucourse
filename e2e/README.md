@@ -74,7 +74,8 @@ data, nickname). Application code and `frontend/src` are untouched.
 | `E2E_BACKEND_DIR` | `../backend` | Django project |
 | `E2E_PYTHON_CMD` | `uv run python` | prefix used to run `manage.py` |
 | `E2E_BACKEND_CMD` | `<python> manage.py runserver --noreload 127.0.0.1:{port}` | server command (`{port}` is substituted) |
-| `E2E_DB_PATH` | `$TMPDIR/nctucourse-e2e-<apiport>.sqlite3` | recreated on every run |
+| `E2E_DB_PATH` | `$TMPDIR/nctucourse-e2e-<apiport>.sqlite3` | recreated on every run; deleted on every start, so paths outside the OS temp dir are refused unless `E2E_DB_RESET=1` |
+| `E2E_DB_RESET` | unset | `1` = allow deleting an `E2E_DB_PATH` outside the OS temp dir |
 | `E2E_SEMESTER` | `1151` | semester used by `SEMESTER` and `updatesem` |
 | `E2E_COURSE_DATA_DIR`, `E2E_RESULT_FILE` | `fixtures/course-data`, `.../result-<sem>.json` | course data location |
 | `E2E_REUSE_SERVERS` | unset | `1` = do not start servers / do not check ports, reuse what is running |

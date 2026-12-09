@@ -5,6 +5,7 @@
 //                      so requests are anonymous.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   anonApiPort, apiPort, backendCmd, backendDir, courseURL, dbPath, e2eRoot, pythonCmd, resultFile, semester,
@@ -33,6 +34,14 @@ function run(cmd, { input, env = {} } = {}) {
 
 let userPk = process.env.E2E_USER_PK;
 if (role === 'main') {
+  // The DB is deleted on every start. Refuse to do that outside the OS temp dir unless asked to.
+  const rel = path.relative(fs.realpathSync(os.tmpdir()), path.resolve(dbPath));
+  const inTmp = rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+  if (!inTmp && process.env.E2E_DB_RESET !== '1') {
+    console.error(`[backend] refusing to delete E2E_DB_PATH=${dbPath}: it is outside ${os.tmpdir()}. ` +
+      'Set E2E_DB_RESET=1 if you really want this file (and its -journal/-wal/-shm) recreated.');
+    process.exit(1);
+  }
   for (const f of [dbPath, `${dbPath}-journal`, `${dbPath}-wal`, `${dbPath}-shm`]) fs.rmSync(f, { force: true });
   console.log(`[backend] fresh DB ${dbPath}`);
   run(`${pythonCmd} manage.py migrate --noinput`);
