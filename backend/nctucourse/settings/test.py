@@ -5,6 +5,8 @@ Must work with no .env file and no network access.
 Database: SQLite in memory by default. Set ``TEST_DB_ENGINE=mysql`` to use MySQL;
 connection details come from the same ``DATABASE_*`` env vars as production.
 """
+import os
+
 from .development import *
 
 EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'

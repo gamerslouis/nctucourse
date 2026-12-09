@@ -1,11 +1,12 @@
 import json
 
 import pytest
-from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.core.management.base import CommandError
 
 from simulation.models import SemesterCoursesMapping, SimCollect
+
+pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture
@@ -22,20 +23,17 @@ def seed(user, sem, n):
         SimCollect.objects.create(user=user, course_id=f'{sem}_{i}', semester=sem)
 
 
-@pytest.mark.django_db
 def test_creates_mapping(crawl):
     call_command('updatesem', crawl())
     assert SemesterCoursesMapping.objects.get().file == '1131.json'
 
 
-@pytest.mark.django_db
 def test_updates_existing_mapping(crawl):
     SemesterCoursesMapping.objects.create(semester='1131', file='old.json')
     call_command('updatesem', crawl(file='new.json'))
     assert SemesterCoursesMapping.objects.get().file == 'new.json'
 
 
-@pytest.mark.django_db
 def test_deletes_stale_collects_only_in_same_semester(crawl, user, other_user):
     seed(user, '1131', 3)
     seed(other_user, '1131', 3)
@@ -46,7 +44,6 @@ def test_deletes_stale_collects_only_in_same_semester(crawl, user, other_user):
     assert SimCollect.objects.filter(semester='1122').count() == 2
 
 
-@pytest.mark.django_db
 def test_abort_when_more_than_20_deletions_without_force(crawl, user):
     seed(user, '1131', 21)
     with pytest.raises(CommandError):
@@ -56,7 +53,6 @@ def test_abort_when_more_than_20_deletions_without_force(crawl, user):
     assert SemesterCoursesMapping.objects.count() == 0
 
 
-@pytest.mark.django_db
 def test_exactly_20_deletions_allowed_and_force(crawl, user):
     seed(user, '1131', 20)
     call_command('updatesem', crawl(ids=[]))
@@ -66,7 +62,6 @@ def test_exactly_20_deletions_allowed_and_force(crawl, user):
     assert SimCollect.objects.count() == 0
 
 
-@pytest.mark.django_db
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         call_command('updatesem', str(tmp_path / 'nope.json'))

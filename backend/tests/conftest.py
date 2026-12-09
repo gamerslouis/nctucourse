@@ -1,7 +1,6 @@
 import json
 
 import pytest
-from django.conf import settings as dj_settings
 from django.contrib.auth.models import User
 from django.test import Client
 
@@ -43,6 +42,12 @@ def csrf_enforced(settings):
     mw.insert(idx, 'django.middleware.csrf.CsrfViewMiddleware')
     settings.MIDDLEWARE = mw
     return Client(enforce_csrf_checks=True)
+
+
+@pytest.fixture
+def csrf_client_a(csrf_enforced, user):
+    csrf_enforced.force_login(user)
+    return csrf_enforced
 
 
 def post_json(client, url, payload, method='post', **extra):

@@ -1,10 +1,12 @@
 import datetime
-import json
 
 import pytest
 from django.utils import timezone
 
 from core.models import Bulletin
+from tests.conftest import post_json
+
+pytestmark = pytest.mark.django_db
 
 
 def mk(**kw):
@@ -13,12 +15,10 @@ def mk(**kw):
     return Bulletin.objects.create(**kw)
 
 
-@pytest.mark.django_db
 def test_empty_bulletins(anon):
     assert anon.get('/api/bulletins/').json() == {'bulletins': []}
 
 
-@pytest.mark.django_db
 def test_bulletin_shape_and_empty_content_omitted(anon):
     b = mk(title='Hello', content='', category=2, priority=5)
     got = anon.get('/api/bulletins/').json()['bulletins']
@@ -28,7 +28,6 @@ def test_bulletin_shape_and_empty_content_omitted(anon):
     assert 'content' in anon.get('/api/bulletins/').json()['bulletins'][1]
 
 
-@pytest.mark.django_db
 def test_bulletins_all_returned_in_pk_order_no_visibility_filter(anon):
     # NOTE: no ordering in the view/Meta and no visibility/priority filtering: every
     # bulletin is returned in DB (insertion) order; `priority` is only passed through.
@@ -39,7 +38,6 @@ def test_bulletins_all_returned_in_pk_order_no_visibility_filter(anon):
     assert [b['title'] for b in got] == ['low', 'high', 'mid']
 
 
-@pytest.mark.django_db
 def test_last_updated_time_only_changes_on_title_or_content():
     b = mk(title='a', content='c')
     t0 = b.last_updated_time
@@ -115,20 +113,17 @@ def test_middleware_csrf_token_copied_to_header(rf, settings):
     assert req.META[settings.CSRF_HEADER_NAME] == 'abc'
 
 
-@pytest.mark.django_db
 def test_malformed_json_end_to_end_400(client_a):
-    r = client_a.post('/api/accounts/setnickname/', data='{bad', content_type='application/json')
+    r = post_json(client_a, '/api/accounts/setnickname/', '{bad')
     assert r.status_code == 400
 
 
-@pytest.mark.django_db
 def test_malformed_json_on_anonymous_endpoint_still_400(anon):
     # Middleware runs before the login check.
-    r = anon.post('/api/accounts/setnickname/', data='{bad', content_type='application/json')
+    r = post_json(anon, '/api/accounts/setnickname/', '{bad')
     assert r.status_code == 400
 
 
-@pytest.mark.django_db
 def test_empty_json_body_end_to_end(client_a):
     r = client_a.post('/api/accounts/setnickname/', content_type='application/json',
                       CONTENT_TYPE='application/json')

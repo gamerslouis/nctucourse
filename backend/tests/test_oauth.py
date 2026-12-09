@@ -8,6 +8,8 @@ from social_django.models import UserSocialAuth
 from accounts import nctu_auth
 from accounts.models import Profile
 
+pytestmark = pytest.mark.django_db
+
 
 def test_login_redirect_nctu(anon, settings):
     r = anon.get('/api/accounts/login/')
@@ -23,7 +25,6 @@ def test_login_redirect_nycu(anon):
                              '&response_type=code&scope=profile')
 
 
-@pytest.mark.django_db
 def test_login_when_authenticated_redirects_home(client_a, settings):
     r = client_a.get('/api/accounts/login/nycu/')
     assert r.status_code == 302
@@ -40,7 +41,6 @@ def _patch_oauth(profile, token='tok'):
             mock.patch('accounts.views.nctu_auth.auth_step2', return_value=profile))
 
 
-@pytest.mark.django_db
 def test_oauth_login_creates_new_user(anon, settings):
     p1, p2 = _patch_oauth({'username': 'newuser', 'email': 'new@nycu.edu.tw'})
     with p1 as s1, p2 as s2:
@@ -59,7 +59,6 @@ def test_oauth_login_creates_new_user(anon, settings):
     assert anon.get('/api/accounts/me/').json()['username'] == 'newuser'
 
 
-@pytest.mark.django_db
 def test_oauth_login_reuses_existing_user_and_updates_email(anon, user):
     p1, p2 = _patch_oauth({'username': 'alice', 'email': 'changed@nycu.edu.tw'})
     with p1, p2:
@@ -70,7 +69,6 @@ def test_oauth_login_reuses_existing_user_and_updates_email(anon, user):
     assert anon.session['_auth_user_id'] == str(user.pk)
 
 
-@pytest.mark.django_db
 def test_oauth_login_user_with_social_auth_row(anon, user):
     UserSocialAuth.objects.create(user=user, provider='google-oauth2', uid='g-1')
     p1, p2 = _patch_oauth({'username': 'alice', 'email': 'a@x.com'})
@@ -82,7 +80,6 @@ def test_oauth_login_user_with_social_auth_row(anon, user):
     assert body['social'] == [{'id': UserSocialAuth.objects.get().id, 'uid': 'g-1'}]
 
 
-@pytest.mark.django_db
 def test_oauth_login_inactive_user_redirects_fail(anon, user, settings):
     user.is_active = False
     user.save()
@@ -93,7 +90,6 @@ def test_oauth_login_inactive_user_redirects_fail(anon, user, settings):
     assert '_auth_user_id' not in anon.session
 
 
-@pytest.mark.django_db
 def test_oauth_login_with_failed_upstream_raises(anon):
     # NOTE: retry() swallows all failures and returns None after 3 tries; step2 then
     # is called with token None and the view ends in an unhandled TypeError (500)
@@ -136,7 +132,6 @@ def test_retry_decorator_retries_until_valid():
     assert f() == 2
 
 
-@pytest.mark.django_db
 def test_logout_redirects_and_clears_session(client_a, settings):
     r = client_a.get('/api/accounts/logout/')
     assert r.status_code == 302
@@ -144,18 +139,15 @@ def test_logout_redirects_and_clears_session(client_a, settings):
     assert '_auth_user_id' not in client_a.session
 
 
-@pytest.mark.django_db
 def test_logout_anonymous_ok(anon):
     assert anon.get('/api/accounts/logout/').status_code == 302
 
 
-@pytest.mark.django_db
 def test_me_anonymous(anon):
     r = anon.get('/api/accounts/me/')
     assert r.json() == {'is_anonymous': True, 'username': '', 'email': ''}
 
 
-@pytest.mark.django_db
 def test_me_logged_in(client_a):
     body = client_a.get('/api/accounts/me/').json()
     assert body == {'is_anonymous': False, 'username': 'alice', 'email': 'alice@example.com',
@@ -168,7 +160,6 @@ def test_social_django_urls_mounted():
     assert resolve('/api/complete/google-oauth2/').url_name == 'complete'
 
 
-@pytest.mark.django_db
 def test_google_login_begin_redirects_to_google(anon):
     r = anon.post('/api/login/google-oauth2/')
     assert r.status_code == 302

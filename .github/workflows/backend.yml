@@ -49,14 +49,7 @@ jobs:
           cache-dependency-glob: backend/uv.lock
       - name: Install dependencies
         run: uv sync --frozen
-      - name: Django system check
-        run: uv run python manage.py check
-        env:
-          DJANGO_SETTINGS_MODULE: nctucourse.settings.test
-      - name: Check for missing migrations
-        run: uv run python manage.py makemigrations --check --dry-run
-        env:
-          DJANGO_SETTINGS_MODULE: nctucourse.settings.test
+      # `manage.py check` and `makemigrations --check` run as tests (tests/test_misc.py).
       - name: Run tests
         run: uv run pytest --cov --cov-report=term-missing
 

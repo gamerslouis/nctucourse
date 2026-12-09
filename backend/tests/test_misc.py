@@ -11,6 +11,8 @@ from django.test import Client, override_settings
 
 from accounts.models import Profile
 
+pytestmark = pytest.mark.django_db
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -18,7 +20,6 @@ def test_manage_check_passes():
     call_command('check')
 
 
-@pytest.mark.django_db
 def test_no_pending_migrations():
     # raises SystemExit(1) when changes are detected
     call_command('makemigrations', check=True, dry_run=True, verbosity=0)
@@ -35,7 +36,6 @@ def test_utils_middleware_present_in_dev_settings(settings):
     assert 'utils.middleware.TestAccountLoginMiddleware' in settings.MIDDLEWARE
 
 
-@pytest.mark.django_db
 def test_test_account_login_middleware_logs_in_configured_user(user):
     # NOTE: dev-only middleware; if enabled in production it would log every
     # visitor in as the configured user. It is not in production MIDDLEWARE.
@@ -44,14 +44,12 @@ def test_test_account_login_middleware_logs_in_configured_user(user):
     assert body['username'] == 'alice'
 
 
-@pytest.mark.django_db
 def test_test_account_login_middleware_missing_user_raises():
     with override_settings(TEST_AUTH_USER_ID=99999):
         with pytest.raises(User.DoesNotExist):
             Client().get('/api/accounts/me/')
 
 
-@pytest.mark.django_db
 def test_signal_creates_profile_once():
     u = User.objects.create_user('carol')
     assert Profile.objects.filter(user=u).count() == 1
@@ -59,13 +57,11 @@ def test_signal_creates_profile_once():
     assert Profile.objects.filter(user=u).count() == 1
 
 
-@pytest.mark.django_db
 def test_profile_cascade_delete(user):
     user.delete()
     assert Profile.objects.count() == 0
 
 
-@pytest.mark.django_db
 def test_csrf_exempt_session_authentication(rf):
     from utils.authentication import CsrfExemptSessionAuthentication
     assert CsrfExemptSessionAuthentication().enforce_csrf(rf.post('/')) is None
