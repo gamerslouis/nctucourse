@@ -14,7 +14,7 @@ test.describe('anonymous visitor', () => {
       'href',
       /\/api\/accounts\/login\/nycu\/\?mobile=false$/,
     );
-    await expect(page.getByRole('link', { name: /使用Google登入/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /使用Google登入/ })).toBeVisible();
     // seeded bulletin from the backend harness
     await expect(page.getByText('E2E 測試公告')).toBeVisible();
     await expect(page.getByRole('heading', { name: '公告欄' })).toBeVisible();
@@ -52,15 +52,15 @@ test.describe('anonymous visitor', () => {
     await expect(page.getByRole('heading', { name: '交大課程助理', level: 3 })).toBeVisible();
   });
 
-  // Expected behavior: social-auth-app-django >= 6 only accepts POST on the begin endpoint, so the
-  // button must POST. The frontend still uses a plain GET link (HTTP 405 in production).
-  // See findings log "Google OAuth begin 405"; remove test.fail() once the frontend is fixed.
+  // social-auth-app-django >= 6 only accepts POST on the begin endpoint, so the button submits a form.
+  // The click first calls /api/csrf_token/ (sets the csrftoken cookie), then the form must carry
+  // that value as csrfmiddlewaretoken.
   test('Google login button sends a POST to the OAuth begin endpoint', async ({ page }) => {
-    test.fail();
-    const methods = await captureGoogleBegin(page);
+    const { methods, bodies } = await captureGoogleBegin(page);
     await page.goto('/');
-    await page.getByRole('link', { name: /使用Google登入/ }).click();
+    await page.getByRole('button', { name: /使用Google登入/ }).click();
     await expect.poll(() => methods.length).toBeGreaterThan(0);
     expect(methods).toEqual(['POST']);
+    expect(bodies[0]).toMatch(/(^|&)csrfmiddlewaretoken=[A-Za-z0-9]+/);
   });
 });

@@ -42,13 +42,13 @@ test.describe('logged-in user', () => {
     await expect.poll(async () => (await (await api.get('/api/accounts/me/')).json()).nickname).toBe('');
   });
 
-  // See the matching test in anonymous.spec.ts: the bind button must POST, but is a GET link today.
+  // See the matching test in anonymous.spec.ts.
   test('Google bind button on /profile sends a POST to the OAuth begin endpoint', async ({ page }) => {
-    test.fail();
-    const methods = await captureGoogleBegin(page);
+    const { methods, bodies } = await captureGoogleBegin(page);
     await page.goto('/profile');
-    await page.getByRole('link', { name: '綁定Google帳號' }).click();
+    await page.getByRole('button', { name: '綁定Google帳號' }).click();
     await expect.poll(() => methods.length).toBeGreaterThan(0);
     expect(methods).toEqual(['POST']);
+    expect(bodies[0]).toMatch(/(^|&)csrfmiddlewaretoken=[A-Za-z0-9]+/);
   });
 });

@@ -57,14 +57,16 @@ export async function routeToAnonymousApi(page: Page) {
 }
 
 /**
- * Intercepts navigations to the Google OAuth "begin" endpoint, records the HTTP method and aborts,
- * so the browser never reaches Google.
+ * Intercepts navigations to the Google OAuth "begin" endpoint, records the HTTP method and form body
+ * and aborts, so the browser never reaches Google.
  */
 export async function captureGoogleBegin(page: Page) {
   const methods: string[] = [];
-  await page.route('**/api/login/google-oauth2*', (route) => {
+  const bodies: (string | null)[] = [];
+  await page.route(/\/api\/login\/google-oauth2\/?(\?.*)?$/, (route) => {
     methods.push(route.request().method());
+    bodies.push(route.request().postData());
     return route.abort();
   });
-  return methods;
+  return { methods, bodies };
 }
