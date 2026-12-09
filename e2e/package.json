@@ -1,0 +1,22 @@
+{
+  "name": "nctucourse-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright end-to-end tests for nctucourse (browser-only, frontend-toolchain independent)",
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "test:headed": "playwright test --headed",
+    "update-snapshots": "playwright test --update-snapshots",
+    "report": "playwright show-report",
+    "stack": "node harness/stack.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@11.1.1"
+}
