@@ -4,7 +4,7 @@ import Button from '@material-ui/core/Button';
 import Typography from '@material-ui/core/Typography';
 import { Divider, Hidden } from '@material-ui/core';
 import Board from '../Components/BulletinBoard'
-import GoogleButton from '../Components/GoogleButton'
+import GoogleButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
 import { FETCH_STATUS } from '../Redux/Actions'
 import { withSnackbar } from 'notistack';
@@ -130,7 +130,6 @@ class Login extends React.Component {
                                             <Button variant="contained" color="primary"
                                                 className={classes.button} href={api_url("/api/accounts/login/nycu/?mobile=false")}>單一入口帳號登入</Button>
                                             <GoogleButton variant="contained" color="primary"
-                                                href={api_url("/api/login/google-oauth2")}
                                                 className={classes.button}
                                                 style={{
                                                     padding: '0px 1px',
@@ -167,7 +166,6 @@ class Login extends React.Component {
                                         <Button variant="contained" color="primary"
                                             className={classes.button} href={api_url("/api/accounts/login/nycu/?mobile=true")}>單一入口帳號登入</Button>
                                         <GoogleButton variant="contained" color="primary"
-                                            href={api_url("/api/login/google-oauth2")}
                                             className={classes.button}
                                             style={{
                                                 padding: '0px 1px',

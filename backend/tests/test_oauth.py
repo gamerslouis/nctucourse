@@ -167,7 +167,22 @@ def test_google_login_begin_redirects_to_google(anon):
 
 
 def test_google_login_begin_rejects_get(anon):
-    # NOTE: BUG vs frontend. social-auth-app-django >= 6 makes the begin view POST-only,
-    # but frontend/src/Pages/login.js and profile.js link to it with a plain GET href,
-    # so the Google login / bind buttons get a 405. Flip this assertion once fixed.
+    # NOTE: social-auth-app-django >= 6 makes the begin view POST-only, by design. The frontend
+    # (Components/GoogleLoginButton.js) therefore submits a CSRF-protected POST form instead of
+    # linking to it; a plain GET stays 405.
     assert anon.get('/api/login/google-oauth2/').status_code == 405
+
+
+def test_google_login_begin_form_post_with_csrf_token(csrf_enforced):
+    # What the frontend does: GET /api/csrf_token/ (sets the cookie), then a form-encoded POST
+    # carrying the cookie value as csrfmiddlewaretoken.
+    assert csrf_enforced.get('/api/csrf_token/').status_code == 200
+    token = csrf_enforced.cookies['csrftoken'].value
+    r = csrf_enforced.post('/api/login/google-oauth2/', {'csrfmiddlewaretoken': token})
+    assert r.status_code == 302
+    assert r['Location'].startswith('https://accounts.google.com/o/oauth2/auth')
+
+
+def test_google_login_begin_form_post_without_csrf_token_is_forbidden(csrf_enforced):
+    assert csrf_enforced.get('/api/csrf_token/').status_code == 200
+    assert csrf_enforced.post('/api/login/google-oauth2/').status_code == 403
