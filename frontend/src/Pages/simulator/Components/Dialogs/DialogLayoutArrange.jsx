@@ -1,7 +1,7 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, ListItemIcon, makeStyles, Menu, MenuItem, Typography } from "@material-ui/core"
 import { ArrowDownward, ArrowUpward, MoreVert } from "@material-ui/icons"
 import React, { useContext, useState } from "react"
-import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd"
+import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 
 const useStyles = makeStyles({

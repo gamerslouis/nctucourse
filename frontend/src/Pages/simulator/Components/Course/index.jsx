@@ -1,7 +1,7 @@
 import { Divider, Typography } from "@material-ui/core"
 import { Link } from "@material-ui/icons"
 import React, { useContext } from "react"
-import { Draggable } from "react-beautiful-dnd"
+import { Draggable } from "@hello-pangea/dnd"
 import { SimulatorPropsContext } from "../../Context"
 import { getRawCourseId } from "../../utilities"
 import { Base, Content, Credit, DepTeacher, Details, MoreButton, SemId, Title } from "./style"

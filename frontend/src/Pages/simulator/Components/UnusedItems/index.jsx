@@ -1,7 +1,7 @@
 import { Collapse } from "@material-ui/core"
 import { KeyboardArrowDown, Sort } from "@material-ui/icons"
 import React, { useContext, useState } from "react"
-import { Droppable } from "react-beautiful-dnd"
+import { Droppable } from "@hello-pangea/dnd"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 import { getRawCourseId, visibilityFilter } from "../../utilities"
 import Course from "../Course"

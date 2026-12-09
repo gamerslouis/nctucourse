@@ -29,7 +29,7 @@ export async function openSimulatorFresh(page: Page) {
   await expect(category(page, '必修')).toBeVisible();
 }
 
-/** Mouse drag with intermediate steps so react-beautiful-dnd's mouse sensor picks it up. */
+/** Mouse drag with intermediate steps so @hello-pangea/dnd's mouse sensor picks it up. */
 export async function dragTo(page: Page, source: Locator, target: Locator, targetOffset?: { x: number; y: number }) {
   const s = (await source.boundingBox())!;
   const t = (await target.boundingBox())!;

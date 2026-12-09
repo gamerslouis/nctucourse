@@ -3,7 +3,7 @@ import { BarChart, Delete, FileCopy, Send, Settings, TextFields } from "@materia
 import axios from "axios"
 import { SnackbarProvider } from "notistack"
 import React from "react"
-import { DragDropContext } from "react-beautiful-dnd"
+import { DragDropContext } from "@hello-pangea/dnd"
 import DialogCategoryAdd from "./Components/Dialogs/DialogCategoryAdd"
 import DialogCategoryDelete from "./Components/Dialogs/DialogCategoryDelete"
 import DialogCategoryRename from "./Components/Dialogs/DialogCategoryRename"
