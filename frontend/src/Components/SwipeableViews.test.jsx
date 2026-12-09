@@ -80,14 +80,10 @@ describe('SwipeableViews', () => {
     expect(onChangeIndex).not.toHaveBeenCalled();
   });
 
-  it('does not go past the first or last slide', () => {
-    const { root, onChangeIndex } = setup({ index: 0 });
-    swipe(root, 300);
+  it.each([[0, 300], [2, -300]])('does not go past the edge slide (index %i, dx %i)', (index, dx) => {
+    const { root, onChangeIndex } = setup({ index });
+    swipe(root, dx);
     expect(onChangeIndex).not.toHaveBeenCalled();
-    cleanup();
-    const last = setup({ index: 2 });
-    swipe(last.root, -300);
-    expect(last.onChangeIndex).not.toHaveBeenCalled();
   });
 
   it('does not call onChangeIndex when none is given (uncontrolled-safe)', () => {

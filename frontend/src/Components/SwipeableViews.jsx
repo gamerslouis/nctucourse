@@ -34,7 +34,7 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
 
     const handleTouchStart = e => {
         const t = e.touches[0]
-        gesture.current = { x: t.clientX, y: t.clientY, time: Date.now(), locked: null }
+        gesture.current = { x: t.clientX, y: t.clientY, time: Date.now(), locked: null, dx: 0, lastTime: 0 }
     }
 
     const handleTouchMove = e => {
@@ -56,14 +56,14 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
 
     const handleTouchEnd = () => {
         const g = gesture.current
-        if (g && g.locked && g.dx) {
+        if (g && g.locked) {
             const width = rootRef.current.offsetWidth
             const speed = Math.abs(g.dx) / Math.max(g.lastTime - g.time, 1)
             if (Math.abs(g.dx) > width * SWIPE_RATIO || speed > FLICK_SPEED) {
-                const next = Math.min(Math.max(index + (g.dx < 0 ? 1 : -1), 0), last)
-                if (next !== index) {
+                const next = index + (g.dx < 0 ? 1 : -1)
+                if (next >= 0 && next <= last) {
                     swipeCommitted.current = true
-                    if (onChangeIndex) onChangeIndex(next, index)
+                    onChangeIndex?.(next, index)
                 }
             }
             setAnimated(true) // snap back or settle with a transition
@@ -85,14 +85,14 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
             <div
                 style={{
                     display: 'flex',
-                    transform: `translateX(${-index * 100 || 0}%)` + (dragging ? ` translateX(${dragX}px)` : ""),
+                    transform: `translateX(${-index * 100 || 0}%)` + (dragging ? ` translateX(${dragX}px)` : ''),
                     transition: dragging || !animated ? 'none' : 'transform 0.35s cubic-bezier(0.15, 0.3, 0.25, 1)',
                     willChange: 'transform',
                 }}
             >
                 {slides.map((child, i) => (
                     <div
-                        key={child.key ?? i}
+                        key={child.key}
                         aria-hidden={i !== index}
                         style={{ width: '100%', flexShrink: 0, overflow: 'auto' }}
                     >
