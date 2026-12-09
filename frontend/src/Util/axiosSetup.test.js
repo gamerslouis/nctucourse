@@ -1,26 +1,12 @@
 import axios from 'axios';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { configureAxios } from './axiosSetup';
+import { useFakeXhr } from '../test/fakeXhr';
 
 // HTTP contract with the Django backend, pinned without network. The XSRF cookie->header logic
-// lives inside axios' XHR adapter (the production adapter), so we stub XMLHttpRequest, not the adapter.
+// lives inside axios' XHR adapter (the production adapter), so we stub XMLHttpRequest (src/test/fakeXhr.js).
 // Production config: same-origin (baseURL ''), no withCredentials.
-class FakeXHR {
-  static sent = [];
-  constructor() { this.headers = {}; this.status = 200; this.readyState = 4; this.responseText = '{}'; this.response = '{}'; this.upload = {}; this.onloadend = null; }
-  open(method, url) { this.method = method; this.url = url; }
-  setRequestHeader(k, v) { this.headers[k.toLowerCase()] = v; }
-  getAllResponseHeaders() { return ''; }
-  abort() {}
-  send(body) {
-    this.body = body;
-    FakeXHR.sent.push(this);
-    queueMicrotask(() => this.onloadend?.());
-  }
-}
-
-beforeEach(() => { FakeXHR.sent = []; vi.stubGlobal('XMLHttpRequest', FakeXHR); });
-afterEach(() => vi.unstubAllGlobals());
+const FakeXHR = useFakeXhr();
 
 const makeClient = (opts) => {
   const instance = axios.create();
