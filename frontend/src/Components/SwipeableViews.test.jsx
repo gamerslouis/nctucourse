@@ -1,0 +1,97 @@
+import React from 'react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import SwipeableViews from './SwipeableViews';
+
+const WIDTH = 400;
+
+const setup = (props = {}) => {
+  const onChangeIndex = vi.fn();
+  const utils = render(
+    <SwipeableViews onChangeIndex={onChangeIndex} className="root" {...props}>
+      <div>one</div>
+      <div>two</div>
+      <div>three</div>
+    </SwipeableViews>,
+  );
+  const root = utils.container.firstChild;
+  Object.defineProperty(root, 'offsetWidth', { value: WIDTH });
+  return { ...utils, root, onChangeIndex, track: root.firstChild };
+};
+
+// jsdom has no layout: drive touches by hand. `ms` is the time between touchstart and the last move.
+const swipe = (root, dx, { dy = 0, ms = 1000 } = {}) => {
+  const now = vi.spyOn(Date, 'now');
+  now.mockReturnValue(0);
+  fireEvent.touchStart(root, { touches: [{ clientX: 200, clientY: 100 }] });
+  now.mockReturnValue(ms);
+  fireEvent.touchMove(root, { touches: [{ clientX: 200 + dx, clientY: 100 + dy }] });
+  fireEvent.touchEnd(root);
+  now.mockRestore();
+};
+
+describe('SwipeableViews', () => {
+  afterEach(cleanup);
+
+  it('translates the track to the controlled index and marks inactive slides aria-hidden', () => {
+    const { track } = setup({ index: 1 });
+    expect(track.style.transform).toBe('translateX(-100%)');
+    expect(Array.from(track.children).map(s => s.getAttribute('aria-hidden'))).toEqual(['true', 'false', 'true']);
+  });
+
+  it('follows the controlled index prop', () => {
+    const { rerender, track } = setup({ index: 0 });
+    rerender(<SwipeableViews index={2}><div>1</div><div>2</div><div>3</div></SwipeableViews>);
+    expect(track.style.transform).toBe('translateX(-200%)');
+  });
+
+  it('jumps without a transition on a plain index change, animates after a swipe', () => {
+    const { rerender, root, track } = setup({ index: 0 });
+    rerender(<SwipeableViews index={1}><div>1</div><div>2</div><div>3</div></SwipeableViews>);
+    expect(track.style.transition).toBe('none');
+    swipe(root, -40); // not committed: snaps back with a transition
+    expect(track.style.transition).toContain('0.35s');
+  });
+
+  it('commits a swipe past the distance threshold to the neighbouring slide', () => {
+    const { root, onChangeIndex } = setup({ index: 1 });
+    swipe(root, -150);
+    expect(onChangeIndex).toHaveBeenCalledWith(2, 1);
+    swipe(root, 150);
+    expect(onChangeIndex).toHaveBeenLastCalledWith(0, 1);
+  });
+
+  it('commits a short but fast flick', () => {
+    const { root, onChangeIndex } = setup({ index: 0 });
+    swipe(root, -40, { ms: 50 });
+    expect(onChangeIndex).toHaveBeenCalledWith(1, 0);
+  });
+
+  it('ignores a short slow drag, and snaps back', () => {
+    const { root, onChangeIndex, track } = setup({ index: 0 });
+    swipe(root, -40);
+    expect(onChangeIndex).not.toHaveBeenCalled();
+    expect(track.style.transform).toBe('translateX(0%)');
+  });
+
+  it('ignores vertical gestures', () => {
+    const { root, onChangeIndex } = setup({ index: 0 });
+    swipe(root, -150, { dy: 300 });
+    expect(onChangeIndex).not.toHaveBeenCalled();
+  });
+
+  it('does not go past the first or last slide', () => {
+    const { root, onChangeIndex } = setup({ index: 0 });
+    swipe(root, 300);
+    expect(onChangeIndex).not.toHaveBeenCalled();
+    cleanup();
+    const last = setup({ index: 2 });
+    swipe(last.root, -300);
+    expect(last.onChangeIndex).not.toHaveBeenCalled();
+  });
+
+  it('does not call onChangeIndex when none is given (uncontrolled-safe)', () => {
+    const { root } = setup({ index: 0, onChangeIndex: undefined });
+    expect(() => swipe(root, -300)).not.toThrow();
+  });
+});

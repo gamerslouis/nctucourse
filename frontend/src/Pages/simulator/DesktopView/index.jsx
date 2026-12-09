@@ -2,7 +2,7 @@ import { Collapse, makeStyles, Tabs } from "@material-ui/core"
 import { Cancel, Info, Warning } from "@material-ui/icons"
 import { useSnackbar } from "notistack"
 import React, { useEffect, useState } from 'react'
-import SwipeableViews from "react-swipeable-views/lib/SwipeableViews"
+import SwipeableViews from "../../../Components/SwipeableViews"
 import CategoryPanel from "../Components/CategoryPanel"
 import MainPanel from "../Components/MainPanel"
 import StatisticsPanel from "../Components/StatisticsPanel"

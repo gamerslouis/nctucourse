@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 import { openSimulation } from './support/simulation';
 import { centerOf, touchDrag } from './support/touch';
 
-// react-swipeable-views (touch only by default): swipe the 搜尋/收藏 panes on the desktop layout.
+// in-repo SwipeableViews (touch only, like react-swipeable-views before it): swipe the 搜尋/收藏 panes on the desktop layout.
 test.use({ hasTouch: true });
 
 test('swiping the left panel switches between the 搜尋 and 收藏 tabs', async ({ page }) => {
