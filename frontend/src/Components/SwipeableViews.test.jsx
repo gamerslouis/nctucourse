@@ -75,7 +75,7 @@ describe('SwipeableViews', () => {
 
   it('ignores a swipe that starts inside a horizontally scrolling child', () => {
     const { container, root, onChangeIndex } = setup({ index: 0 });
-    const inner = container.querySelector('div > div > div > div');
+    const inner = container.querySelector('[data-slide] > div');
     Object.defineProperty(inner, 'scrollWidth', { value: 900 });
     Object.defineProperty(inner, 'clientWidth', { value: 300 });
     inner.style.overflowX = 'auto';
@@ -83,6 +83,38 @@ describe('SwipeableViews', () => {
     fireEvent.touchMove(root, { touches: [{ clientX: 0, clientY: 100 }] });
     fireEvent.touchEnd(root);
     expect(onChangeIndex).not.toHaveBeenCalled();
+  });
+
+  it('snaps back with a transition on touchcancel after a horizontal drag', () => {
+    const { root, track } = setup({ index: 0 });
+    fireEvent.touchStart(root, { touches: [{ clientX: 200, clientY: 100 }] });
+    fireEvent.touchMove(root, { touches: [{ clientX: 150, clientY: 100 }] });
+    expect(track.style.transition).toBe('none');
+    fireEvent.touchCancel(root);
+    expect(track.style.transition).toContain('0.35s');
+    expect(track.style.transform).toBe('translateX(0%)');
+  });
+
+  it('abandons the drag when a second finger lands', () => {
+    const { root, track, onChangeIndex } = setup({ index: 0 });
+    fireEvent.touchStart(root, { touches: [{ clientX: 200, clientY: 100 }] });
+    fireEvent.touchMove(root, { touches: [{ clientX: 100, clientY: 100 }] });
+    fireEvent.touchStart(root, { touches: [{ clientX: 200, clientY: 100 }, { clientX: 300, clientY: 100 }] });
+    expect(track.style.transform).toBe('translateX(0%)');
+    fireEvent.touchEnd(root);
+    expect(onChangeIndex).not.toHaveBeenCalled();
+  });
+
+  it('still swipes when the slide wrapper itself overflows horizontally', () => {
+    const { container, root, onChangeIndex } = setup({ index: 0 });
+    const wrapper = container.querySelector('[data-slide]');
+    Object.defineProperty(wrapper, 'scrollWidth', { value: 900 });
+    Object.defineProperty(wrapper, 'clientWidth', { value: 300 });
+    wrapper.style.overflowX = 'auto';
+    fireEvent.touchStart(wrapper.firstChild, { touches: [{ clientX: 300, clientY: 100 }] });
+    fireEvent.touchMove(root, { touches: [{ clientX: 50, clientY: 100 }] });
+    fireEvent.touchEnd(root);
+    expect(onChangeIndex).toHaveBeenCalledWith(1, 0);
   });
 
   it('ignores a short slow drag, and snaps back', () => {

@@ -15,6 +15,7 @@ const RESISTANCE = 3       // overscroll damping at the first/last slide
 // True when the touch began inside a nested element that scrolls horizontally on its own.
 const startsInHorizontalScroller = (node, root) => {
     for (; node && node !== root; node = node.parentElement) {
+        if (node.dataset.slide !== undefined) continue // the slide wrappers themselves are not nested scrollers
         if (node.scrollWidth > node.clientWidth && /auto|scroll/.test(getComputedStyle(node).overflowX)) return true
     }
     return false
@@ -45,7 +46,8 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
     }
 
     const handleTouchStart = e => {
-        if (e.touches.length > 1 || startsInHorizontalScroller(e.target, rootRef.current)) {
+        if (e.touches.length > 1) return cancel() // a second finger abandons the gesture
+        if (startsInHorizontalScroller(e.target, rootRef.current)) {
             gesture.current = null
             return
         }
@@ -78,10 +80,12 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
             if (Math.abs(g.dx) > width * SWIPE_RATIO || (speed > FLICK_SPEED && Math.abs(g.dx) > FLICK_MIN_PX)) {
                 const next = index + (g.dx < 0 ? 1 : -1)
                 if (next >= 0 && next <= last) {
-                    setAnimateTo(next)
-                    onChangeIndex?.(next, index)
-                    reset()
-                    return
+                    if (onChangeIndex) {
+                        setAnimateTo(next)
+                        onChangeIndex(next, index)
+                        reset()
+                        return
+                    }
                 }
             }
             setAnimateTo(index) // snap back with a transition
@@ -94,7 +98,7 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
         <div
             ref={rootRef}
             className={className}
-            style={{ overflowX: 'hidden', touchAction: 'pan-y' }}
+            style={{ overflowX: 'hidden', touchAction: 'pan-y pinch-zoom' }}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -111,6 +115,7 @@ const SwipeableViews = ({ index = 0, onChangeIndex, className, children }) => {
                 {slides.map((child, i) => (
                     <div
                         key={child.key}
+                        data-slide=""
                         aria-hidden={i !== index}
                         style={{ width: '100%', flexShrink: 0, overflow: 'auto' }}
                     >
