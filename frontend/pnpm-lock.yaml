@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@material-ui/core':
-        specifier: ^4.11.0
-        version: 4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+        specifier: ^4.12.4
+        version: 4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@material-ui/icons':
-        specifier: ^4.9.1
-        version: 4.11.2(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+        specifier: ^4.11.3
+        version: 4.11.3(@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@material-ui/lab':
-        specifier: ^4.0.0-alpha.57
-        version: 4.0.0-alpha.60(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+        specifier: 4.0.0-alpha.61
+        version: 4.0.0-alpha.61(@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@material-ui/styles':
-        specifier: ^4.11.4
-        version: 4.11.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+        specifier: ^4.11.5
+        version: 4.11.5(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       axios:
         specifier: ^1.22.0
         version: 1.22.0
@@ -37,7 +37,7 @@ importers:
         version: 4.18.1
       notistack:
         specifier: ^1.0.0
-        version: 1.0.10(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+        version: 1.0.10(@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       react:
         specifier: ^16.13.1
         version: 16.14.0
@@ -213,8 +213,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@material-ui/core@4.12.3':
-    resolution: {integrity: sha512-sdpgI/PL56QVsEJldwEe4FFaFTLUqN+rd7sSZiRCdx2E/C7z5yK0y/khAWVBH24tXwto7I1hCzNWfJGZIYJKnw==}
+  '@material-ui/core@4.12.4':
+    resolution: {integrity: sha512-tr7xekNlM9LjA6pagJmL8QCgZXaubWUwkJnoYcMKd4gw/t4XiyvnTkjdGrUVicyB2BsdaAv1tvow45bPM4sSwQ==}
     engines: {node: '>=8.0.0'}
     deprecated: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
     peerDependencies:
@@ -225,10 +225,9 @@ packages:
       '@types/react':
         optional: true
 
-  '@material-ui/icons@4.11.2':
-    resolution: {integrity: sha512-fQNsKX2TxBmqIGJCSi3tGTO/gZ+eJgWmMJkgDiOfyNaunNaxcklJQFaFogYcFl0qFuaEz1qaXYXboa/bUXVSOQ==}
+  '@material-ui/icons@4.11.3':
+    resolution: {integrity: sha512-IKHlyx6LDh8n19vzwH5RtHIOHl9Tu90aAAxcbWME6kp4dmvODM3UvOHJeMIDzUbd4muuJKHmlNoBN+mDY4XkBA==}
     engines: {node: '>=8.0.0'}
-    deprecated: 'You can now upgrade to @mui/icons. See the guide: https://mui.com/guides/migration-v4/'
     peerDependencies:
       '@material-ui/core': ^4.0.0
       '@types/react': ^16.8.6 || ^17.0.0
@@ -238,8 +237,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@material-ui/lab@4.0.0-alpha.60':
-    resolution: {integrity: sha512-fadlYsPJF+0fx2lRuyqAuJj7hAS1tLDdIEEdov5jlrpb5pp4b+mRDUqQTUxi4inRZHS1bEXpU8QWUhO6xX88aA==}
+  '@material-ui/lab@4.0.0-alpha.61':
+    resolution: {integrity: sha512-rSzm+XKiNUjKegj8bzt5+pygZeckNLOr+IjykH8sYdVk7dE9y2ZuUSofiMV2bJk3qU+JHwexmw+q0RyNZB9ugg==}
     engines: {node: '>=8.0.0'}
     deprecated: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
     peerDependencies:
@@ -251,8 +250,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@material-ui/styles@4.11.4':
-    resolution: {integrity: sha512-KNTIZcnj/zprG5LW0Sao7zw+yG3O35pviHzejMdcSGCdWbiO8qzRgOYL8JAxAsWBKOKYwVZxXtHWaB5T2Kvxew==}
+  '@material-ui/styles@4.11.5':
+    resolution: {integrity: sha512-o/41ot5JJiUsIETME9wVLAJrmIWL3j0R0Bj2kCOLbSfqEkKf0fmaPt+5vtblUh5eXr2S+J/8J3DaCb10+CzPGA==}
     engines: {node: '>=8.0.0'}
     deprecated: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
     peerDependencies:
@@ -263,10 +262,9 @@ packages:
       '@types/react':
         optional: true
 
-  '@material-ui/system@4.12.1':
-    resolution: {integrity: sha512-lUdzs4q9kEXZGhbN7BptyiS1rLNHe6kG9o8Y307HCvF4sQxbCgpL2qi+gUk+yI8a2DNk48gISEQxoxpgph0xIw==}
+  '@material-ui/system@4.12.2':
+    resolution: {integrity: sha512-6CSKu2MtmiJgcCGf6nBQpM8fLkuB9F55EKfbdTC80NND5wpTmKzwdhLYLH3zL4cLlK0gVaaltW7/wMuyTnN0Lw==}
     engines: {node: '>=8.0.0'}
-    deprecated: 'You can now upgrade to @mui/system. See the guide: https://mui.com/guides/migration-v4/'
     peerDependencies:
       '@types/react': ^16.8.6 || ^17.0.0
       react: ^16.8.0 || ^17.0.0
@@ -283,8 +281,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@material-ui/utils@4.11.2':
-    resolution: {integrity: sha512-Uul8w38u+PICe2Fg2pDKCaIG7kOyhowZ9vjiC1FsVwPABTW8vPPKfF6OvxRq3IiBaI1faOJmgdvMG7rMJARBhA==}
+  '@material-ui/utils@4.11.3':
+    resolution: {integrity: sha512-ZuQPV4rBK/V1j2dIkSSEcH5uT6AaHuKWFfotADHsC0wVL1NLd2WkFCm4ZZbX33iO4ydl6V0GPngKm8HZQ2oujg==}
     engines: {node: '>=8.0.0'}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0
@@ -637,6 +635,9 @@ packages:
 
   csstype@2.6.17:
     resolution: {integrity: sha512-u1wmTI1jJGzCJzWndZo8mk4wnPTZd1eOIYTYvuEyOQGfmDl3TrabCCfKnOC86FZwW/9djqTl933UF/cS425i9A==}
+
+  csstype@2.6.21:
+    resolution: {integrity: sha512-Z1PhmomIfypOpoMjRQB70jfvy/wxT50qW08YXO5lMIJkrdq4yOTR+AW7FqutScmB9NkLwxo+jU+kZLbofZZq/w==}
 
   csstype@3.0.8:
     resolution: {integrity: sha512-jXKhWqXPmlUeoQnF/EhTtTl4C9SnrxSH/jZUih3jmO6lBKr99rP3/+FmrMj4EFpOXzMtXHAZkd3x0E6h6Fgflw==}
@@ -1800,13 +1801,13 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
+  '@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
     dependencies:
       '@babel/runtime': 7.15.4
-      '@material-ui/styles': 4.11.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
-      '@material-ui/system': 4.12.1(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/styles': 4.11.5(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/system': 4.12.2(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@material-ui/types': 5.1.0(@types/react@17.0.20)
-      '@material-ui/utils': 4.11.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/utils': 4.11.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@types/react-transition-group': 4.4.2
       clsx: 1.2.1
       hoist-non-react-statics: 3.3.2
@@ -1819,20 +1820,20 @@ snapshots:
     optionalDependencies:
       '@types/react': 17.0.20
 
-  '@material-ui/icons@4.11.2(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
+  '@material-ui/icons@4.11.3(@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
     dependencies:
       '@babel/runtime': 7.15.4
-      '@material-ui/core': 4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/core': 4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       react: 16.14.0
       react-dom: 16.14.0(react@16.14.0)
     optionalDependencies:
       '@types/react': 17.0.20
 
-  '@material-ui/lab@4.0.0-alpha.60(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
+  '@material-ui/lab@4.0.0-alpha.61(@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
     dependencies:
       '@babel/runtime': 7.15.4
-      '@material-ui/core': 4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
-      '@material-ui/utils': 4.11.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/core': 4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/utils': 4.11.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       clsx: 1.2.1
       prop-types: 15.7.2
       react: 16.14.0
@@ -1841,12 +1842,12 @@ snapshots:
     optionalDependencies:
       '@types/react': 17.0.20
 
-  '@material-ui/styles@4.11.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
+  '@material-ui/styles@4.11.5(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
     dependencies:
       '@babel/runtime': 7.15.4
       '@emotion/hash': 0.8.0
       '@material-ui/types': 5.1.0(@types/react@17.0.20)
-      '@material-ui/utils': 4.11.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/utils': 4.11.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       clsx: 1.2.1
       csstype: 2.6.17
       hoist-non-react-statics: 3.3.2
@@ -1864,11 +1865,11 @@ snapshots:
     optionalDependencies:
       '@types/react': 17.0.20
 
-  '@material-ui/system@4.12.1(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
+  '@material-ui/system@4.12.2(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
     dependencies:
       '@babel/runtime': 7.15.4
-      '@material-ui/utils': 4.11.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
-      csstype: 2.6.17
+      '@material-ui/utils': 4.11.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      csstype: 2.6.21
       prop-types: 15.7.2
       react: 16.14.0
       react-dom: 16.14.0(react@16.14.0)
@@ -1879,7 +1880,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 17.0.20
 
-  '@material-ui/utils@4.11.2(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
+  '@material-ui/utils@4.11.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)':
     dependencies:
       '@babel/runtime': 7.15.4
       prop-types: 15.7.2
@@ -2193,6 +2194,8 @@ snapshots:
   css.escape@1.5.1: {}
 
   csstype@2.6.17: {}
+
+  csstype@2.6.21: {}
 
   csstype@3.0.8: {}
 
@@ -2751,9 +2754,9 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  notistack@1.0.10(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
+  notistack@1.0.10(@material-ui/core@4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
-      '@material-ui/core': 4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/core': 4.12.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       clsx: 1.2.1
       hoist-non-react-statics: 3.3.2
       react: 16.14.0
