@@ -17,6 +17,9 @@ importers:
       '@material-ui/lab':
         specifier: ^4.0.0-alpha.57
         version: 4.0.0-alpha.60(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      '@material-ui/styles':
+        specifier: ^4.11.4
+        version: 4.11.4(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       axios:
         specifier: ^0.21.3
         version: 0.21.3
@@ -29,6 +32,9 @@ importers:
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1
+      lodash:
+        specifier: ^4.17.21
+        version: 4.17.21
       notistack:
         specifier: ^1.0.0
         version: 1.0.10(@material-ui/core@4.12.3(@types/react@17.0.20)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
