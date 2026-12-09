@@ -26,5 +26,9 @@ export default defineConfig({
     include: ['src/**/*.test.{js,jsx}'],
     setupFiles: ['./src/test/setup.js'],
     restoreMocks: true,
+    // Like the Vite bundle (which follows axios-hooks' `module` field), load axios-hooks' ES build so it
+    // shares the app's axios instance; its CJS `main` would pull in a second, node-flavoured axios.
+    alias: { 'axios-hooks': 'axios-hooks/es/index.js' },
+    server: { deps: { inline: ['axios-hooks'] } },
   },
 });

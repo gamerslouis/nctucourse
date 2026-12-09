@@ -3,15 +3,9 @@ import ReactDOM from 'react-dom';
 import './index.css';
 import App from './App';
 import * as serviceWorker from './serviceWorker';
-import axios from 'axios'
-import { isDev, url_base } from './Util/dev';
+import { configureAxios } from './Util/axiosSetup';
 
-axios.defaults.baseURL = url_base
-axios.defaults.xsrfCookieName = 'csrftoken'
-axios.defaults.xsrfHeaderName = 'X-XSRF-TOKEN'
-if (isDev) {
-  axios.defaults.withCredentials = true
-}
+configureAxios();
 
 ReactDOM.render(
   <React.StrictMode>
