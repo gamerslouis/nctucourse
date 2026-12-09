@@ -37,3 +37,6 @@ export const useFakeXhr = () => {
   afterEach(() => vi.unstubAllGlobals());
   return FakeXHR;
 };
+
+export const setCsrfCookie = (value) => { document.cookie = `csrftoken=${value}; path=/`; };
+export const clearCsrfCookie = () => { document.cookie = 'csrftoken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; };

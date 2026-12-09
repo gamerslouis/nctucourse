@@ -4,7 +4,7 @@ import useAxios, { clearCache } from 'axios-hooks';
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { configureAxios } from './axiosSetup';
-import { useFakeXhr } from '../test/fakeXhr';
+import { clearCsrfCookie, setCsrfCookie, useFakeXhr } from '../test/fakeXhr';
 
 // axios-hooks uses the global axios instance, i.e. the defaults set by configureAxios().
 const FakeXHR = useFakeXhr();
@@ -20,13 +20,13 @@ describe('axios-hooks with the app axios defaults', () => {
   const defaults = { ...axios.defaults };
   beforeEach(() => {
     clearCache();
-    document.cookie = 'csrftoken=tok; path=/';
+    setCsrfCookie('tok');
     configureAxios(axios, { baseURL: '', dev: false });
   });
   afterEach(() => {
     Object.assign(axios.defaults, defaults);
     delete axios.defaults.withXSRFToken;
-    document.cookie = 'csrftoken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    clearCsrfCookie();
   });
 
   it('returns data and sends the XSRF header', async () => {
