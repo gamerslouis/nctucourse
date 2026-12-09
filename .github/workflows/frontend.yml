@@ -5,10 +5,12 @@ on:
     branches: [master]
     paths:
       - 'frontend/**'
+      - 'e2e/fixtures/**'
       - '.github/workflows/frontend.yml'
   pull_request:
     paths:
       - 'frontend/**'
+      - 'e2e/fixtures/**'
       - '.github/workflows/frontend.yml'
 
 permissions:
