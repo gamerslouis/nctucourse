@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import axios from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -16,13 +14,12 @@ import {
   toggleCollectCourseVisible,
   updateSetting,
 } from './index';
+import { loadCourseData } from '../../test/fixtures';
 
 vi.mock('axios');
 
 // Small slice of the real 1151 e2e course data in the shape the course server returns.
-const fixtureDir = path.resolve(import.meta.dirname, '../../../../e2e/fixtures/course-data/1151');
-const [stamp] = fs.readdirSync(fixtureDir);
-const full = JSON.parse(fs.readFileSync(path.join(fixtureDir, stamp, 'all.json'), 'utf8'));
+const full = loadCourseData();
 const courses = full.courses.slice(0, 5);
 const ids = new Set(courses.map((r) => r[0]));
 const makeData = () => structuredClone({
@@ -61,7 +58,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  vi.restoreAllMocks();
   vi.resetAllMocks();
 });
 

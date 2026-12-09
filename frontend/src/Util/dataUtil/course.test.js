@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   campusCodeMap,
@@ -13,11 +11,10 @@ import {
   origin_time_key_to_new,
   roomCodeMap,
 } from './course';
+import { loadCourseData } from '../../test/fixtures';
 
 // Real 1151 e2e fixture (same data the e2e course server hands out).
-const fixtureDir = path.resolve(import.meta.dirname, '../../../../e2e/fixtures/course-data/1151');
-const [stamp] = fs.readdirSync(fixtureDir);
-const all = JSON.parse(fs.readFileSync(path.join(fixtureDir, stamp, 'all.json'), 'utf8'));
+const all = loadCourseData();
 const rowById = (id) => all.courses.find((r) => r[0] === id);
 
 describe('makeCourseObject', () => {

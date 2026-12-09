@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   courseTo40Point,
@@ -11,12 +9,10 @@ import {
   getLast60Courses,
   parse,
 } from './gpa';
+import { loadTranscript } from '../../test/fixtures';
 
 // Same synthetic transcript the Playwright e2e suite pastes into /gpa/import.
-const TRANSCRIPT = fs.readFileSync(
-  path.resolve(import.meta.dirname, '../../../../e2e/fixtures/transcripts/transcript.txt'),
-  'utf8',
-);
+const TRANSCRIPT = loadTranscript();
 
 const sum = (a, b) => a + b;
 const gpa = (courses, point) =>

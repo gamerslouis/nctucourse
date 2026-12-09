@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { default_options, template_107, template_110 } from './defaults';
 import {
   copyData,
@@ -32,8 +32,6 @@ describe('getRawCourseId', () => {
 });
 
 describe('generateItemId', () => {
-  afterEach(() => vi.restoreAllMocks());
-
   it('returns the raw id for non-clones', () => {
     expect(generateItemId('1081_X1@zzzz$4', false)).toBe('1081_X1');
     expect(generateItemId('1081_X1', false, 9)).toBe('1081_X1');
