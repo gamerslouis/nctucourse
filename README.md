@@ -62,5 +62,5 @@ Require nodejs v16 and [uv](https://docs.astral.sh/uv/) (Python 3.13 is installe
    cd nctucourse/backend
    uv sync
    cd ../crawler
-   ../backend/.venv/bin/python main.py -s 1102 -t course
+   uv run --project ../backend python main.py -s 1102 -t course
    ```
