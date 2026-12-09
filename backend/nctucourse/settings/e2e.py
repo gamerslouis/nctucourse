@@ -19,3 +19,15 @@ DATABASES = {
 }
 
 ROOT_URLCONF = 'nctucourse.settings.e2e_urls'
+
+# development.py hard-codes the default ports; follow the ones the harness was started with.
+_front = os.environ.get('E2E_BASE_URL')
+_api = os.environ.get('E2E_API_URL')
+if _front:
+    _front = _front.rstrip('/')
+    SOCIAL_AUTH_LOGIN_REDIRECT_URL = LOGIN_REDIRECT_URL = LOGOUT_REDIRECT_URL = _front + '/'
+    LOGIN_FAIL_REDIRECT_URL = _front + '/?fail=1'
+if _api:
+    _api = _api.rstrip('/')
+    NCTU_OAUTH_REDIRECT_URL = _api + '/api/accounts/login'
+    NYCU_OAUTH_REDIRECT_URL = _api + '/api/accounts/login/nycu'

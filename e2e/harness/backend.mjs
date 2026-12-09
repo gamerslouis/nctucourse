@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  anonApiPort, apiPort, backendCmd, backendDir, courseURL, dbPath, e2eRoot, pythonCmd, resultFile, semester,
+  anonApiPort, apiPort, apiURL, backendCmd, baseURL, backendDir, courseURL, dbPath, e2eRoot, pythonCmd, resultFile, semester,
 } from './env.mjs';
 
 const role = process.env.E2E_ROLE || 'main';
@@ -16,6 +16,8 @@ const baseEnv = {
   ...process.env,
   DJANGO_SETTINGS_MODULE: 'nctucourse.settings.e2e',
   E2E_DB_PATH: dbPath,
+  E2E_BASE_URL: baseURL,
+  E2E_API_URL: apiURL,
   SEMESTER: semester,
   COURSE_FILE_ROOT: courseURL.replace(/\/?$/, '/'),
 };

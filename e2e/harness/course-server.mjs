@@ -22,7 +22,13 @@ const server = http.createServer((req, res) => {
     res.writeHead(200).end('ok');
     return;
   }
-  const file = path.resolve(root, '.' + decodeURIComponent(pathname));
+  let file;
+  try {
+    file = path.resolve(root, '.' + decodeURIComponent(pathname));
+  } catch {
+    res.writeHead(400).end('bad request');
+    return;
+  }
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404).end('not found');
     return;

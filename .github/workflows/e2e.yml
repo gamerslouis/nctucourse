@@ -33,15 +33,16 @@ jobs:
       # One Node for everything. The Playwright runner needs Node >= 20; CRA 3 (webpack 4) works on
       # it too, but needs --openssl-legacy-provider, which e2e/harness/env.mjs adds automatically.
       # When the frontend moves to Vite/pnpm only the "Install frontend" step and E2E_FRONTEND_CMD change.
+      # pnpm must be installed before setup-node, which calls `pnpm store path` for the cache
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: e2e/package.json
+
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
           cache-dependency-path: e2e/pnpm-lock.yaml
-
-      - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: e2e/package.json
 
       - uses: astral-sh/setup-uv@v6
         with:
