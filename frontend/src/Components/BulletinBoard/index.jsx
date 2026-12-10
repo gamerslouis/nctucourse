@@ -3,6 +3,7 @@ import Mobile from './Mobile'
 import { Typography, withStyles, Collapse } from '@material-ui/core';
 import { KeyboardArrowDown, LabelImportant } from '@material-ui/icons';
 import ReactMarkdown from 'react-markdown';
+import { urlTransform } from './markdownUrlTransform';
 import React from 'react'
 import axios from 'axios'
 
@@ -154,7 +155,7 @@ export const Post = withStyles((theme) => ({
                         props.hasOwnProperty('mobile') ? { borderTop: '1px solid #bbbbbb' } :
                             { transition: 'border-top-width 0.3s', borderTop: expanded ? '1px solid #bbbbbb' : '0px solid #bbbbbb' }
                     }>
-                        <ReactMarkdown>{content}</ReactMarkdown>
+                        <ReactMarkdown urlTransform={urlTransform}>{content}</ReactMarkdown>
                     </div>
                 </Collapse>
             }

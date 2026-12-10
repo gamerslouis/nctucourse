@@ -47,9 +47,9 @@ class FullLoading extends React.Component {
         this.destroyTimer();
     }
 
-    componentWillReceiveProps(props) {
-        if (props.show !== this.props.show) {
-          this.ensureTimer(props);
+    componentDidUpdate(prevProps) {
+        if (prevProps.show !== this.props.show) {
+          this.ensureTimer(this.props);
         }
     }
 

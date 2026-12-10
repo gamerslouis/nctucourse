@@ -1,7 +1,7 @@
 import React from 'react';
-import { createStore, applyMiddleware, compose } from 'redux'
+import { legacy_createStore as createStore, applyMiddleware, compose } from 'redux'
 import { Provider } from 'react-redux'
-import thunk from 'redux-thunk'
+import { thunk } from 'redux-thunk'
 import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles'
 import { SnackbarProvider } from 'notistack';
 import CssBaseLine from '@material-ui/core/CssBaseline'
