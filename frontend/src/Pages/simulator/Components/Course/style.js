@@ -1,15 +1,15 @@
 import { Paper as MuiPaper, Typography as MuiTypography } from "@mui/material";
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import { MoreVert } from "@mui/icons-material"
 import styled from "styled-components"
 
-export const Base = withStyles(theme => ({
+export const Base = withStyles(MuiPaper, theme => ({
     root: {
         marginBottom: theme.spacing(0.5),
         padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
         userSelect: "none"
     }
-}))(MuiPaper)
+}))
 
 export const Content = styled.div`
     display: flex;
@@ -19,14 +19,14 @@ export const Content = styled.div`
     padding: 4px 0px;
 `
 
-export const Title = withStyles({
+export const Title = withStyles(MuiTypography, {
     root: {
         flexGrow: 1,
         flexBasis: 0,
         flexShrink: 1,
         marginRight: 2
     }
-})(MuiTypography)
+})
 
 export const Credit = styled.div`
     min-width: 45px;
@@ -38,7 +38,7 @@ export const Credit = styled.div`
     align-items: center;
 `
 
-export const MoreButton = withStyles({
+export const MoreButton = withStyles(MoreVert, {
     root: {
         color: "rgba(0, 0, 0, 0.5)",
         cursor: "pointer",
@@ -48,7 +48,7 @@ export const MoreButton = withStyles({
             color: "rgba(0, 0, 0, 0.75)"
         }
     }
-})(MoreVert)
+})
 
 export const Details = styled.div`
     display: flex;

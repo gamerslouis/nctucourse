@@ -1,5 +1,5 @@
 import { Button, Grid as MuiGrid, IconButton, Paper, Tab as MuiTab } from "@mui/material";
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import styled from "styled-components"
 
 export const Base = styled.div`
@@ -8,17 +8,17 @@ export const Base = styled.div`
     padding: 0px 24px;
 `
 
-export const ContainerGrid = withStyles({
+export const ContainerGrid = withStyles(MuiGrid, {
     root: { height: "100%" }
-})(MuiGrid)
-export const ContainerPaper = withStyles({
+})
+export const ContainerPaper = withStyles(Paper, {
     root: {
         height: "100%",
         position: "relative"
     }
-})(Paper)
+})
 
-export const CollapsePaper = withStyles(theme => ({
+export const CollapsePaper = withStyles(Paper, theme => ({
     root: {
         width: `calc(100% - ${theme.spacing(4)})`,
         display: "inline-flex",
@@ -28,26 +28,26 @@ export const CollapsePaper = withStyles(theme => ({
         fontWeight: "bold",
         fontSize: "16px"
     }
-}))(Paper)
+}))
 export const CollapseText = styled.span`
     margin-left: 12px;
     margin-right: auto;
 `
-export const CollapseButton = withStyles({
+export const CollapseButton = withStyles(IconButton, {
     root: { padding: 2 }
-})(IconButton)
-export const CollapseSave = withStyles({
+})
+export const CollapseSave = withStyles(Button, {
     root: {
         minWidth: 40,
         padding: 2,
         color: '#8A6D3B',
         fontWeight: 500
     }
-})(Button)
+})
 
-export const Tab = withStyles({
+export const Tab = withStyles(MuiTab, {
     root: { minWidth: 0 }
-})(MuiTab)
+})
 export const TabPanel = styled.div`
     padding: 16px;
 `

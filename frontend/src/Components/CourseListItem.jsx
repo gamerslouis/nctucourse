@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux'
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import ListItem from '@mui/material/ListItem';
 import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
 import ListItemText from '@mui/material/ListItemText';
@@ -11,7 +11,7 @@ import { makeInfoPageUrl, origin_time_key_to_new } from '../Util/dataUtil/course
 import { CourseTypeColorMap } from '../Util/style'
 
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles()((theme) => ({
     root: {
         width: '100%',
         backgroundColor: theme.palette.background.paper,
@@ -39,7 +39,7 @@ function begdeLebalPipe(key, course, briefMap) {
 }
 
 const CourseListItem = (props) => {
-    const classes = useStyles();
+    const { classes } = useStyles();
     const { course, onClick, actions, multiAction } = props
     const newTimeCode = useSelector(state => state.courseSim.settings.newTimeCode)
     const begdeClasses = ['#ff7675', '#ffeaa7', '#55efc4', '#74b9ff'] // palette/cn

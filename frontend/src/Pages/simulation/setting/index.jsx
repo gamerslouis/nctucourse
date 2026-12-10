@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
@@ -185,6 +185,7 @@ class Setting extends React.Component {
                         open={show}
                         onClose={() => this.setState({ show: false })}
                         onOpen={() => this.setState({ show: true })}
+                        ModalProps={{ keepMounted: false }}
                     >
                         <SettingList />
                     </SwipeableDrawer>
@@ -205,5 +206,5 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
     loadSavedSettings: () => dispatch(loadSavedSettings())
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(Setting))
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(Setting, styles))
 

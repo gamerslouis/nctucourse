@@ -38,7 +38,7 @@ const DrawerOptions = ({ open, onOpen, onClose }) => {
         })
     }
     return (
-        <SwipeableDrawer anchor="right" open={open} onOpen={onOpen} onClose={onClose}>
+        <SwipeableDrawer anchor="right" open={open} onOpen={onOpen} onClose={onClose} ModalProps={{ keepMounted: false }}>
             <Base>
                 <List subheader={<ListSubheader>Settings</ListSubheader>}>
                     <ListItem button onClick={handleSort}>

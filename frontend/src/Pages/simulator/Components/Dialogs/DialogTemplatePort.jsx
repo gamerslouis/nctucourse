@@ -11,12 +11,12 @@ import {
     Paper,
     Tooltip,
 } from "@mui/material";
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import React, { useContext, useEffect, useState } from "react"
 import { SimulatorContext } from "../../Context"
 import { dumpTemplate, templateSanityCheck } from "../../utilities"
 
-const useStyles = makeStyles({
+const useStyles = makeStyles()({
     subtitle: {
         paddingTop: 6,
         marginTop: 16,
@@ -42,7 +42,7 @@ const useStyles = makeStyles({
 })
 
 const DialogTemplatePort = ({ open, onClose, updateImport }) => {
-    const classes = useStyles()
+    const { classes } = useStyles()
     const context = useContext(SimulatorContext)
     const [_export, setExport] = useState("")
     const [_import, setImport] = useState("")

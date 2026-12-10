@@ -44,7 +44,7 @@ export default (props) => {
   );
   useEffect(() => {
     if (!fetching && error) {
-      enqueueSnackbar("載入舊資料失敗!(網路錯誤)", { variant: "error" });
+      enqueueSnackbar("載入舊資料失敗!(網路錯誤)", { variant: "error", preventDuplicate: true });
     }
   }, [fetching, error, enqueueSnackbar]);
 

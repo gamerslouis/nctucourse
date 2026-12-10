@@ -1,5 +1,5 @@
 import { Button } from '@mui/material';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import React from 'react'
 
 const GoogleLogo = ({ pressed }) => (
@@ -53,7 +53,13 @@ const GoogleLogo = ({ pressed }) => (
     </svg>
 )
 
-export default withStyles((theme) => ({
+export default withStyles(({ classes, ...otherProps }) => {
+    const [hover, setHover] = React.useState(false)
+    return (
+        <Button className={classes.root} startIcon={<GoogleLogo pressed={hover} />} {...otherProps}
+            onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} />
+    )
+}, (theme) => ({
     root: {
         padding: '7px 12px 7px 1px',
         height: '40px',
@@ -67,10 +73,4 @@ export default withStyles((theme) => ({
             backgroundColor: '#3367d6'
         }
     }
-}))(({ classes, ...otherProps }) => {
-    const [hover, setHover] = React.useState(false)
-    return (
-        <Button className={classes.root} startIcon={<GoogleLogo pressed={hover} />} {...otherProps}
-            onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} />
-    )
-});
+}));

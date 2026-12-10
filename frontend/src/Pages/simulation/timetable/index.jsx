@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import clsx from 'clsx'
 import Typography from '@mui/material/Typography';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -21,7 +21,7 @@ const styles = theme => ({
         overflow: 'auto'
     },
     tableContainer: {
-        [theme.breakpoints.down('md')]: {
+        [theme.breakpoints.down('lg')]: {
             width: '200%',
             paddingRight: 20
         },
@@ -86,7 +86,7 @@ const courseStyles = theme => ({
     },
 })
 
-const TimeTableCourse = withStyles(courseStyles)((props) => {
+const TimeTableCourse = withStyles((props) => {
     const { course, roomCode, roomName, time, showRoomCode, hideOverflowText, classes, setAnchor } = props
     return (
         <ButtonBase
@@ -117,7 +117,7 @@ const TimeTableCourse = withStyles(courseStyles)((props) => {
             </Tooltip>
         </ButtonBase>
     )
-})
+}, courseStyles)
 
 class TimeTable extends React.Component {
     secs = ['M', 'N', 'A', 'B', 'C', 'D', 'X', 'E', 'F', 'G', 'H', 'Y', 'I', 'J', 'K', 'L']
@@ -273,5 +273,5 @@ const mapDispatchToProps = (dispatch, props) => ({
     },
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(TimeTable))
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(TimeTable, styles))
 

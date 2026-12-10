@@ -11,13 +11,13 @@ import {
     MenuItem,
     Typography,
 } from "@mui/material";
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import { ArrowDownward, ArrowUpward, MoreVert } from "@mui/icons-material"
 import React, { useContext, useState } from "react"
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 
-const useStyles = makeStyles({
+const useStyles = makeStyles()({
     item: {
         width: "100%",
         display: "flex",
@@ -33,7 +33,7 @@ const useStyles = makeStyles({
 })
 
 const Item = ({ catid, cat_name, index, handleMenuOpen }) => {
-    const classes = useStyles()
+    const { classes } = useStyles()
 
     const handleClick = evt => {
         handleMenuOpen(index, evt.currentTarget)

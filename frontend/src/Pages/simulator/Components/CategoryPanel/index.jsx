@@ -1,27 +1,27 @@
 import { Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Typography } from "@mui/material";
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import { Add, DeleteForever, Edit, ExpandMore, List, MoreHoriz } from "@mui/icons-material"
 import React, { useContext, useState } from "react"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 import { Accordion, AccordionDetails, AccordionSummary, Base, ButtonGroup } from "./style"
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles()(theme => ({
     category: {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
         padding: "0px 4px",
         borderBottom: "1px solid rgba(224, 224, 224, 1)",
-        [theme.breakpoints.down('md')]: { padding: "0px 6px" }
+        [theme.breakpoints.down('lg')]: { padding: "0px 6px" }
     },
     name: { flexGrow: 1 },
     iconButton: {
         padding: 6,
-        [theme.breakpoints.down('md')]: { padding: 10 }
+        [theme.breakpoints.down('lg')]: { padding: 10 }
     },
     button: {
         flexGrow: 1,
-        [theme.breakpoints.down('md')]: {
+        [theme.breakpoints.down('lg')]: {
             paddingTop: 12,
             paddingBottom: 12
         }
@@ -29,7 +29,7 @@ const useStyles = makeStyles(theme => ({
 }))
 
 const Category = ({ catid, cat_name, onMenuOpen }) => {
-    const classes = useStyles()
+    const { classes } = useStyles()
 
     const handleClick = evt => onMenuOpen(catid, evt.currentTarget)
 
@@ -42,7 +42,7 @@ const Category = ({ catid, cat_name, onMenuOpen }) => {
 }
 
 const CategoryPanel = () => {
-    const classes = useStyles()
+    const { classes } = useStyles()
 
     const {
         handleCategoryAddOpen,

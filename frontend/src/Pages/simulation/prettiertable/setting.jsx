@@ -26,7 +26,7 @@ import {
 } from "../../../Util/style";
 import { themes } from "./theme";
 import { Add, FileCopy } from "@mui/icons-material";
-import { withSnackbar } from "notistack";
+import { withSnackbar } from "../../../Util/withSnackbar";
 import { copyToClipboard } from "../../../Util/utils";
 import { initTableOptions } from "./constants";
 import { pick } from "lodash";

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import clsx from "clsx";
 import { getCourseTimesAndRooms } from "../../../Util/dataUtil/course";
 import {
@@ -14,7 +14,14 @@ const SCALE_RATE = 2;
 const TD_BORDER = 1 * SCALE_RATE;
 const TRANSPARENT = "#00000000";
 
-const styles = () => ({
+// Rules may be functions of the component props (MUI v4 JSS style "dynamic values"); tss-react
+// passes the props to the style function instead, so resolve them here.
+const resolveRules = (rules, props) =>
+    Object.fromEntries(
+        Object.entries(rules).map(([name, rule]) => [name, typeof rule === "function" ? rule(props) : rule])
+    );
+
+const styleRules = {
     rootOuter: ({ tableOptions }) => ({
         width: tableOptions.tableWidth,
         height: tableOptions.tableHeight,
@@ -89,9 +96,10 @@ const styles = () => ({
         height: 0,
         width: "100%",
     },
-});
+};
+const styles = (_theme, props) => resolveRules(styleRules, props);
 
-const courseStyles = (theme) => ({
+const courseStyleRules = {
     course: (props) => {
         const cellHeight = props.cellHeight;
         const courseLength = props.length;
@@ -154,9 +162,10 @@ const courseStyles = (theme) => ({
     room: ({ tableOptions }) => ({
         display: tableOptions.showRoom ? "inline" : "none",
     }),
-});
+};
+const courseStyles = (_theme, props) => resolveRules(courseStyleRules, props);
 
-const TimeTableCourse = withStyles(courseStyles)((props) => {
+const TimeTableCourse = withStyles((props) => {
     const { tableOptions, course, roomCode, roomName, classes } = props;
 
     return (
@@ -180,7 +189,7 @@ const TimeTableCourse = withStyles(courseStyles)((props) => {
             </div>
         </div>
     );
-});
+}, courseStyles);
 
 const makeCourseClasses = (
     courseIds,
@@ -365,4 +374,4 @@ const TimeTable = ({
     );
 };
 
-export default withStyles(styles)(TimeTable);
+export default withStyles(TimeTable, styles);

@@ -1,7 +1,7 @@
 import Desktop from './Desktop'
 import Mobile from './Mobile'
 import { Typography, Collapse } from '@mui/material';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import { KeyboardArrowDown, LabelImportant } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
 import { urlTransform } from './markdownUrlTransform';
@@ -88,7 +88,42 @@ const BOARD_TYPES = ['通知', '更新', '錯誤', '修復']
 //     }
 // ]
 
-export const Post = withStyles((theme) => ({
+export const Post = withStyles((props) => {
+    const { classes, priority, type, title, content, expanded, timestamp, expandToggle } = props
+    return (
+        <div className={priority > 0 ? classes.priorityPost : classes.normalPost}>
+            <div className={classes.post} onClick={evt => expandToggle()} style={{ cursor: content ? 'pointer' : 'default' }}>
+                <div style={{ width: '24px', height: '24px', flexShrink: '0' }}>
+                    {priority > 0 && <LabelImportant color="primary" />}
+                </div>
+                <div className={classes.badge} style={{ background: ['#2196F3', '#FF9800', '#F44336', '#4CAF50'][type] }}>
+                    {BOARD_TYPES[type]}
+                </div>
+                <Typography variant='subtitle2' style={{ overflow: 'hidden', display: 'flex', flexGrow: 1, margin: '2px 0px' }}>{title}</Typography>
+                {
+                    content && <div style={{ width: '24px', height: '24px', flexShrink: '0' }}>
+                        <KeyboardArrowDown style={{
+                            transform: `rotate(${expanded ? -180 : 0}deg)`,
+                            transition: 'transform 0.3s'
+                        }} />
+                    </div>
+                }
+                <div>{timestamp}</div>
+            </div>
+            {
+                content &&
+                <Collapse in={expanded}>
+                    <div className={classes.content} style={
+                        props.hasOwnProperty('mobile') ? { borderTop: '1px solid #bbbbbb' } :
+                            { transition: 'border-top-width 0.3s', borderTop: expanded ? '1px solid #bbbbbb' : '0px solid #bbbbbb' }
+                    }>
+                        <ReactMarkdown urlTransform={urlTransform}>{content}</ReactMarkdown>
+                    </div>
+                </Collapse>
+            }
+        </div>
+    )
+}, (theme) => ({
     post: {
         display: 'flex',
         flexDirection: 'row',
@@ -127,42 +162,7 @@ export const Post = withStyles((theme) => ({
             margin: `${theme.spacing(0.5)} 0px`
         }
     }
-}))((props) => {
-    const { classes, priority, type, title, content, expanded, timestamp, expandToggle } = props
-    return (
-        <div className={priority > 0 ? classes.priorityPost : classes.normalPost}>
-            <div className={classes.post} onClick={evt => expandToggle()} style={{ cursor: content ? 'pointer' : 'default' }}>
-                <div style={{ width: '24px', height: '24px', flexShrink: '0' }}>
-                    {priority > 0 && <LabelImportant color="primary" />}
-                </div>
-                <div className={classes.badge} style={{ background: ['#2196F3', '#FF9800', '#F44336', '#4CAF50'][type] }}>
-                    {BOARD_TYPES[type]}
-                </div>
-                <Typography variant='subtitle2' style={{ overflow: 'hidden', display: 'flex', flexGrow: 1, margin: '2px 0px' }}>{title}</Typography>
-                {
-                    content && <div style={{ width: '24px', height: '24px', flexShrink: '0' }}>
-                        <KeyboardArrowDown style={{
-                            transform: `rotate(${expanded ? -180 : 0}deg)`,
-                            transition: 'transform 0.3s'
-                        }} />
-                    </div>
-                }
-                <div>{timestamp}</div>
-            </div>
-            {
-                content &&
-                <Collapse in={expanded}>
-                    <div className={classes.content} style={
-                        props.hasOwnProperty('mobile') ? { borderTop: '1px solid #bbbbbb' } :
-                            { transition: 'border-top-width 0.3s', borderTop: expanded ? '1px solid #bbbbbb' : '0px solid #bbbbbb' }
-                    }>
-                        <ReactMarkdown urlTransform={urlTransform}>{content}</ReactMarkdown>
-                    </div>
-                </Collapse>
-            }
-        </div>
-    )
-})
+}))
 
 
 class Board extends React.Component {

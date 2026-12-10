@@ -1,5 +1,5 @@
 import { Collapse, Tabs } from "@mui/material";
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import { Cancel, Info, Warning } from "@mui/icons-material"
 import { useSnackbar } from "notistack"
 import React, { useEffect, useState } from 'react'
@@ -10,7 +10,7 @@ import StatisticsPanel from "../Components/StatisticsPanel"
 import UnusedItems from "../Components/UnusedItems"
 import { Base, CollapseButton, CollapsePaper, CollapseSave, CollapseText, ContainerGrid, ContainerPaper, Tab, TabPanel } from "./style"
 
-const useStyles = makeStyles({
+const useStyles = makeStyles()({
     view: {
         flexGrow: 1,
         "& > div": {
@@ -22,7 +22,7 @@ const useStyles = makeStyles({
 
 const SimulatorDesktopView = ({ dirty, importSuccess, onDirtyClose, onImportSuccessClose }) => {
     const { closeSnackbar } = useSnackbar()
-    const classes = useStyles()
+    const { classes } = useStyles()
     const [tabIndex, setTabIndex] = useState(0)
     const handleTabSwitch = (_, value) => setTabIndex(value)
 
@@ -57,11 +57,11 @@ const SimulatorDesktopView = ({ dirty, importSuccess, onDirtyClose, onImportSucc
                         </Tabs>
 
                         <SwipeableViews index={tabIndex} className={classes.view}>
-                            <TabPanel index={0}>
+                            <TabPanel $index={0}>
                                 <StatisticsPanel />
                             </TabPanel>
 
-                            <TabPanel index={1}>
+                            <TabPanel $index={1}>
                                 <CategoryPanel />
                             </TabPanel>
                         </SwipeableViews>

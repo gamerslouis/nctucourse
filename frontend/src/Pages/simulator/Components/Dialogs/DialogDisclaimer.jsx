@@ -10,7 +10,7 @@ import {
     FormControlLabel as MuiFormControlLabel,
     FormGroup,
 } from "@mui/material";
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 
@@ -26,15 +26,15 @@ const Submit = styled.div`
     justify-content: center;
 `
 
-const FormControlLabel = withStyles({
+const FormControlLabel = withStyles(MuiFormControlLabel, {
     root: { userSelect: "none" }
-})(MuiFormControlLabel)
-const CircularProgress = withStyles({
+})
+const CircularProgress = withStyles(MuiCircularProgress, {
     root: {
         width: "36px !important",
         height: "36px !important"
     }
-})(MuiCircularProgress)
+})
 
 const defaultState = {
     checked: false,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
 import VisibilityIcon from '@mui/icons-material/Visibility';
@@ -135,4 +135,4 @@ const mapDispatchToProps = (dispatch) => ({
     }
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(CollectList))
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(CollectList, styles))

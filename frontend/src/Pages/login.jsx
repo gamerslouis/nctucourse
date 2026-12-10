@@ -1,5 +1,5 @@
 import React from 'react'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { Divider, Hidden } from '@mui/material';
@@ -7,7 +7,7 @@ import Board from '../Components/BulletinBoard'
 import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
 import { FETCH_STATUS } from '../Redux/Actions'
-import { withSnackbar } from 'notistack';
+import { withSnackbar } from '../Util/withSnackbar';
 import { api_url } from '../Util/dev';
 
 
@@ -80,7 +80,7 @@ class Login extends React.Component {
     componentDidMount() {
         if (new URLSearchParams(window.location.search).get('info') === '1') {
             this.props.enqueueSnackbar("請先登入以使用該功能",
-                { variant: 'info' }
+                { variant: 'info', preventDuplicate: true }
             )
         }
     }
@@ -192,4 +192,4 @@ const mapStateToProps = (state) => ({
     user: state.user
 })
 
-export default withSnackbar(connect(mapStateToProps)(withStyles(styles)(Login)))
+export default withSnackbar(connect(mapStateToProps)(withStyles(Login, styles)))

@@ -28,7 +28,7 @@ const History = () => {
   const { enqueueSnackbar } = useSnackbar();
   useEffect(() => {
     if (!loading && error) {
-      enqueueSnackbar("載入失敗!(網路錯誤)", { variant: "error" });
+      enqueueSnackbar("載入失敗!(網路錯誤)", { variant: "error", preventDuplicate: true });
     }
   }, [loading, error, enqueueSnackbar]);
 

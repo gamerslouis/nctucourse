@@ -24,9 +24,9 @@ const UnusedItems = props => {
         })
     }
     return (
-        <Base mobile={mobile}>
-            <Background open={open} onClick={handleClose} />
-            <Title open={open} onClick={toggleOpen}>
+        <Base $mobile={mobile}>
+            <Background $open={open} onClick={handleClose} />
+            <Title $open={open} onClick={toggleOpen}>
                 <Typography variant="h6">未分類課程</Typography>
                 <IconButton
                     onClick={handleSort}

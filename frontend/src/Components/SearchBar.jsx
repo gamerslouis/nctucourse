@@ -1,5 +1,5 @@
 import React from 'react';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import Paper from '@mui/material/Paper';
 import IconButton from '@mui/material/IconButton';
 import SearchIcon from '@mui/icons-material/Search';
@@ -33,4 +33,4 @@ const SearchBar = ({ className, style, onChange, onSearch, classes, value }) =>
         </div>
     </Paper>
 
-export default withStyles(style)(SearchBar)
+export default withStyles(SearchBar, style)

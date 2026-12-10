@@ -1,5 +1,5 @@
 import { Typography, LinearProgress } from '@mui/material';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import React from 'react'
 import { Post } from '.'
 
@@ -68,4 +68,4 @@ class Board extends React.Component {
     }
 }
 
-export default withStyles(style)(Board);
+export default withStyles(Board, style);

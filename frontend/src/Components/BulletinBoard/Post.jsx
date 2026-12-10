@@ -1,5 +1,5 @@
 import { Typography, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import { KeyboardArrowDown, LabelImportant } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
 import { urlTransform } from './markdownUrlTransform';
@@ -40,13 +40,13 @@ const style = (theme) => ({
     }
 })
 
-const PlainAccordion = withStyles({
+const PlainAccordion = withStyles(Accordion, {
     root: {
         boxShadow: 'none',
         margin: '0px !important'
     }
-})(Accordion);
-const PlainAccordionSummary = withStyles({
+});
+const PlainAccordionSummary = withStyles(AccordionSummary, {
     root: {
         minHeight: '40px',
         '&$expanded': {
@@ -61,8 +61,8 @@ const PlainAccordionSummary = withStyles({
         }
     },
     expanded: {}
-})(AccordionSummary)
-const PlainAccordionDetails = withStyles(theme => ({
+})
+const PlainAccordionDetails = withStyles(AccordionDetails, theme => ({
     root: {
         display: 'flex',
         flexDirection: 'column',
@@ -71,7 +71,7 @@ const PlainAccordionDetails = withStyles(theme => ({
             margin: `${theme.spacing(0.5)} 0px`
         }
     }
-}))(AccordionDetails)
+}))
 
 const Post = ({ classes, pinned, type, title, content, expanded, timestamp, expandToggle }) => (
     <>
@@ -118,4 +118,4 @@ const Post = ({ classes, pinned, type, title, content, expanded, timestamp, expa
     </>
 )
 
-export default withStyles(style)(Post)
+export default withStyles(Post, style)

@@ -1,40 +1,38 @@
 import {
     Button,
-    createTheme,
     Typography,
     ThemeProvider,
-    StyledEngineProvider,
     LinearProgress,
-    adaptV4Theme,
 } from '@mui/material';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import { blue, green, orange, red } from '@mui/material/colors';
 import React from 'react'
 import { Post } from '.'
+import { createV4Theme } from '../../theme'
 
 const TYPE_THEME = [
-    createTheme(adaptV4Theme({
+    createV4Theme({
         palette: {
             primary: blue
         }
-    })),
-    createTheme(adaptV4Theme({
+    }),
+    createV4Theme({
         palette: {
             primary: orange,
             contrastThreshold: 1
         }
-    })),
-    createTheme(adaptV4Theme({
+    }),
+    createV4Theme({
         palette: {
             primary: red
         }
-    })),
-    createTheme(adaptV4Theme({
+    }),
+    createV4Theme({
         palette: {
             primary: green,
             contrastThreshold: 1
         }
-    }))
+    })
 ]
 
 const style = theme => ({
@@ -131,50 +129,42 @@ class Board extends React.Component {
                         <Typography variant="subtitle2" style={{ flexShrink: 0 }}>
                             顯示：
                         </Typography>
-                        <StyledEngineProvider injectFirst>
-                            <ThemeProvider theme={TYPE_THEME[0]}>
-                                <Button disableElevation size="small" variant={this.state.hidden[0] ? "outlined" : "contained"}
-                                    color="primary" className={classes.btn}
-                                    onClick={evt => {
-                                        const hidden = this.state.hidden.slice()
-                                        hidden[0] = !hidden[0]
-                                        this.setState({ hidden })
-                                    }}>通知</Button>
-                            </ThemeProvider>
-                        </StyledEngineProvider>
-                        <StyledEngineProvider injectFirst>
-                            <ThemeProvider theme={TYPE_THEME[1]}>
-                                <Button disableElevation size="small" variant={this.state.hidden[1] ? "outlined" : "contained"}
-                                    color="primary" className={classes.btn}
-                                    onClick={evt => {
-                                        const hidden = this.state.hidden.slice()
-                                        hidden[1] = !hidden[1]
-                                        this.setState({ hidden })
-                                    }}>更新</Button>
-                            </ThemeProvider>
-                        </StyledEngineProvider>
-                        <StyledEngineProvider injectFirst>
-                            <ThemeProvider theme={TYPE_THEME[2]}>
-                                <Button disableElevation size="small" variant={this.state.hidden[2] ? "outlined" : "contained"}
-                                    color="primary" className={classes.btn}
-                                    onClick={evt => {
-                                        const hidden = this.state.hidden.slice()
-                                        hidden[2] = !hidden[2]
-                                        this.setState({ hidden })
-                                    }}>錯誤</Button>
-                            </ThemeProvider>
-                        </StyledEngineProvider>
-                        <StyledEngineProvider injectFirst>
-                            <ThemeProvider theme={TYPE_THEME[3]}>
-                                <Button disableElevation size="small" variant={this.state.hidden[3] ? "outlined" : "contained"}
-                                    color="primary" className={classes.btn}
-                                    onClick={evt => {
-                                        const hidden = this.state.hidden.slice()
-                                        hidden[3] = !hidden[3]
-                                        this.setState({ hidden })
-                                    }}>已修復</Button>
-                            </ThemeProvider>
-                        </StyledEngineProvider>
+                        <ThemeProvider theme={TYPE_THEME[0]}>
+                            <Button disableElevation size="small" variant={this.state.hidden[0] ? "outlined" : "contained"}
+                                color="primary" className={classes.btn}
+                                onClick={evt => {
+                                    const hidden = this.state.hidden.slice()
+                                    hidden[0] = !hidden[0]
+                                    this.setState({ hidden })
+                                }}>通知</Button>
+                        </ThemeProvider>
+                        <ThemeProvider theme={TYPE_THEME[1]}>
+                            <Button disableElevation size="small" variant={this.state.hidden[1] ? "outlined" : "contained"}
+                                color="primary" className={classes.btn}
+                                onClick={evt => {
+                                    const hidden = this.state.hidden.slice()
+                                    hidden[1] = !hidden[1]
+                                    this.setState({ hidden })
+                                }}>更新</Button>
+                        </ThemeProvider>
+                        <ThemeProvider theme={TYPE_THEME[2]}>
+                            <Button disableElevation size="small" variant={this.state.hidden[2] ? "outlined" : "contained"}
+                                color="primary" className={classes.btn}
+                                onClick={evt => {
+                                    const hidden = this.state.hidden.slice()
+                                    hidden[2] = !hidden[2]
+                                    this.setState({ hidden })
+                                }}>錯誤</Button>
+                        </ThemeProvider>
+                        <ThemeProvider theme={TYPE_THEME[3]}>
+                            <Button disableElevation size="small" variant={this.state.hidden[3] ? "outlined" : "contained"}
+                                color="primary" className={classes.btn}
+                                onClick={evt => {
+                                    const hidden = this.state.hidden.slice()
+                                    hidden[3] = !hidden[3]
+                                    this.setState({ hidden })
+                                }}>已修復</Button>
+                        </ThemeProvider>
                     </div>
                 </div>
             </div>
@@ -182,4 +172,4 @@ class Board extends React.Component {
     }
 }
 
-export default withStyles(style)(Board);
+export default withStyles(Board, style);

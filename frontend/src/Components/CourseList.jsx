@@ -1,9 +1,9 @@
 import React from 'react';
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles()((theme) => ({
     root: {
         width: '100%',
         backgroundColor: theme.palette.background.paper,
@@ -11,7 +11,7 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export default function CourseList(props) {
-    const classes = useStyles();
+    const { classes } = useStyles();
     const { courseListItems } = props
     // let items = courseListItems
     let items = [[], ...courseListItems].reduce((a, c, i) =>

@@ -2,17 +2,18 @@ import React from 'react';
 import { legacy_createStore as createStore, applyMiddleware, compose } from 'redux'
 import { Provider } from 'react-redux'
 import { thunk } from 'redux-thunk'
-import { ThemeProvider, StyledEngineProvider, createTheme, adaptV4Theme } from '@mui/material/styles';
+import { ThemeProvider, StyledEngineProvider } from '@mui/material/styles';
 import { SnackbarProvider } from 'notistack';
 import CssBaseLine from '@mui/material/CssBaseline'
 import Reducers from './Redux/Reducers/index'
 import Router from './Router'
 import AuthenticationProvider from './Components/AuthenticationProvider'
 import { isDev } from './Util/dev'
+import { createV4Theme } from './theme'
 
 import Footer from './Components/footer'
 
-const theme = createTheme(adaptV4Theme({
+const theme = createV4Theme({
   breakpoints: { // use bootstrap breakpoint value
     values: {
       xs: 0,
@@ -25,7 +26,7 @@ const theme = createTheme(adaptV4Theme({
   typography: {
     "fontFamily": `'Noto Sans TC', sans-serif`,
   }
-}))
+})
 
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 const store = createStore(Reducers, composeEnhancers(applyMiddleware(thunk)))

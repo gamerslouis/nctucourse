@@ -1,5 +1,5 @@
 import React from 'react'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import { Card, Container, Divider, Hidden, TextField, Typography, Button } from '@mui/material';
 import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
@@ -7,21 +7,7 @@ import { setNickname } from '../Redux/Actions'
 import { Check, Edit } from '@mui/icons-material';
 import axios from 'axios'
 
-const Nickname = withStyles(theme => ({
-    root: {
-        display: 'inline-flex',
-        alignItems: 'center'
-    },
-    iconBtn: {
-        marginLeft: '8px',
-        color: 'rgba(0, 0, 0, 0.6)',
-        cursor: 'pointer',
-        transform: 'scale(0.8)',
-        '&:hover': {
-            color: 'rgba(0, 0, 0, 0.85)'
-        }
-    }
-}))(({ classes, nickname, setNickname, ...otherProps }) => {
+const Nickname = withStyles(({ classes, nickname, setNickname, ...otherProps }) => {
     const [editing, setEditing] = React.useState(false)
     const [nick, setNick] = React.useState(nickname)
     React.useEffect(() => {
@@ -36,7 +22,7 @@ const Nickname = withStyles(theme => ({
             {
                 editing
                     ?
-                    <div className={classes.root} {...otherProps}>
+                    <div {...otherProps} className={classes.root}>
                         <TextField variant="outlined" size="small" value={nick} onChange={evt => setNick(evt.target.value)}
                             onKeyDown={evt => {
                                 if (evt.key === 'Enter')
@@ -45,14 +31,28 @@ const Nickname = withStyles(theme => ({
                         <Check className={classes.iconBtn} onClick={save} />
                     </div>
                     :
-                    <div className={classes.root} {...otherProps}>
+                    <div {...otherProps} className={classes.root}>
                         <Typography style={{ width: 'fit-content' }}>{nick}</Typography>
                         <Edit className={classes.iconBtn} onClick={() => setEditing(true)} />
                     </div>
             }
         </>
     )
-})
+}, theme => ({
+    root: {
+        display: 'inline-flex',
+        alignItems: 'center'
+    },
+    iconBtn: {
+        marginLeft: '8px',
+        color: 'rgba(0, 0, 0, 0.6)',
+        cursor: 'pointer',
+        transform: 'scale(0.8)',
+        '&:hover': {
+            color: 'rgba(0, 0, 0, 0.85)'
+        }
+    }
+}))
 
 const disconnect = (id) => {
     if (window.confirm("確定解除綁定?")) {

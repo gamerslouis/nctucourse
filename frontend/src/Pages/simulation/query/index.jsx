@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
 import FormControl from '@mui/material/FormControl';
@@ -280,4 +280,4 @@ const mapDispatchToProps = (dispatch) => ({
     },
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(Index))
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(Index, styles))

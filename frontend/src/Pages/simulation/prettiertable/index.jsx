@@ -4,7 +4,7 @@ import { connect } from "react-redux";
 import { fetchDatabase } from "../../../Redux/Actions";
 import Setting from "./setting";
 import Table from "./table";
-import { withSnackbar } from "notistack";
+import { withSnackbar } from "../../../Util/withSnackbar";
 import useAxios from "axios-hooks";
 import FullLoading from "../../../Components/FullLoading";
 import axios from "axios";
@@ -86,6 +86,7 @@ const PrettierTable = ({
         if (Object.keys(allCourses).length !== 0 && courseIds.size === 0) {
             enqueueSnackbar("尚未加入任何課程，請至模擬排課頁面添加課程!", {
                 variant: "warning",
+                preventDuplicate: true,
                 action: () => (
                     <Button href={`/simulation?sem=${semester}`}>前往</Button>
                 ),
@@ -135,6 +136,7 @@ const PrettierTable = ({
                     "課程時間有重疊，請至模擬排課頁面隱藏重疊課程。",
                     {
                         variant: "warning",
+                        preventDuplicate: true,
                         action: () => (
                             <Button href={`/simulation?sem=${semester}`}>
                                 前往
@@ -150,6 +152,7 @@ const PrettierTable = ({
     useEffect(() => {
         enqueueSnackbar("特別注意: 目前尚無法保存設定，重新整理後設定會消失，請點擊匯出外觀設定保存。", {
             variant: "warning",
+            preventDuplicate: true,
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

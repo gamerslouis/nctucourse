@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import Grid from '@mui/material/Grid';
 import Hidden from '@mui/material/Hidden';
 import BottomNavigation from '@mui/material/BottomNavigation';
@@ -173,6 +173,7 @@ class Index extends React.Component {
                             open={mobileSetting}
                             onClose={() => this.setState({ mobileSetting: false })}
                             onOpen={() => this.setState({ mobileSetting: true })}
+                            ModalProps={{ keepMounted: false }}
                         >
                             <Setting mobile semester={this.props.semester} />
                         </SwipeableDrawer>
@@ -190,4 +191,4 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
     fetchDatabase: () => dispatch(fetchDatabase(ownProps.semester))
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(Index))
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(Index, styles))

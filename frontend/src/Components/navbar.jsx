@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import makeStyles from '@mui/styles/makeStyles';
+import { makeStyles } from 'tss-react/mui';
 import { connect } from 'react-redux'
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -18,13 +18,13 @@ import {
     MenuItem,
     Avatar,
 } from '@mui/material';
-import withStyles from '@mui/styles/withStyles';
+import { withStyles } from 'tss-react/mui';
 import logo256 from '../Resources/logo256.png'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { KeyboardArrowDown } from '@mui/icons-material';
 import { api_url } from '../Util/dev';
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles()((theme) => ({
     root: {
         flexGrow: 1,
         [theme.breakpoints.up('md')]: {
@@ -52,12 +52,12 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const NavMenuDropdown = withStyles(theme => ({
+const NavMenuDropdown = withStyles(Menu, theme => ({
     paper: {
         borderTopLeftRadius: '0px',
         borderTopRightRadius: '0px'
     }
-}))(Menu)
+}))
 
 const NavMenu = (props) => {
     const [anchorEl, setAnchorEl] = React.useState(null);
@@ -87,7 +87,6 @@ const NavMenu = (props) => {
                     style: { backgroundColor: "#3f51b5", color: "white" }
                 }}
                 elevation={0}
-                getContentAnchorEl={null}
                 anchorEl={anchorEl}
                 open={Boolean(anchorEl)}
                 onClose={handleClose}
@@ -123,12 +122,7 @@ const NavMenuItem = (props) => (
     />
 )
 
-const NavProfile = withStyles(theme => ({
-    navBtn: {
-        paddingLeft: '12px',
-        color: 'white'
-    }
-}))(({ classes, username, nickname }) => {
+const NavProfile = withStyles(({ classes, username, nickname }) => {
     const [anchorEl, setAnchorEl] = React.useState(null)
     return (
         <>
@@ -161,10 +155,15 @@ const NavProfile = withStyles(theme => ({
             </NavMenuDropdown>
         </>
     )
-})
+}, theme => ({
+    navBtn: {
+        paddingLeft: '12px',
+        color: 'white'
+    }
+}))
 
 const Navbar = (props) => {
-    const classes = useStyles();
+    const { classes } = useStyles();
     const { user } = props
     const [show, setShow] = useState(false)
     return (
