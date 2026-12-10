@@ -1,5 +1,18 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, ListItemIcon, makeStyles, Menu, MenuItem, Typography } from "@material-ui/core"
-import { ArrowDownward, ArrowUpward, MoreVert } from "@material-ui/icons"
+import {
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    IconButton,
+    ListItemIcon,
+    Menu,
+    MenuItem,
+    Typography,
+} from "@mui/material";
+import makeStyles from '@mui/styles/makeStyles';
+import { ArrowDownward, ArrowUpward, MoreVert } from "@mui/icons-material"
 import React, { useContext, useState } from "react"
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
@@ -36,11 +49,11 @@ const Item = ({ catid, cat_name, index, handleMenuOpen }) => {
                             className={classes.itemName} {...provided.dragHandleProps}>
                             {cat_name}
                         </Typography>
-                        <IconButton onClick={handleClick}><MoreVert /></IconButton>
+                        <IconButton onClick={handleClick} size="large"><MoreVert /></IconButton>
                     </div>
             }
         </Draggable>
-    )
+    );
 }
 
 const DialogLayoutArrange = ({ open, onClose }) => {

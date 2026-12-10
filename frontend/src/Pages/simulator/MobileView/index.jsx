@@ -1,5 +1,5 @@
-import { BottomNavigationAction, Button, IconButton, Slide } from "@material-ui/core"
-import { Apps, BarChart, Cancel, List, Settings } from "@material-ui/icons"
+import { BottomNavigationAction, Button, IconButton, Slide } from "@mui/material"
+import { Apps, BarChart, Cancel, List, Settings } from "@mui/icons-material"
 import { useSnackbar } from "notistack"
 import React, { useEffect, useState } from "react"
 import CategoryPanel from "../Components/CategoryPanel"
@@ -33,10 +33,13 @@ const SimulatorMobileView = ({ dirty, importSuccess, onDirtyClose, onImportSucce
                 variant: "info",
                 persist: true,
                 action: key => (
-                    <IconButton color="primary" onClick={() => {
-                        closeSnackbar(key)
-                        onImportSuccessClose()
-                    }}><Cancel /></IconButton>
+                    <IconButton
+                        color="primary"
+                        onClick={() => {
+                            closeSnackbar(key)
+                            onImportSuccessClose()
+                        }}
+                        size="large"><Cancel /></IconButton>
                 ),
                 anchorOrigin: {
                     vertical: "top",

@@ -1,21 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux'
-import { withStyles } from '@material-ui/core/styles';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Switch from '@material-ui/core/Switch';
-import FormControl from '@material-ui/core/FormControl';
-import NativeSelect from '@material-ui/core/NativeSelect';
-import Button from '@material-ui/core/Button';
-import IconButton from '@material-ui/core/IconButton';
-import AddIcon from '@material-ui/icons/Add';
-import RemoveIcon from '@material-ui/icons/Remove';
+import withStyles from '@mui/styles/withStyles';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Switch from '@mui/material/Switch';
+import FormControl from '@mui/material/FormControl';
+import NativeSelect from '@mui/material/NativeSelect';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
 import CourseList from '../../../Components/CourseList'
 import { getCoursesIdByDepId, getCoursesFromIds, campusCodeMap } from '../../../Util/dataUtil/course'
 import CourseListItem from '../../../Components/CourseListItem'
 import { addCollectCourse, removeCollectCourse, setSearchCourseList } from '../../../Redux/Actions/index'
 import SearchBar from '../../../Components/SearchBar'
-import PlaceIcon from '@material-ui/icons/Place';
-import { Checkbox, FormGroup, Menu, Typography } from '@material-ui/core';
+import PlaceIcon from '@mui/icons-material/Place';
+import { Checkbox, FormGroup, Menu, Typography } from '@mui/material';
 
 const styles = (theme) => ({
     root: {
@@ -109,40 +109,38 @@ function CampusFilterSelect({onFilterChange}) {
     onFilterChange(filters);
   }, [filters, onFilterChange]);
 
-  return (
-    <>
-      <IconButton onClick={handleClick}>
-        <PlaceIcon />
-      </IconButton>
-      <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-        <FormGroup>
-          {Object.keys(campusCodeMap).map((key, i) => (
-            <FormControlLabel
-              style={{ marginLeft: 5 }}
-              key={i}
-              name={key}
-              control={
-                <Checkbox
-                  checked={filters.has(key)}
-                  onChange={() => {
-                    let newSet = null;
-                    if (filters.has(key)) {
-                      newSet = new Set([...filters].filter((x) => x !== key));
-                    } else {
-                      newSet = new Set([...filters, key]);
-                    }
-                    setFilters(newSet);
-                    updateStorage(newSet);
-                  }}
-                />
-              }
-              label={`${campusCodeMap[key]} [${key}]`}
-            />
-          ))}
-        </FormGroup>
-      </Menu>
-    </>
-  );
+  return <>
+    <IconButton onClick={handleClick} size="large">
+      <PlaceIcon />
+    </IconButton>
+    <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
+      <FormGroup>
+        {Object.keys(campusCodeMap).map((key, i) => (
+          <FormControlLabel
+            style={{ marginLeft: 5 }}
+            key={i}
+            name={key}
+            control={
+              <Checkbox
+                checked={filters.has(key)}
+                onChange={() => {
+                  let newSet = null;
+                  if (filters.has(key)) {
+                    newSet = new Set([...filters].filter((x) => x !== key));
+                  } else {
+                    newSet = new Set([...filters, key]);
+                  }
+                  setFilters(newSet);
+                  updateStorage(newSet);
+                }}
+              />
+            }
+            label={`${campusCodeMap[key]} [${key}]`}
+          />
+        ))}
+      </FormGroup>
+    </Menu>
+  </>;
 }
 
 class Index extends React.Component {
@@ -240,11 +238,11 @@ class Index extends React.Component {
                                 actions={
                                     (selectCourseIds.has(ele.cos_id)) ?
                                         (
-                                            < IconButton edge="end" onClick={() => removeCourse(ele.cos_id)}>
+                                            <IconButton edge="end" onClick={() => removeCourse(ele.cos_id)} size="large">
                                                 <RemoveIcon />
                                             </IconButton>)
                                         : (
-                                            < IconButton edge="end" onClick={() => addCourse(ele.cos_id)}>
+                                            <IconButton edge="end" onClick={() => addCourse(ele.cos_id)} size="large">
                                                 <AddIcon />
                                             </IconButton>
                                         )}
@@ -256,7 +254,8 @@ class Index extends React.Component {
                         </Typography>
                     </div>
                 </div>
-            </div >)
+            </div >
+        );
     }
 }
 

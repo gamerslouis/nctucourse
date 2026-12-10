@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Container, Typography, Link } from "@material-ui/core";
+import { Container, Typography, Link } from "@mui/material";
 import useAxios from 'axios-hooks'
 import { useSnackbar } from "notistack";
 

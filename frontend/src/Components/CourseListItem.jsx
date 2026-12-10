@@ -1,12 +1,12 @@
 import React from 'react';
 import { useSelector } from 'react-redux'
-import { makeStyles } from '@material-ui/core/styles';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
-import ListItemText from '@material-ui/core/ListItemText';
-import Chip from '@material-ui/core/Chip';
-import Typography from '@material-ui/core/Typography';
-import GradeIcon from '@material-ui/icons/Grade';
+import makeStyles from '@mui/styles/makeStyles';
+import ListItem from '@mui/material/ListItem';
+import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
+import ListItemText from '@mui/material/ListItemText';
+import Chip from '@mui/material/Chip';
+import Typography from '@mui/material/Typography';
+import GradeIcon from '@mui/icons-material/Grade';
 import { makeInfoPageUrl, origin_time_key_to_new } from '../Util/dataUtil/course'
 import { CourseTypeColorMap } from '../Util/style'
 

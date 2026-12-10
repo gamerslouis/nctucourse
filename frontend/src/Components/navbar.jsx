@@ -1,16 +1,27 @@
 import React, { useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
+import makeStyles from '@mui/styles/makeStyles';
 import { connect } from 'react-redux'
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
-import Button from '@material-ui/core/Button';
-import IconButton from '@material-ui/core/IconButton';
-import MenuIcon from '@material-ui/icons/Menu';
-import { Hidden, Drawer, List, ListItem, Divider, ButtonBase, Menu, MenuItem, withStyles, Avatar } from '@material-ui/core';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import {
+    Hidden,
+    Drawer,
+    List,
+    ListItem,
+    Divider,
+    ButtonBase,
+    Menu,
+    MenuItem,
+    Avatar,
+} from '@mui/material';
+import withStyles from '@mui/styles/withStyles';
 import logo256 from '../Resources/logo256.png'
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
-import { KeyboardArrowDown } from '@material-ui/icons';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { KeyboardArrowDown } from '@mui/icons-material';
 import { api_url } from '../Util/dev';
 
 const useStyles = makeStyles((theme) => ({
@@ -158,7 +169,7 @@ const Navbar = (props) => {
     const [show, setShow] = useState(false)
     return (
         <div className={classes.root}>
-            <Hidden smDown>
+            <Hidden mdDown>
                 <AppBar position="static">
                     <Toolbar className={classes.toolbar}>
                         <ButtonBase href="/">
@@ -204,8 +215,12 @@ const Navbar = (props) => {
                             交大課程助理
                         </Typography>
                         <div className={classes.grow} />
-                        <IconButton edge="start" className={classes.menuButton} color="inherit"
-                            onClick={() => setShow(true)}>
+                        <IconButton
+                            edge="start"
+                            className={classes.menuButton}
+                            color="inherit"
+                            onClick={() => setShow(true)}
+                            size="large">
                             <MenuIcon />
                         </IconButton>
                     </Toolbar>

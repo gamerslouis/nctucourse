@@ -1,4 +1,17 @@
-import { Button, ClickAwayListener, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, FormHelperText, InputBase, makeStyles, Paper, Tooltip } from "@material-ui/core"
+import {
+    Button,
+    ClickAwayListener,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    FormHelperText,
+    InputBase,
+    Paper,
+    Tooltip,
+} from "@mui/material";
+import makeStyles from '@mui/styles/makeStyles';
 import React, { useContext, useEffect, useState } from "react"
 import { SimulatorContext } from "../../Context"
 import { dumpTemplate, templateSanityCheck } from "../../utilities"

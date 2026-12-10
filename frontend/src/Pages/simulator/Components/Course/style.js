@@ -1,11 +1,12 @@
-import { Paper as MuiPaper, Typography as MuiTypography, withStyles } from "@material-ui/core"
-import { MoreVert } from "@material-ui/icons"
+import { Paper as MuiPaper, Typography as MuiTypography } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
+import { MoreVert } from "@mui/icons-material"
 import styled from "styled-components"
 
 export const Base = withStyles(theme => ({
     root: {
         marginBottom: theme.spacing(0.5),
-        padding: `${theme.spacing(1)}px ${theme.spacing(1.5)}px`,
+        padding: `${theme.spacing(1)} ${theme.spacing(1.5)}`,
         userSelect: "none"
     }
 }))(MuiPaper)

@@ -1,5 +1,5 @@
-import { Divider, List, ListItem, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, SwipeableDrawer, Switch as MuiSwitch } from "@material-ui/core"
-import { DeleteForever, FiberNew, GetApp, ImportExport, Input, PanTool, Sort, Subject, Vibration, Visibility } from "@material-ui/icons"
+import { Divider, List, ListItem, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, SwipeableDrawer, Switch as MuiSwitch } from "@mui/material"
+import { DeleteForever, FiberNew, GetApp, ImportExport, Input, PanTool, Sort, Subject, Vibration, Visibility } from "@mui/icons-material"
 import React, { useContext } from "react"
 import styled from "styled-components"
 import { SimulatorContext, SimulatorPropsContext } from "../Context"

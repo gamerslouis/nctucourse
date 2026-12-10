@@ -8,7 +8,7 @@ import {
   TableBody,
   Tooltip,
   Typography,
-} from "@material-ui/core";
+} from "@mui/material";
 import { makeKey, shouldMerge } from "./utils";
 
 const CourseTable = (props) => {

@@ -1,4 +1,5 @@
-import { BottomNavigation as MuiBottomNavigation, withStyles } from "@material-ui/core"
+import { BottomNavigation as MuiBottomNavigation } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import styled from "styled-components"
 
 export const Base = styled.div`

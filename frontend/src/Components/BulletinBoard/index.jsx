@@ -1,7 +1,8 @@
 import Desktop from './Desktop'
 import Mobile from './Mobile'
-import { Typography, withStyles, Collapse } from '@material-ui/core';
-import { KeyboardArrowDown, LabelImportant } from '@material-ui/icons';
+import { Typography, Collapse } from '@mui/material';
+import withStyles from '@mui/styles/withStyles';
+import { KeyboardArrowDown, LabelImportant } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
 import { urlTransform } from './markdownUrlTransform';
 import React from 'react'
@@ -111,7 +112,7 @@ export const Post = withStyles((theme) => ({
         }
     },
     badge: {
-        margin: `0px ${theme.spacing(1)}px`,
+        margin: `0px ${theme.spacing(1)}`,
         padding: '3px 6px',
         color: 'white',
         borderRadius: '.75rem',
@@ -123,7 +124,7 @@ export const Post = withStyles((theme) => ({
     content: {
         padding: '6px 8px 6px 45px',
         '& *': {
-            margin: `${theme.spacing(0.5)}px 0px`
+            margin: `${theme.spacing(0.5)} 0px`
         }
     }
 }))((props) => {

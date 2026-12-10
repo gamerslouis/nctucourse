@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container, Typography, Button, Paper, Grid } from '@material-ui/core';
+import { Container, Typography, Button, Paper, Grid } from '@mui/material';
 import nctu_gpa_rule from '../../Resources/nctu_gpa_rule.PNG'
 import * as gpaTool from '../../Util/dataUtil/gpa'
 import axios from 'axios';

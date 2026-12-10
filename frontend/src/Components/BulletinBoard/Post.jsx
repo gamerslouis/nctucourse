@@ -1,5 +1,6 @@
-import { Typography, withStyles, Accordion, AccordionSummary, AccordionDetails } from '@material-ui/core';
-import { KeyboardArrowDown, LabelImportant } from '@material-ui/icons';
+import { Typography, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
+import withStyles from '@mui/styles/withStyles';
+import { KeyboardArrowDown, LabelImportant } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
 import { urlTransform } from './markdownUrlTransform';
 import React from 'react'
@@ -28,7 +29,7 @@ const style = (theme) => ({
         background: '#fcfcfc'
     },
     badge: {
-        margin: `0px ${theme.spacing(1)}px`,
+        margin: `0px ${theme.spacing(1)}`,
         padding: '3px 6px',
         color: 'white',
         borderRadius: '.75rem',
@@ -67,7 +68,7 @@ const PlainAccordionDetails = withStyles(theme => ({
         flexDirection: 'column',
         background: '#f6f6f6',
         '& *': {
-            margin: `${theme.spacing(0.5)}px 0px`
+            margin: `${theme.spacing(0.5)} 0px`
         }
     }
 }))(AccordionDetails)

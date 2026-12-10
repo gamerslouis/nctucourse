@@ -1,25 +1,25 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import { withStyles } from '@material-ui/core/styles';
-import SwipeableDrawer from '@material-ui/core/SwipeableDrawer';
-import List from '@material-ui/core/List';
-import Divider from '@material-ui/core/Divider';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
-import ListItemText from '@material-ui/core/ListItemText';
-import ListSubheader from '@material-ui/core/ListSubheader';
-import SubjectIcon from '@material-ui/icons/Subject';
-import SportsBaseballIcon from '@material-ui/icons/SportsBaseball';
-import DateRangeIcon from '@material-ui/icons/DateRange';
-import ViewDayIcon from '@material-ui/icons/ViewDay';
-import DeleteIcon from '@material-ui/icons/Delete';
-import SettingsIcon from '@material-ui/icons/Settings';
-import RoomIcon from '@material-ui/icons/Room';
-import GetAppIcon from '@material-ui/icons/GetApp';
-import TranslateIcon from '@material-ui/icons/Translate';
-import Fab from '@material-ui/core/Fab';
-import Switch from '@material-ui/core/Switch';
+import withStyles from '@mui/styles/withStyles';
+import SwipeableDrawer from '@mui/material/SwipeableDrawer';
+import List from '@mui/material/List';
+import Divider from '@mui/material/Divider';
+import ListItem from '@mui/material/ListItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
+import ListItemText from '@mui/material/ListItemText';
+import ListSubheader from '@mui/material/ListSubheader';
+import SubjectIcon from '@mui/icons-material/Subject';
+import SportsBaseballIcon from '@mui/icons-material/SportsBaseball';
+import DateRangeIcon from '@mui/icons-material/DateRange';
+import ViewDayIcon from '@mui/icons-material/ViewDay';
+import DeleteIcon from '@mui/icons-material/Delete';
+import SettingsIcon from '@mui/icons-material/Settings';
+import RoomIcon from '@mui/icons-material/Room';
+import GetAppIcon from '@mui/icons-material/GetApp';
+import TranslateIcon from '@mui/icons-material/Translate';
+import Fab from '@mui/material/Fab';
+import Switch from '@mui/material/Switch';
 import { actions, clearAllUserCourse, updateSetting, loadSavedSettings } from '../../../Redux/Actions/index'
 import { DownloadAsImage } from '../../../Util/dataUtil/imageExport';
 

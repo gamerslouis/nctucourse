@@ -1,5 +1,5 @@
-import { IconButton, Typography } from "@material-ui/core"
-import { DragHandle, ExpandMore, Sort } from "@material-ui/icons"
+import { IconButton, Typography } from "@mui/material"
+import { DragHandle, ExpandMore, Sort } from "@mui/icons-material"
 import React, { useContext, useState } from "react"
 import { Draggable, Droppable } from "@hello-pangea/dnd"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
@@ -31,7 +31,7 @@ const Category = ({ catid, index }) => {
                         <AccordionSummary expandIcon={<ExpandMore />}>
                             <div onClick={stopPropagation} {...provided.dragHandleProps}><DragHandle /></div>
                             <Typography>{context.cat_names[catid]}</Typography>
-                            <IconButton onClick={handleSort}><Sort /></IconButton>
+                            <IconButton onClick={handleSort} size="large"><Sort /></IconButton>
                         </AccordionSummary>
                         <AccordionDetails>
                             <Paper variant="outlined">
@@ -60,7 +60,7 @@ const Category = ({ catid, index }) => {
                     </Accordion>
             }
         </Draggable>
-    )
+    );
 }
 
 export default React.memo(Category)

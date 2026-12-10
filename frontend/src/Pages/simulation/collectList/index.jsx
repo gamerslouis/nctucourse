@@ -1,14 +1,14 @@
 import React from 'react';
 import { connect } from 'react-redux'
-import { withStyles } from '@material-ui/core/styles';
-import IconButton from '@material-ui/core/IconButton';
-import DeleteIcon from '@material-ui/icons/Delete';
-import VisibilityIcon from '@material-ui/icons/Visibility';
-import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
-import OutlinedInput from '@material-ui/core/OutlinedInput';
-import InputAdornment from '@material-ui/core/InputAdornment';
-import FormControl from '@material-ui/core/FormControl';
-import ClearIcon from '@material-ui/icons/Clear';
+import withStyles from '@mui/styles/withStyles';
+import IconButton from '@mui/material/IconButton';
+import DeleteIcon from '@mui/icons-material/Delete';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import InputAdornment from '@mui/material/InputAdornment';
+import FormControl from '@mui/material/FormControl';
+import ClearIcon from '@mui/icons-material/Clear';
 import CourseList from '../../../Components/CourseList'
 import CourseListItem from '../../../Components/CourseListItem'
 import { removeCollectCourse, toggleCollectCourseVisible } from '../../../Redux/Actions/index'
@@ -71,7 +71,7 @@ class CollectList extends React.Component {
                                     <IconButton
                                         aria-label="clear filter"
                                         onClick={() => this.setState({ filter: '' })}
-                                    >
+                                        size="large">
                                         <ClearIcon />
                                     </IconButton>
                                 </InputAdornment>
@@ -92,16 +92,22 @@ class CollectList extends React.Component {
                                     <React.Fragment>
                                         {
                                             timetableIds.has(ele.cos_id) ?
-                                                (<IconButton edge="end" onClick={() => setTimetableVisible(ele.cos_id, false)}>
+                                                (<IconButton
+                                                edge="end"
+                                                onClick={() => setTimetableVisible(ele.cos_id, false)}
+                                                size="large">
                                                     <VisibilityIcon />
                                                 </IconButton>) :
-                                                (<IconButton edge="end" onClick={() => setTimetableVisible(ele.cos_id, true)}>
+                                                (<IconButton
+                                                edge="end"
+                                                onClick={() => setTimetableVisible(ele.cos_id, true)}
+                                                size="large">
                                                     <VisibilityOffIcon />
                                                 </IconButton>
                                                 )
 
                                         }
-                                        <IconButton edge="end" onClick={() => removeCourse(ele.cos_id)}>
+                                        <IconButton edge="end" onClick={() => removeCourse(ele.cos_id)} size="large">
                                             <DeleteIcon />
                                         </IconButton>
                                     </React.Fragment>

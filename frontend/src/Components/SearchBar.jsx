@@ -1,9 +1,9 @@
 import React from 'react';
-import { withStyles } from '@material-ui/core/styles';
-import Paper from '@material-ui/core/Paper';
-import IconButton from '@material-ui/core/IconButton';
-import SearchIcon from '@material-ui/icons/Search';
-import InputBase from '@material-ui/core/InputBase';
+import withStyles from '@mui/styles/withStyles';
+import Paper from '@mui/material/Paper';
+import IconButton from '@mui/material/IconButton';
+import SearchIcon from '@mui/icons-material/Search';
+import InputBase from '@mui/material/InputBase';
 
 const style = (theme) => ({
     input: {
@@ -22,8 +22,12 @@ const SearchBar = ({ className, style, onChange, onSearch, classes, value }) =>
             value={value}
         />
         <div>
-            <IconButton type="submit" aria-label="search" color="secondary"
-                onClick={onSearch}>
+            <IconButton
+                type="submit"
+                aria-label="search"
+                color="secondary"
+                onClick={onSearch}
+                size="large">
                 <SearchIcon />
             </IconButton>
         </div>

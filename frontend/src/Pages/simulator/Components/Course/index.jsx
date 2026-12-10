@@ -1,5 +1,5 @@
-import { Divider, Typography } from "@material-ui/core"
-import { Link } from "@material-ui/icons"
+import { Divider, Typography } from "@mui/material"
+import { Link } from "@mui/icons-material"
 import React, { useContext } from "react"
 import { Draggable } from "@hello-pangea/dnd"
 import { SimulatorPropsContext } from "../../Context"

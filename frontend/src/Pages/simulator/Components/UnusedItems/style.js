@@ -1,4 +1,5 @@
-import { IconButton as MuiIconButton, Paper, Typography as MuiTypography, withStyles } from "@material-ui/core";
+import { IconButton as MuiIconButton, Paper, Typography as MuiTypography } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import styled from "styled-components";
 
 export const Base = styled.div`

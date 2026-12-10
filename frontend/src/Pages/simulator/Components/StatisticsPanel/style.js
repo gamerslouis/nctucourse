@@ -1,5 +1,6 @@
-import { Button as MuiButton, LinearProgress, TableCell as MuiTableCell, withStyles } from "@material-ui/core"
-import { lightBlue } from "@material-ui/core/colors"
+import { Button as MuiButton, LinearProgress, TableCell as MuiTableCell } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
+import { lightBlue } from "@mui/material/colors"
 import styled from "styled-components"
 
 export const Base = styled.div`
@@ -27,7 +28,7 @@ export const TableCell = withStyles(theme => ({
     sizeSmall: {
         padding: "6px 4px",
         "&:last-child": { paddingRight: 4 },
-        [theme.breakpoints.down("sm")]: {
+        [theme.breakpoints.down('md')]: {
             paddingTop: 10,
             paddingBottom: 10
         }

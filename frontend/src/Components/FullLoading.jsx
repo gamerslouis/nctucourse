@@ -1,6 +1,6 @@
 import React from 'react';
-import { withStyles } from '@material-ui/styles';
-import CircularProgress from '@material-ui/core/CircularProgress';
+import { withStyles } from '@mui/styles';
+import CircularProgress from '@mui/material/CircularProgress';
 
 const styles = theme => ({
     root: {

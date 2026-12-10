@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { withStyles } from "@material-ui/core/styles";
+import withStyles from '@mui/styles/withStyles';
 import clsx from "clsx";
 import { getCourseTimesAndRooms } from "../../../Util/dataUtil/course";
 import {

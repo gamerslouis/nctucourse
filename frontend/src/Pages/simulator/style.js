@@ -1,4 +1,5 @@
-import { Fab, withStyles } from "@material-ui/core"
+import { Fab } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import styled from "styled-components"
 
 export const Base = styled.div`

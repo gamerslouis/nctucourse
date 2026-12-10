@@ -1,4 +1,9 @@
-import { Accordion as MuiAccordion, AccordionDetails as MuiAccordionDetails, AccordionSummary as MuiAccordionSummary, withStyles } from "@material-ui/core"
+import {
+    Accordion as MuiAccordion,
+    AccordionDetails as MuiAccordionDetails,
+    AccordionSummary as MuiAccordionSummary,
+} from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import styled from "styled-components"
 
 export const Base = styled.div`

@@ -1,4 +1,14 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormHelperText, InputAdornment, OutlinedInput as MuiOutlinedInput, withStyles } from "@material-ui/core"
+import {
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
+    FormHelperText,
+    InputAdornment,
+    OutlinedInput as MuiOutlinedInput,
+} from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import React, { useContext, useEffect, useState } from "react"
 import styled from "styled-components"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"

@@ -1,4 +1,11 @@
-import { Accordion as MuiAccordion, AccordionDetails as MuiAccordionDetails, AccordionSummary as MuiAccordionSummary, Paper as MuiPaper, withStyles } from "@material-ui/core"
+import {
+    Accordion as MuiAccordion,
+    AccordionDetails as MuiAccordionDetails,
+    AccordionSummary as MuiAccordionSummary,
+    Paper as MuiPaper,
+} from "@mui/material";
+
+import withStyles from '@mui/styles/withStyles';
 
 export const Accordion = withStyles({
     root: {
@@ -60,7 +67,7 @@ export const AccordionSummary = withStyles({
 })(MuiAccordionSummary)
 
 export const AccordionDetails = withStyles((theme) => ({
-    root: { padding: `${theme.spacing(1)}px 0px` }
+    root: { padding: `${theme.spacing(1)} 0px` }
 }))(MuiAccordionDetails)
 
 export const Paper = withStyles(theme => ({

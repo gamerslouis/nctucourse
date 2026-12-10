@@ -1,5 +1,6 @@
-import { Collapse, makeStyles, Tabs } from "@material-ui/core"
-import { Cancel, Info, Warning } from "@material-ui/icons"
+import { Collapse, Tabs } from "@mui/material";
+import makeStyles from '@mui/styles/makeStyles';
+import { Cancel, Info, Warning } from "@mui/icons-material"
 import { useSnackbar } from "notistack"
 import React, { useEffect, useState } from 'react'
 import SwipeableViews from "../../../Components/SwipeableViews"

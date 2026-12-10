@@ -1,5 +1,5 @@
-import { Collapse } from "@material-ui/core"
-import { KeyboardArrowDown, Sort } from "@material-ui/icons"
+import { Collapse } from "@mui/material"
+import { KeyboardArrowDown, Sort } from "@mui/icons-material"
 import React, { useContext, useState } from "react"
 import { Droppable } from "@hello-pangea/dnd"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
@@ -28,11 +28,14 @@ const UnusedItems = props => {
             <Background open={open} onClick={handleClose} />
             <Title open={open} onClick={toggleOpen}>
                 <Typography variant="h6">未分類課程</Typography>
-                <IconButton onClick={handleSort} style={{
-                    opacity: open ? 1 : 0,
-                    visibility: open ? "visible" : "hidden",
-                    transition: "visibility 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, opacity 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms"
-                }}><Sort /></IconButton>
+                <IconButton
+                    onClick={handleSort}
+                    style={{
+                        opacity: open ? 1 : 0,
+                        visibility: open ? "visible" : "hidden",
+                        transition: "visibility 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, opacity 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms"
+                    }}
+                    size="large"><Sort /></IconButton>
                 <KeyboardArrowDown style={{ marginLeft: 6, transform: `scaleY(${open ? 1 : -1})`, transition: "transform .3s" }} />
             </Title>
             <Collapse in={open} unmountOnExit={true}>
@@ -62,7 +65,7 @@ const UnusedItems = props => {
                 </CollapseBase>
             </Collapse>
         </Base>
-    )
+    );
 }
 
 export default React.memo(UnusedItems)

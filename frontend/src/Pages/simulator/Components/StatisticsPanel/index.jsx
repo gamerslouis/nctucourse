@@ -1,5 +1,6 @@
-import { LinearProgress, makeStyles, Table, TableBody, TableRow } from "@material-ui/core"
-import { Edit, LowPriority } from "@material-ui/icons"
+import { LinearProgress, Table, TableBody, TableRow } from "@mui/material";
+import makeStyles from '@mui/styles/makeStyles';
+import { Edit, LowPriority } from "@mui/icons-material"
 import clsx from "clsx"
 import React, { useContext } from "react"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
@@ -17,7 +18,7 @@ const useStyles = makeStyles(theme => ({
         "&:hover .td-svg-button": {
             color: "rgba(0, 0, 0, 0.7)"
         },
-        [theme.breakpoints.down("sm")]: { paddingLeft: 10 }
+        [theme.breakpoints.down('md')]: { paddingLeft: 10 }
     },
     svg: {
         width: 18,
@@ -25,7 +26,7 @@ const useStyles = makeStyles(theme => ({
         color: "rgba(0, 0, 0, 0.4)",
         visibility: "hidden",
         transition: "color 0.3s",
-        [theme.breakpoints.down("sm")]: {
+        [theme.breakpoints.down('md')]: {
             width: 24,
             height: 24,
             visibility: "visible"
@@ -42,7 +43,7 @@ const useStyles = makeStyles(theme => ({
         fontSize: 16
     },
     button: {
-        [theme.breakpoints.down("sm")]: {
+        [theme.breakpoints.down('md')]: {
             paddingTop: 12,
             paddingBottom: 12
         }

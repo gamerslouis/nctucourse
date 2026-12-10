@@ -1,4 +1,5 @@
-import { Button, Grid as MuiGrid, IconButton, Paper, Tab as MuiTab, withStyles } from "@material-ui/core"
+import { Button, Grid as MuiGrid, IconButton, Paper, Tab as MuiTab } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import styled from "styled-components"
 
 export const Base = styled.div`
@@ -19,11 +20,11 @@ export const ContainerPaper = withStyles({
 
 export const CollapsePaper = withStyles(theme => ({
     root: {
-        width: `calc(100% - ${theme.spacing(4)}px)`,
+        width: `calc(100% - ${theme.spacing(4)})`,
         display: "inline-flex",
         alignItems: "center",
-        margin: `${theme.spacing(1)}px ${theme.spacing(2)}px 28px`,
-        padding: `${theme.spacing(1)}px ${theme.spacing(2)}px`,
+        margin: `${theme.spacing(1)} ${theme.spacing(2)} 28px`,
+        padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
         fontWeight: "bold",
         fontSize: "16px"
     }

@@ -1,10 +1,10 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
-import { Card, Container, Divider, Hidden, TextField, Typography, Button } from '@material-ui/core';
+import withStyles from '@mui/styles/withStyles';
+import { Card, Container, Divider, Hidden, TextField, Typography, Button } from '@mui/material';
 import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
 import { setNickname } from '../Redux/Actions'
-import { Check, Edit } from '@material-ui/icons';
+import { Check, Edit } from '@mui/icons-material';
 import axios from 'axios'
 
 const Nickname = withStyles(theme => ({
@@ -89,7 +89,7 @@ class Profile extends React.PureComponent {
                             }
                         </div>
                     </Hidden>
-                    <Hidden smDown>
+                    <Hidden mdDown>
                         <div style={{ display: 'flex', flexDirection: 'row', marginTop: '18px', marginBottom: '6px', justifyContent: 'center' }}>
                             <div style={{ padding: "10px 20px", height: '80px', width: '50%' }}>
                                 <Typography style={{ height: '28px' }}>學號：&nbsp;&nbsp;&nbsp;&nbsp;{user.username}</Typography>
@@ -114,7 +114,7 @@ class Profile extends React.PureComponent {
                     </Hidden>
                 </Card>
             </Container>
-        )
+        );
     }
 }
 

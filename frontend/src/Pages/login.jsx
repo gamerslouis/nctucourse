@@ -1,8 +1,8 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
-import Button from '@material-ui/core/Button';
-import Typography from '@material-ui/core/Typography';
-import { Divider, Hidden } from '@material-ui/core';
+import withStyles from '@mui/styles/withStyles';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import { Divider, Hidden } from '@mui/material';
 import Board from '../Components/BulletinBoard'
 import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
@@ -103,68 +103,31 @@ class Login extends React.Component {
     render() {
         const { classes, user } = this.props
         const logged = user.status === FETCH_STATUS.SUCCESS && user.is_anonymous === false
-        return (
-            <>
-                <Hidden mdDown>
-                    <div className={classes.root}>
-                        <div className={classes.mdRoot}>
-                            <div className={classes.mdCont}>
-                                <div className={classes.mdTitle}>
-                                    <img src='/logo256.png' alt='logo' width='192px' />
-                                    <div>
-                                        <Typography variant="h3">交大課程助理</Typography>
-                                        <Typography variant="subtitle1">學生自製的課程管理工具</Typography>
-                                    </div>
+        return <>
+            <Hidden lgDown>
+                <div className={classes.root}>
+                    <div className={classes.mdRoot}>
+                        <div className={classes.mdCont}>
+                            <div className={classes.mdTitle}>
+                                <img src='/logo256.png' alt='logo' width='192px' />
+                                <div>
+                                    <Typography variant="h3">交大課程助理</Typography>
+                                    <Typography variant="subtitle1">學生自製的課程管理工具</Typography>
                                 </div>
                             </div>
-                            <div className={classes.mdCont}>
-                                <Board />
-                                {
-                                    !logged &&
-                                    <div style={{ alignItems: 'center', width: 'fit-content', marginTop: '-15px' }}>
-                                        <Typography variant='h5' style={{ width: 'fit-content', margin: '0 auto', padding: '0px 8px', transform: 'translate(0px, 21px)', background: '#fafafa' }}>Login</Typography>
-                                        <Divider style={{ background: '#999999', margin: '8px 0px' }} />
-                                        <div className={classes.loginout}>
-                                            {/* <Button variant="contained" color="primary"
-                                                className={classes.button} href="/api/accounts/login?mobile=false">NCTU&nbsp;OAuth</Button> */}
-                                            <Button variant="contained" color="primary"
-                                                className={classes.button} href={api_url("/api/accounts/login/nycu/?mobile=false")}>單一入口帳號登入</Button>
-                                            <GoogleLoginButton variant="contained" color="primary"
-                                                className={classes.button}
-                                                style={{
-                                                    padding: '0px 1px',
-                                                    justifyContent: 'start',
-                                                    overflow: 'hidden'
-                                                }}>
-                                                <span style={{ margin: '2px 0px 0px' }}>使用Google登入</span>
-                                            </GoogleLoginButton>
-                                        </div>
-                                    </div>
-                                }
-                            </div>
                         </div>
-                    </div>
-                </Hidden>
-                <Hidden lgUp>
-                    <div className={classes.lgRoot}>
-                        <div className={classes.lgTitle}>
-                            <img src='/logo256.png' alt='logo' width='96px' />
-                            <div>
-                                <Typography variant="h4">交大課程助理</Typography>
-                                <Typography variant="subtitle1">學生自製的課程管理工具</Typography>
-                            </div>
-                        </div>
-                        <div style={{ flexShrink: 0 }}>
+                        <div className={classes.mdCont}>
+                            <Board />
                             {
                                 !logged &&
-                                <div style={{ alignItems: 'center', width: '80vw', marginTop: '-15px' }}>
-                                    <Typography variant='subtitle1' style={{ width: 'fit-content', margin: '0 auto', padding: '0px 8px', transform: 'translate(0px, 18px)', background: '#fafafa' }}>Login</Typography>
-                                    <Divider style={{ background: '#999999', margin: '4px 0px' }} />
-                                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                <div style={{ alignItems: 'center', width: 'fit-content', marginTop: '-15px' }}>
+                                    <Typography variant='h5' style={{ width: 'fit-content', margin: '0 auto', padding: '0px 8px', transform: 'translate(0px, 21px)', background: '#fafafa' }}>Login</Typography>
+                                    <Divider style={{ background: '#999999', margin: '8px 0px' }} />
+                                    <div className={classes.loginout}>
                                         {/* <Button variant="contained" color="primary"
-                                            className={classes.button} href="/api/accounts/login?mobile=true">NCTU&nbsp;OAuth</Button> */}
+                                            className={classes.button} href="/api/accounts/login?mobile=false">NCTU&nbsp;OAuth</Button> */}
                                         <Button variant="contained" color="primary"
-                                            className={classes.button} href={api_url("/api/accounts/login/nycu/?mobile=true")}>單一入口帳號登入</Button>
+                                            className={classes.button} href={api_url("/api/accounts/login/nycu/?mobile=false")}>單一入口帳號登入</Button>
                                         <GoogleLoginButton variant="contained" color="primary"
                                             className={classes.button}
                                             style={{
@@ -174,19 +137,54 @@ class Login extends React.Component {
                                             }}>
                                             <span style={{ margin: '2px 0px 0px' }}>使用Google登入</span>
                                         </GoogleLoginButton>
-                                        <Button variant="outlined" style={{ marginTop: '20px' }} onClick={evt => this.setState({ mobile: !this.state.mobile })}>{this.state.mobile ? '隱藏' : '顯示'}公告欄</Button>
                                     </div>
                                 </div>
                             }
                         </div>
+                    </div>
+                </div>
+            </Hidden>
+            <Hidden lgUp>
+                <div className={classes.lgRoot}>
+                    <div className={classes.lgTitle}>
+                        <img src='/logo256.png' alt='logo' width='96px' />
+                        <div>
+                            <Typography variant="h4">交大課程助理</Typography>
+                            <Typography variant="subtitle1">學生自製的課程管理工具</Typography>
+                        </div>
+                    </div>
+                    <div style={{ flexShrink: 0 }}>
                         {
-                            (logged || this.state.mobile) &&
-                            <Board mobile />
+                            !logged &&
+                            <div style={{ alignItems: 'center', width: '80vw', marginTop: '-15px' }}>
+                                <Typography variant='subtitle1' style={{ width: 'fit-content', margin: '0 auto', padding: '0px 8px', transform: 'translate(0px, 18px)', background: '#fafafa' }}>Login</Typography>
+                                <Divider style={{ background: '#999999', margin: '4px 0px' }} />
+                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                    {/* <Button variant="contained" color="primary"
+                                        className={classes.button} href="/api/accounts/login?mobile=true">NCTU&nbsp;OAuth</Button> */}
+                                    <Button variant="contained" color="primary"
+                                        className={classes.button} href={api_url("/api/accounts/login/nycu/?mobile=true")}>單一入口帳號登入</Button>
+                                    <GoogleLoginButton variant="contained" color="primary"
+                                        className={classes.button}
+                                        style={{
+                                            padding: '0px 1px',
+                                            justifyContent: 'start',
+                                            overflow: 'hidden'
+                                        }}>
+                                        <span style={{ margin: '2px 0px 0px' }}>使用Google登入</span>
+                                    </GoogleLoginButton>
+                                    <Button variant="outlined" style={{ marginTop: '20px' }} onClick={evt => this.setState({ mobile: !this.state.mobile })}>{this.state.mobile ? '隱藏' : '顯示'}公告欄</Button>
+                                </div>
+                            </div>
                         }
                     </div>
-                </Hidden>
-            </>
-        )
+                    {
+                        (logged || this.state.mobile) &&
+                        <Board mobile />
+                    }
+                </div>
+            </Hidden>
+        </>;
     }
 }
 

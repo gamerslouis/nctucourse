@@ -2,9 +2,9 @@ import React from 'react';
 import { legacy_createStore as createStore, applyMiddleware, compose } from 'redux'
 import { Provider } from 'react-redux'
 import { thunk } from 'redux-thunk'
-import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles'
+import { ThemeProvider, StyledEngineProvider, createTheme, adaptV4Theme } from '@mui/material/styles';
 import { SnackbarProvider } from 'notistack';
-import CssBaseLine from '@material-ui/core/CssBaseline'
+import CssBaseLine from '@mui/material/CssBaseline'
 import Reducers from './Redux/Reducers/index'
 import Router from './Router'
 import AuthenticationProvider from './Components/AuthenticationProvider'
@@ -12,7 +12,7 @@ import { isDev } from './Util/dev'
 
 import Footer from './Components/footer'
 
-const theme = createMuiTheme({
+const theme = createTheme(adaptV4Theme({
   breakpoints: { // use bootstrap breakpoint value
     values: {
       xs: 0,
@@ -25,7 +25,7 @@ const theme = createMuiTheme({
   typography: {
     "fontFamily": `'Noto Sans TC', sans-serif`,
   }
-})
+}))
 
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 const store = createStore(Reducers, composeEnhancers(applyMiddleware(thunk)))
@@ -34,21 +34,23 @@ if (isDev) window.store = store;
 
 function App() {
   return (
-    <MuiThemeProvider theme={theme}>
-      <Provider store={store}>
-        <SnackbarProvider anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'left',
-        }}>
-          <AuthenticationProvider>
-            <CssBaseLine>
-              <Router />
-              <Footer />
-            </CssBaseLine>
-          </AuthenticationProvider>
-        </SnackbarProvider>
-      </Provider>
-    </MuiThemeProvider>
+    <StyledEngineProvider injectFirst>
+      <ThemeProvider theme={theme}>
+        <Provider store={store}>
+          <SnackbarProvider anchorOrigin={{
+            vertical: 'top',
+            horizontal: 'left',
+          }}>
+            <AuthenticationProvider>
+              <CssBaseLine>
+                <Router />
+                <Footer />
+              </CssBaseLine>
+            </AuthenticationProvider>
+          </SnackbarProvider>
+        </Provider>
+      </ThemeProvider>
+    </StyledEngineProvider>
   );
 }
 

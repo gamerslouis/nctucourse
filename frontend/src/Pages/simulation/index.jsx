@@ -1,20 +1,20 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import { withStyles } from '@material-ui/core/styles'
-import Grid from '@material-ui/core/Grid';
-import Hidden from '@material-ui/core/Hidden';
-import BottomNavigation from '@material-ui/core/BottomNavigation';
-import BottomNavigationAction from '@material-ui/core/BottomNavigationAction';
-import SearchIcon from '@material-ui/icons/Search';
-import FavoriteIcon from '@material-ui/icons/Favorite';
-import DateRangeIcon from '@material-ui/icons/DateRange';
-import SettingsIcon from '@material-ui/icons/Settings';
-import Paper from '@material-ui/core/Paper';
-import Container from '@material-ui/core/Container';
-import Tabs from '@material-ui/core/Tabs';
-import Tab from '@material-ui/core/Tab';
+import withStyles from '@mui/styles/withStyles';
+import Grid from '@mui/material/Grid';
+import Hidden from '@mui/material/Hidden';
+import BottomNavigation from '@mui/material/BottomNavigation';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+import SearchIcon from '@mui/icons-material/Search';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import DateRangeIcon from '@mui/icons-material/DateRange';
+import SettingsIcon from '@mui/icons-material/Settings';
+import Paper from '@mui/material/Paper';
+import Container from '@mui/material/Container';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
 import SwipeableViews from '../../Components/SwipeableViews';
-import SwipeableDrawer from '@material-ui/core/SwipeableDrawer';
+import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import TimeTable from './timetable'
 import CollectList from './collectList'
 import QueryPage from './query'
@@ -107,7 +107,7 @@ class Index extends React.Component {
         const { tabIndex, mobileIndex, mobileSetting } = this.state
         return (
             <React.Fragment>
-                <Hidden mdDown>
+                <Hidden lgDown>
                     <Setting semester={this.props.semester} />
                     <Container maxWidth={false} className={classes.root}>
                         <Grid container spacing={2} className={classes.gridout}>
@@ -179,7 +179,7 @@ class Index extends React.Component {
                     </div>
                 </Hidden>
             </React.Fragment >
-        )
+        );
     }
 }
 

@@ -1,4 +1,16 @@
-import { Button, Checkbox, CircularProgress as MuiCircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, FormControlLabel as MuiFormControlLabel, FormGroup, withStyles } from "@material-ui/core"
+import {
+    Button,
+    Checkbox,
+    CircularProgress as MuiCircularProgress,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    FormControlLabel as MuiFormControlLabel,
+    FormGroup,
+} from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 
