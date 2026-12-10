@@ -94,7 +94,16 @@ describe('Router', () => {
         setLocation('/simulation/export')
         renderRouter(member)
         expect(screen.queryByText(/page-simulation /)).toBeNull()
+        expect(screen.getByText('page-export {}')).toBeTruthy()
     })
+
+    it.each([['/gpa/', 'page-gpa'], ['/GPA', 'page-gpa'], ['/simulation/export/', 'page-export {}']])(
+        '%s matches like v5 (trailing slash / case insensitive)', (path, text) => {
+            setLocation(path)
+            renderRouter(member)
+            expect(screen.getByText(text)).toBeTruthy()
+            expect(pathnameSet).not.toHaveBeenCalled()
+        })
 
     it('renders an empty div while the user is loading', () => {
         setLocation('/gpa')
