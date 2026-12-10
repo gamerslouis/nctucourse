@@ -6,7 +6,7 @@ import { copyrightMask, settleForScreenshot } from './support/screenshot';
 test('credit simulator (mobile)', async ({ page }) => {
   await openSimulatorFresh(page);
   // dismiss the persistent info snackbar (its close button is the only icon button in it)
-  await page.getByText('成功匯入新資料！').locator('xpath=ancestor::*[contains(@class,"SnackbarItem")][1]').getByRole('button').click();
+  await page.getByText('成功匯入新資料！').locator('xpath=ancestor::*[contains(@class,"notistack-MuiContent")][1]').getByRole('button').click();
   await expect(page.getByText('成功匯入新資料！')).toBeHidden();
   await settleForScreenshot(page);
   await expect(page).toHaveScreenshot('simulator-mobile.png', {
