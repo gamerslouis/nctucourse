@@ -45,6 +45,8 @@ describe('bulletin markdown rendering', () => {
 
     it('neutralises javascript: URLs', () => {
         const c = html('[xss](javascript:alert(1))')
-        expect(c.querySelector('a').getAttribute('href') || '').not.toMatch(/javascript/i)
+        const a = c.querySelector('a')
+        expect(a).not.toBeNull()
+        expect(a.getAttribute('href') ?? '').not.toMatch(/javascript/i)
     })
 })
