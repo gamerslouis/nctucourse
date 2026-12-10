@@ -65,4 +65,9 @@ describe('bulletin markdown rendering', () => {
             expect(a.getAttribute('href')).toBe('')
         }
     })
+
+    it('does not filter image sources (as in react-markdown 5)', () => {
+        const img = html('![x](data:image/png;base64,AAAA)').querySelector('img')
+        expect(img.getAttribute('src')).toBe('data:image/png;base64,AAAA')
+    })
 })
