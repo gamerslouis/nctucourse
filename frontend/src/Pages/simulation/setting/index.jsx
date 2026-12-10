@@ -185,7 +185,7 @@ class Setting extends React.Component {
                         open={show}
                         onClose={() => this.setState({ show: false })}
                         onOpen={() => this.setState({ show: true })}
-                        ModalProps={{ keepMounted: false }}
+                       
                     >
                         <SettingList />
                     </SwipeableDrawer>

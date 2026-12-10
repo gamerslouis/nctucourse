@@ -34,13 +34,12 @@ const PanelColumn = ({ index, size }) => {
 }
 
 const MainPanel = () => {
-    const mdDown = useMediaQuery(theme => theme.breakpoints.down('xl'))
+    const md = useMediaQuery(theme => theme.breakpoints.down('xl'))
     const lgUp = useMediaQuery(theme => theme.breakpoints.up("lg"))
     const xlUp = useMediaQuery(theme => theme.breakpoints.up("xl"))
 
     const xl = xlUp
     const lg = !xlUp && lgUp
-    const md = mdDown
 
     return (
         <div id="simulator-main-panel">

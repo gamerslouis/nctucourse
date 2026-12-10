@@ -49,18 +49,17 @@ const PlainAccordion = withStyles(Accordion, {
 const PlainAccordionSummary = withStyles(AccordionSummary, {
     root: {
         minHeight: '40px',
-        '&$expanded': {
+        '&.Mui-expanded': {
             minHeight: '40px'
         }
     },
     content: {
         margin: '0px',
         alignItems: 'center',
-        '&$expanded': {
+        '&.Mui-expanded': {
             margin: '0'
         }
-    },
-    expanded: {}
+    }
 })
 const PlainAccordionDetails = withStyles(AccordionDetails, theme => ({
     root: {

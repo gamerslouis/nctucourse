@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { makeStyles } from 'tss-react/mui';
+import { makeStyles, withStyles } from 'tss-react/mui';
 import { connect } from 'react-redux'
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -18,7 +18,6 @@ import {
     MenuItem,
     Avatar,
 } from '@mui/material';
-import { withStyles } from 'tss-react/mui';
 import logo256 from '../Resources/logo256.png'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { KeyboardArrowDown } from '@mui/icons-material';

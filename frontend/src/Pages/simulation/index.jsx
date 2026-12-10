@@ -173,7 +173,7 @@ class Index extends React.Component {
                             open={mobileSetting}
                             onClose={() => this.setState({ mobileSetting: false })}
                             onOpen={() => this.setState({ mobileSetting: true })}
-                            ModalProps={{ keepMounted: false }}
+                           
                         >
                             <Setting mobile semester={this.props.semester} />
                         </SwipeableDrawer>
