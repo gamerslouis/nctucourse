@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Switch, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { connect } from 'react-redux'
 import Navbar from './Components/navbar'
 import { isMaintaining } from './Util/dev'
@@ -19,6 +19,18 @@ import Profile from './Pages/profile'
 import TutorialPage from './Pages/tutorial'
 import PrettierTable from './Pages/simulation/prettiertable'
 
+// Read at render time: the query string is only ever changed by full page loads.
+const semProps = (name) => {
+    const urlParams = new URLSearchParams(window.location.search)
+    return urlParams.has('sem') ? { [name]: urlParams.get('sem') } : {}
+}
+
+// Unknown path: hard reload of the landing page (not a client-side redirect).
+const HardRedirectHome = () => {
+    window.location.pathname = '/'
+    return null
+}
+
 const Router = (props) => {
     if (isMaintaining) return <Maintain />
     else return (
@@ -28,35 +40,19 @@ const Router = (props) => {
                 <div>
                     <Navbar />
                     <ErrorBoundary>
-                        <Switch>
-                            <Route exact path='/' component={Login} />
-                            <Route exact path='/tutorial' component={TutorialPage} />
-                            <AuthRoute exact path='/simulation' render={() => {
-                                let urlParams = new URLSearchParams(window.location.search);
-                                if (urlParams.has('sem')) {
-                                    return <Simulation semester={urlParams.get('sem')} />
-                                } else {
-                                    return <Simulation />
-                                }
-                            }} />
-                            <AuthRoute exact path='/simulation/export' render={() => {
-                                let urlParams = new URLSearchParams(window.location.search);
-                                if (urlParams.has('sem')) {
-                                    return <PrettierTable defaultSemester={urlParams.get('sem')} />
-                                } else {
-                                    return <PrettierTable />
-                                }
-                            }} />
-                            <AuthRoute exact path='/gpa' component={GPA} />
-                            <AuthRoute exact path='/gpa/import' component={GPAImport} />
-                            <AuthRoute exact path='/coursehistory' component={CourseHistory} />
-                            <AuthRoute exact path='/simulation/history' component={SimulationHistory} />
-                            <AuthRoute exact path='/simulator' component={Simulator} />
-                            <AuthRoute exact path='/profile' component={Profile} />
-                            <Route render={() => {
-                                window.location.pathname = '/'
-                            }} />
-                        </Switch>
+                        <Routes>
+                            <Route path='/' element={<Login />} />
+                            <Route path='/tutorial' element={<TutorialPage />} />
+                            <Route path='/simulation' element={<AuthRoute><Simulation {...semProps('semester')} /></AuthRoute>} />
+                            <Route path='/simulation/export' element={<AuthRoute><PrettierTable {...semProps('defaultSemester')} /></AuthRoute>} />
+                            <Route path='/gpa' element={<AuthRoute><GPA /></AuthRoute>} />
+                            <Route path='/gpa/import' element={<AuthRoute><GPAImport /></AuthRoute>} />
+                            <Route path='/coursehistory' element={<AuthRoute><CourseHistory /></AuthRoute>} />
+                            <Route path='/simulation/history' element={<AuthRoute><SimulationHistory /></AuthRoute>} />
+                            <Route path='/simulator' element={<AuthRoute><Simulator /></AuthRoute>} />
+                            <Route path='/profile' element={<AuthRoute><Profile /></AuthRoute>} />
+                            <Route path='*' element={<HardRedirectHome />} />
+                        </Routes>
                     </ErrorBoundary>
                 </div>
             </BrowserRouter>
