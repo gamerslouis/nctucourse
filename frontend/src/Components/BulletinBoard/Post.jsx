@@ -1,6 +1,7 @@
 import { Typography, withStyles, Accordion, AccordionSummary, AccordionDetails } from '@material-ui/core';
 import { KeyboardArrowDown, LabelImportant } from '@material-ui/icons';
 import ReactMarkdown from 'react-markdown';
+import { urlTransform } from './markdownUrlTransform';
 import React from 'react'
 
 const BOARD_TYPES = ['通知', '更新', '錯誤', '修復']
@@ -97,7 +98,7 @@ const Post = ({ classes, pinned, type, title, content, expanded, timestamp, expa
                         borderTop: expanded ? '1px solid #bbbbbb' : '0px solid #bbbbbb',
                         transition: 'border-top-width 0.3s'
                     }}>
-                        <ReactMarkdown>{content}</ReactMarkdown>
+                        <ReactMarkdown urlTransform={urlTransform}>{content}</ReactMarkdown>
                     </PlainAccordionDetails>
                 </PlainAccordion> :
                 <div className={pinned ? classes.pinnedPost : classes.normalPost}>
