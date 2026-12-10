@@ -3,7 +3,7 @@ import { act, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import FullLoading from './FullLoading'
 
-const isHidden = container => / hidden|-hidden/i.test(container.firstChild.className)
+const isHidden = container => /hidden/i.test(container.firstChild.className)
 
 describe('FullLoading', () => {
     beforeEach(() => vi.useFakeTimers())
