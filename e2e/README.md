@@ -57,7 +57,7 @@ pnpm test
 `DATABASE_NAME` must start with `e2e_`: on every start `harness/mysql-reset.py` runs
 `DROP DATABASE` + `CREATE DATABASE` for it and refuses any other name. The user needs
 `SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES` on that database
-(`` GRANT ... ON `e2e\_%`.* TO ... `` covers it, and `DROP`/`CREATE` of the database itself). The
+(granted `ON` the pattern ``e2e\_%``.`*`; this also covers `DROP`/`CREATE` of the database itself). The
 `/__e2e__/reset/` endpoint only deletes rows, it never drops anything.
 
 ### Isolation
@@ -92,6 +92,7 @@ pnpm test
 | `E2E_BACKEND_CMD` | `<python> manage.py runserver --noreload 127.0.0.1:{port}` | server command (`{port}` is substituted) |
 | `E2E_DB_PATH` | `$TMPDIR/nctucourse-e2e-<apiport>.sqlite3` | recreated on every run; deleted on every start, so paths outside the OS temp dir are refused unless `E2E_DB_RESET=1` |
 | `E2E_DB_RESET` | unset | `1` = allow deleting an `E2E_DB_PATH` outside the OS temp dir |
+| `DATABASE_NAME` (`e2e_*`), `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_HOST`, `DATABASE_PORT` | - / - / - / `127.0.0.1` / `3306` | MySQL mode only (`E2E_DB_PATH` is ignored there) |
 | `E2E_DB_ENGINE` | `sqlite` | `mysql` = run the backends on MySQL/MariaDB instead of SQLite (see "Against MySQL / MariaDB" above) |
 | `E2E_SEMESTER` | `1151` | semester used by `SEMESTER` and `updatesem` |
 | `E2E_COURSE_DATA_DIR`, `E2E_RESULT_FILE` | `fixtures/course-data`, `.../result-<sem>.json` | course data location |

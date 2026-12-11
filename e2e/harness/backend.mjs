@@ -60,6 +60,17 @@ if (role === 'main') {
   run(`${pythonCmd} manage.py updatesem ${JSON.stringify(resultFile)}`);
 }
 
+if (role === 'anonymous' && dbEngine === 'mysql') {
+  // The main backend drops/recreates the MySQL database before serving; Playwright starts both
+  // in parallel, so wait for the main one (it only answers once migrate + seed are done).
+  const deadline = Date.now() + 300_000;
+  for (;;) {
+    try { if ((await fetch(`${apiURL}/api/simulation/semesters/`)).ok) break; } catch { /* not up yet */ }
+    if (Date.now() > deadline) { console.error(`[backend:anonymous] main backend ${apiURL} did not come up`); process.exit(1); }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+
 const port = role === 'main' ? apiPort : anonApiPort;
 const cmd = backendCmd.replace('{port}', String(port));
 console.log(`[backend:${role}] ${cmd}`);

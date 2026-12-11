@@ -23,7 +23,7 @@ jobs:
     services:
       # Supported database version.
       mariadb:
-        image: mariadb:10.11
+        image: mariadb:10.11.9
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: nctucourse
