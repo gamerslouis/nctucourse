@@ -44,6 +44,8 @@ export const pythonCmd = process.env.E2E_PYTHON_CMD || 'uv run python';
 export const backendCmd =
   process.env.E2E_BACKEND_CMD || `${pythonCmd} manage.py runserver --noreload 127.0.0.1:{port}`;
 
+// 'sqlite' (default, temp file) or 'mysql' (needs DATABASE_NAME=e2e_*, DATABASE_USER, ... see README).
+export const dbEngine = process.env.E2E_DB_ENGINE === 'mysql' ? 'mysql' : 'sqlite';
 export const dbPath =
   process.env.E2E_DB_PATH || path.join(process.env.TMPDIR || '/tmp', `nctucourse-e2e-${apiPort}.sqlite3`);
 
