@@ -50,7 +50,7 @@ const v4Components = {
     },
 };
 
-// Theme with v4 defaults (and the default v4 breakpoints / font) for the small nested themes.
+// Theme with the v4 palette/component defaults (v5 default breakpoints and font) for the small nested themes.
 export const createV4Theme = (options = {}) => {
     const { palette, components, ...rest } = options;
     const base = createTheme({
