@@ -53,14 +53,16 @@ const GoogleLogo = ({ pressed }) => (
     </svg>
 )
 
-export default withStyles(({ classes, ...otherProps }) => {
+// A className passed by the caller replaces the default look (as it did with MUI v4 withStyles); the key is not
+// named "root" because tss-react always merges a "root" class with the caller's className.
+export default withStyles(({ classes, className, ...otherProps }) => {
     const [hover, setHover] = React.useState(false)
     return (
-        <Button className={classes.root} startIcon={<GoogleLogo pressed={hover} />} {...otherProps}
+        <Button className={className ?? classes.google} startIcon={<GoogleLogo pressed={hover} />} {...otherProps}
             onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} />
     )
 }, (theme) => ({
-    root: {
+    google: {
         padding: '7px 12px 7px 1px',
         height: '40px',
         justifyContent: 'start',

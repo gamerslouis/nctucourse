@@ -12,16 +12,16 @@ const useStyles = makeStyles()(theme => ({
         alignItems: "center",
         padding: "0px 4px",
         borderBottom: "1px solid rgba(224, 224, 224, 1)",
-        [theme.breakpoints.down('lg')]: { padding: "0px 6px" }
+        [theme.breakpoints.down('md')]: { padding: "0px 6px" }
     },
     name: { flexGrow: 1 },
     iconButton: {
         padding: 6,
-        [theme.breakpoints.down('lg')]: { padding: 10 }
+        [theme.breakpoints.down('md')]: { padding: 10 }
     },
     button: {
         flexGrow: 1,
-        [theme.breakpoints.down('lg')]: {
+        [theme.breakpoints.down('md')]: {
             paddingTop: 12,
             paddingBottom: 12
         }

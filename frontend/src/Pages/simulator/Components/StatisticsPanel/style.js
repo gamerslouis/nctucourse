@@ -28,7 +28,7 @@ export const TableCell = withStyles(MuiTableCell, theme => ({
     sizeSmall: {
         padding: "6px 4px",
         "&:last-child": { paddingRight: 4 },
-        [theme.breakpoints.down('lg')]: {
+        [theme.breakpoints.down('md')]: {
             paddingTop: 10,
             paddingBottom: 10
         }

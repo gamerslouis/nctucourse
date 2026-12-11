@@ -21,7 +21,7 @@ const styles = theme => ({
         overflow: 'auto'
     },
     tableContainer: {
-        [theme.breakpoints.down('lg')]: {
+        [theme.breakpoints.down('md')]: {
             width: '200%',
             paddingRight: 20
         },

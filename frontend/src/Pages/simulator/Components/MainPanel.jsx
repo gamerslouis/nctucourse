@@ -34,7 +34,7 @@ const PanelColumn = ({ index, size }) => {
 }
 
 const MainPanel = () => {
-    const md = useMediaQuery(theme => theme.breakpoints.down('xl'))
+    const md = useMediaQuery(theme => theme.breakpoints.down('lg'))
     const lgUp = useMediaQuery(theme => theme.breakpoints.up("lg"))
     const xlUp = useMediaQuery(theme => theme.breakpoints.up("xl"))
 
