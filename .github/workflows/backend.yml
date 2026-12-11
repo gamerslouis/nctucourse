@@ -21,15 +21,16 @@ jobs:
       run:
         working-directory: backend
     services:
-      mysql:
-        image: mysql:8.4
+      # Supported database version.
+      mariadb:
+        image: mariadb:10.11.9
         env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: nctucourse
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: nctucourse
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10

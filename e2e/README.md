@@ -44,6 +44,22 @@ Why `backend/nctucourse/settings/e2e.py` (+ `e2e_urls.py`) exists - the only non
 `POST /__e2e__/reset/` endpoint that wipes per-user data (collected courses, GPA history, simulator
 data, nickname). Application code and `frontend/src` are untouched.
 
+### Against MySQL / MariaDB (opt-in)
+
+Default is SQLite. To run the suite on MariaDB 10.11:
+
+```bash
+export E2E_DB_ENGINE=mysql DATABASE_NAME=e2e_nctucourse DATABASE_USER=<user> DATABASE_PASSWORD=<pw> \
+       DATABASE_HOST=127.0.0.1 DATABASE_PORT=<port>
+pnpm test
+```
+
+`DATABASE_NAME` must start with `e2e_`: on every start `harness/mysql-reset.py` runs
+`DROP DATABASE` + `CREATE DATABASE` for it and refuses any other name. The user needs
+`SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES` on that database
+(granted `ON` the pattern ``e2e\_%``.`*`; this also covers `DROP`/`CREATE` of the database itself). The
+`/__e2e__/reset/` endpoint only deletes rows, it never drops anything.
+
 ### Isolation
 
 * One shared account => `workers: 1`, no parallelism. Tests are order independent: an auto fixture
@@ -76,6 +92,8 @@ data, nickname). Application code and `frontend/src` are untouched.
 | `E2E_BACKEND_CMD` | `<python> manage.py runserver --noreload 127.0.0.1:{port}` | server command (`{port}` is substituted) |
 | `E2E_DB_PATH` | `$TMPDIR/nctucourse-e2e-<apiport>.sqlite3` | recreated on every run; deleted on every start, so paths outside the OS temp dir are refused unless `E2E_DB_RESET=1` |
 | `E2E_DB_RESET` | unset | `1` = allow deleting an `E2E_DB_PATH` outside the OS temp dir |
+| `DATABASE_NAME` (`e2e_*`), `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_HOST`, `DATABASE_PORT` | - / - / - / `127.0.0.1` / `3306` | MySQL mode only (`E2E_DB_PATH` is ignored there) |
+| `E2E_DB_ENGINE` | `sqlite` | `mysql` = run the backends on MySQL/MariaDB instead of SQLite (see "Against MySQL / MariaDB" above) |
 | `E2E_SEMESTER` | `1151` | semester used by `SEMESTER` and `updatesem` |
 | `E2E_COURSE_DATA_DIR`, `E2E_RESULT_FILE` | `fixtures/course-data`, `.../result-<sem>.json` | course data location |
 | `E2E_REUSE_SERVERS` | unset | `1` = do not start servers / do not check ports, reuse what is running |

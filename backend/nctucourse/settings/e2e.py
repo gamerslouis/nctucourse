@@ -9,14 +9,33 @@ import os
 
 from .development import *  # noqa: F401,F403
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.environ['E2E_DB_PATH'],
-        # tests and the anonymous backend instance share the file
-        'OPTIONS': {'timeout': 20},
+if os.environ.get('E2E_DB_ENGINE', 'sqlite') == 'mysql':
+    # Opt-in MySQL mode. Connection details come from the same DATABASE_* variables as production.
+    # The harness (e2e/harness/mysql-reset.py) drops and recreates this database on every start,
+    # so the name must start with `e2e_` (checked here and there).
+    _name = os.environ['DATABASE_NAME']
+    if not _name.startswith('e2e_'):
+        raise RuntimeError(f"E2E_DB_ENGINE=mysql requires DATABASE_NAME to start with 'e2e_', got {_name!r}")
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': _name,
+            'USER': os.environ['DATABASE_USER'],
+            'PASSWORD': os.environ.get('DATABASE_PASSWORD', ''),
+            'HOST': os.environ.get('DATABASE_HOST', '127.0.0.1'),
+            'PORT': os.environ.get('DATABASE_PORT', '3306'),
+            'OPTIONS': {'charset': 'utf8mb4'},
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.environ['E2E_DB_PATH'],
+            # tests and the anonymous backend instance share the file
+            'OPTIONS': {'timeout': 20},
+        }
+    }
 
 ROOT_URLCONF = 'nctucourse.settings.e2e_urls'
 
