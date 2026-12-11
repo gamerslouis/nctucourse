@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, MenuItem, Select } from "@material-ui/core"
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, MenuItem, Select } from "@mui/material"
 import React, { useContext, useEffect, useState } from "react"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 

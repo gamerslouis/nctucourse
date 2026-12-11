@@ -1,26 +1,33 @@
-import { Button, createMuiTheme, Typography, withStyles, ThemeProvider, LinearProgress } from '@material-ui/core';
-import { blue, green, orange, red } from '@material-ui/core/colors';
+import {
+    Button,
+    Typography,
+    ThemeProvider,
+    LinearProgress,
+} from '@mui/material';
+import { withStyles } from 'tss-react/mui';
+import { blue, green, orange, red } from '@mui/material/colors';
 import React from 'react'
 import { Post } from '.'
+import { createV4Theme } from '../../theme'
 
 const TYPE_THEME = [
-    createMuiTheme({
+    createV4Theme({
         palette: {
             primary: blue
         }
     }),
-    createMuiTheme({
+    createV4Theme({
         palette: {
             primary: orange,
             contrastThreshold: 1
         }
     }),
-    createMuiTheme({
+    createV4Theme({
         palette: {
             primary: red
         }
     }),
-    createMuiTheme({
+    createV4Theme({
         palette: {
             primary: green,
             contrastThreshold: 1
@@ -40,7 +47,7 @@ const style = theme => ({
         height: '50vh',
         border: '1px solid #666666',
         borderRadius: '1rem',
-        marginBottom: `${theme.spacing(3)}px`,
+        marginBottom: theme.spacing(3),
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden'
@@ -161,8 +168,8 @@ class Board extends React.Component {
                     </div>
                 </div>
             </div>
-        )
+        );
     }
 }
 
-export default withStyles(style)(Board);
+export default withStyles(Board, style);

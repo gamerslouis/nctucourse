@@ -1,5 +1,6 @@
-import { Typography, withStyles, Accordion, AccordionSummary, AccordionDetails } from '@material-ui/core';
-import { KeyboardArrowDown, LabelImportant } from '@material-ui/icons';
+import { Typography, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
+import { withStyles } from 'tss-react/mui';
+import { KeyboardArrowDown, LabelImportant } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
 import { urlTransform } from './markdownUrlTransform';
 import React from 'react'
@@ -28,7 +29,7 @@ const style = (theme) => ({
         background: '#fcfcfc'
     },
     badge: {
-        margin: `0px ${theme.spacing(1)}px`,
+        margin: `0px ${theme.spacing(1)}`,
         padding: '3px 6px',
         color: 'white',
         borderRadius: '.75rem',
@@ -39,38 +40,37 @@ const style = (theme) => ({
     }
 })
 
-const PlainAccordion = withStyles({
+const PlainAccordion = withStyles(Accordion, {
     root: {
         boxShadow: 'none',
         margin: '0px !important'
     }
-})(Accordion);
-const PlainAccordionSummary = withStyles({
+});
+const PlainAccordionSummary = withStyles(AccordionSummary, {
     root: {
         minHeight: '40px',
-        '&$expanded': {
+        '&.Mui-expanded': {
             minHeight: '40px'
         }
     },
     content: {
         margin: '0px',
         alignItems: 'center',
-        '&$expanded': {
+        '&.Mui-expanded': {
             margin: '0'
         }
-    },
-    expanded: {}
-})(AccordionSummary)
-const PlainAccordionDetails = withStyles(theme => ({
+    }
+})
+const PlainAccordionDetails = withStyles(AccordionDetails, theme => ({
     root: {
         display: 'flex',
         flexDirection: 'column',
         background: '#f6f6f6',
         '& *': {
-            margin: `${theme.spacing(0.5)}px 0px`
+            margin: `${theme.spacing(0.5)} 0px`
         }
     }
-}))(AccordionDetails)
+}))
 
 const Post = ({ classes, pinned, type, title, content, expanded, timestamp, expandToggle }) => (
     <>
@@ -117,4 +117,4 @@ const Post = ({ classes, pinned, type, title, content, expanded, timestamp, expa
     </>
 )
 
-export default withStyles(style)(Post)
+export default withStyles(Post, style)

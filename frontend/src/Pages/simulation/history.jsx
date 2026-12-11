@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Container, Typography, Link } from "@material-ui/core";
+import { Container, Typography, Link } from "@mui/material";
 import useAxios from 'axios-hooks'
 import { useSnackbar } from "notistack";
 
@@ -28,7 +28,7 @@ const History = () => {
   const { enqueueSnackbar } = useSnackbar();
   useEffect(() => {
     if (!loading && error) {
-      enqueueSnackbar("載入失敗!(網路錯誤)", { variant: "error" });
+      enqueueSnackbar("載入失敗!(網路錯誤)", { variant: "error", preventDuplicate: true });
     }
   }, [loading, error, enqueueSnackbar]);
 

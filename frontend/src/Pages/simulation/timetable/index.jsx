@@ -1,17 +1,17 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from 'tss-react/mui';
 import clsx from 'clsx'
-import Typography from '@material-ui/core/Typography';
-import ButtonBase from '@material-ui/core/ButtonBase';
-import Menu from '@material-ui/core/Menu';
-import MenuItem from '@material-ui/core/MenuItem';
+import Typography from '@mui/material/Typography';
+import ButtonBase from '@mui/material/ButtonBase';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import { getCourseTimesAndRooms } from '../../../Util/dataUtil/course'
-import Tooltip from '@material-ui/core/Tooltip';
+import Tooltip from '@mui/material/Tooltip';
 import { ConvertCourseType2StyleType, CourseTypeColorMap } from '../../../Util/style'
 import { makeInfoPageUrl } from '../../../Util/dataUtil/course'
 import { removeCollectCourse, toggleCollectCourseVisible, searchTimeCourses } from '../../../Redux/Actions/index'
-import { Button } from '@material-ui/core';
+import { Button } from '@mui/material';
 
 const styles = theme => ({
     root: {
@@ -21,7 +21,7 @@ const styles = theme => ({
         overflow: 'auto'
     },
     tableContainer: {
-        [theme.breakpoints.down('sm')]: {
+        [theme.breakpoints.down('md')]: {
             width: '200%',
             paddingRight: 20
         },
@@ -86,7 +86,7 @@ const courseStyles = theme => ({
     },
 })
 
-const TimeTableCourse = withStyles(courseStyles)((props) => {
+const TimeTableCourse = withStyles((props) => {
     const { course, roomCode, roomName, time, showRoomCode, hideOverflowText, classes, setAnchor } = props
     return (
         <ButtonBase
@@ -117,7 +117,7 @@ const TimeTableCourse = withStyles(courseStyles)((props) => {
             </Tooltip>
         </ButtonBase>
     )
-})
+}, courseStyles)
 
 class TimeTable extends React.Component {
     secs = ['M', 'N', 'A', 'B', 'C', 'D', 'X', 'E', 'F', 'G', 'H', 'Y', 'I', 'J', 'K', 'L']
@@ -273,5 +273,5 @@ const mapDispatchToProps = (dispatch, props) => ({
     },
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(TimeTable))
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(TimeTable, styles))
 

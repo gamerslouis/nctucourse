@@ -1,5 +1,5 @@
-import { Button } from "@material-ui/core"
-import { ErrorOutline } from "@material-ui/icons"
+import { Button } from "@mui/material"
+import { ErrorOutline } from "@mui/icons-material"
 import React from "react"
 
 class SimulatorErrorBoundary extends React.Component {

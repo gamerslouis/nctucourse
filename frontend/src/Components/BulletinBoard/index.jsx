@@ -1,7 +1,8 @@
 import Desktop from './Desktop'
 import Mobile from './Mobile'
-import { Typography, withStyles, Collapse } from '@material-ui/core';
-import { KeyboardArrowDown, LabelImportant } from '@material-ui/icons';
+import { Typography, Collapse } from '@mui/material';
+import { withStyles } from 'tss-react/mui';
+import { KeyboardArrowDown, LabelImportant } from '@mui/icons-material';
 import ReactMarkdown from 'react-markdown';
 import { urlTransform } from './markdownUrlTransform';
 import React from 'react'
@@ -87,46 +88,7 @@ const BOARD_TYPES = ['通知', '更新', '錯誤', '修復']
 //     }
 // ]
 
-export const Post = withStyles((theme) => ({
-    post: {
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        width: '100%',
-        minHeight: '40px',
-        padding: '3px 8px'
-    },
-    priorityPost: {
-        width: '100%',
-        borderBottom: '1px solid #333333',
-        marginBottom: '0px !important',
-        background: 'white',
-    },
-    normalPost: {
-        width: '100%',
-        marginBottom: '0px !important',
-        background: '#fcfcfc',
-        '&:not(:last-child)': {
-            borderBottom: '1px solid #aaaaaa'
-        }
-    },
-    badge: {
-        margin: `0px ${theme.spacing(1)}px`,
-        padding: '3px 6px',
-        color: 'white',
-        borderRadius: '.75rem',
-        fontSize: '12px',
-        fontWeight: '250',
-        userSelect: 'none',
-        flexShrink: '0'
-    },
-    content: {
-        padding: '6px 8px 6px 45px',
-        '& *': {
-            margin: `${theme.spacing(0.5)}px 0px`
-        }
-    }
-}))((props) => {
+export const Post = withStyles((props) => {
     const { classes, priority, type, title, content, expanded, timestamp, expandToggle } = props
     return (
         <div className={priority > 0 ? classes.priorityPost : classes.normalPost}>
@@ -161,7 +123,46 @@ export const Post = withStyles((theme) => ({
             }
         </div>
     )
-})
+}, (theme) => ({
+    post: {
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        width: '100%',
+        minHeight: '40px',
+        padding: '3px 8px'
+    },
+    priorityPost: {
+        width: '100%',
+        borderBottom: '1px solid #333333',
+        marginBottom: '0px !important',
+        background: 'white',
+    },
+    normalPost: {
+        width: '100%',
+        marginBottom: '0px !important',
+        background: '#fcfcfc',
+        '&:not(:last-child)': {
+            borderBottom: '1px solid #aaaaaa'
+        }
+    },
+    badge: {
+        margin: `0px ${theme.spacing(1)}`,
+        padding: '3px 6px',
+        color: 'white',
+        borderRadius: '.75rem',
+        fontSize: '12px',
+        fontWeight: '250',
+        userSelect: 'none',
+        flexShrink: '0'
+    },
+    content: {
+        padding: '6px 8px 6px 45px',
+        '& *': {
+            margin: `${theme.spacing(0.5)} 0px`
+        }
+    }
+}))
 
 
 class Board extends React.Component {

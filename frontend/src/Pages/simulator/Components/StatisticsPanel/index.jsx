@@ -1,12 +1,13 @@
-import { LinearProgress, makeStyles, Table, TableBody, TableRow } from "@material-ui/core"
-import { Edit, LowPriority } from "@material-ui/icons"
+import { LinearProgress, Table, TableBody, TableRow } from "@mui/material";
+import { makeStyles } from 'tss-react/mui';
+import { Edit, LowPriority } from "@mui/icons-material"
 import clsx from "clsx"
 import React, { useContext } from "react"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 import { getRawCourseId } from "../../utilities"
 import { Base, Button, ButtonGroup, LinearProgressBlue, ProgressCell, TableCell } from "./style"
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles()(theme => ({
     category: {
         "&:hover .td-svg-button": {
             visibility: "visible"
@@ -17,7 +18,7 @@ const useStyles = makeStyles(theme => ({
         "&:hover .td-svg-button": {
             color: "rgba(0, 0, 0, 0.7)"
         },
-        [theme.breakpoints.down("sm")]: { paddingLeft: 10 }
+        [theme.breakpoints.down('md')]: { paddingLeft: 10 }
     },
     svg: {
         width: 18,
@@ -25,7 +26,7 @@ const useStyles = makeStyles(theme => ({
         color: "rgba(0, 0, 0, 0.4)",
         visibility: "hidden",
         transition: "color 0.3s",
-        [theme.breakpoints.down("sm")]: {
+        [theme.breakpoints.down('md')]: {
             width: 24,
             height: 24,
             visibility: "visible"
@@ -42,7 +43,7 @@ const useStyles = makeStyles(theme => ({
         fontSize: 16
     },
     button: {
-        [theme.breakpoints.down("sm")]: {
+        [theme.breakpoints.down('md')]: {
             paddingTop: 12,
             paddingBottom: 12
         }
@@ -51,7 +52,7 @@ const useStyles = makeStyles(theme => ({
 
 const StatisticItem = React.memo(
     ({ amount, catid, cat_name, credits, target, ...otherProps }) => {
-        const classes = useStyles()
+        const { classes } = useStyles()
         const { handleTargetEdit } = useContext(SimulatorPropsContext)
 
         const getPortion = (num, den) => Math.min(100, 100 * num / Math.max(1, den))
@@ -107,7 +108,7 @@ const StatisticItem = React.memo(
     })
 
 const StatisticsPanel = () => {
-    const classes = useStyles()
+    const { classes } = useStyles()
     const { courses, handleLayoutArrangeOpen } = useContext(SimulatorPropsContext)
     const populateGroupedCategories = (cats, groups) => {
         let flag = true

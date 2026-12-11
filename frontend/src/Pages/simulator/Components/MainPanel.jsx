@@ -1,4 +1,4 @@
-import { Grid, useMediaQuery } from "@material-ui/core"
+import { Grid, useMediaQuery } from "@mui/material"
 import React, { useContext } from "react"
 import { Droppable } from "@hello-pangea/dnd"
 import styled from "styled-components"
@@ -34,13 +34,12 @@ const PanelColumn = ({ index, size }) => {
 }
 
 const MainPanel = () => {
-    const mdDown = useMediaQuery(theme => theme.breakpoints.down("md"))
+    const md = useMediaQuery(theme => theme.breakpoints.down('lg'))
     const lgUp = useMediaQuery(theme => theme.breakpoints.up("lg"))
     const xlUp = useMediaQuery(theme => theme.breakpoints.up("xl"))
 
     const xl = xlUp
     const lg = !xlUp && lgUp
-    const md = mdDown
 
     return (
         <div id="simulator-main-panel">

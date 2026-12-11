@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container, Typography, Button, Paper, useTheme } from '@material-ui/core';
+import { Container, Typography, Button, Paper, useTheme } from '@mui/material';
 import useAxios from 'axios-hooks'
 
 import CourseTable from './import/CourseTable'

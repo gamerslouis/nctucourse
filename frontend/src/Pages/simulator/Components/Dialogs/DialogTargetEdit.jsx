@@ -1,4 +1,14 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormHelperText, InputAdornment, OutlinedInput as MuiOutlinedInput, withStyles } from "@material-ui/core"
+import {
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
+    FormHelperText,
+    InputAdornment,
+    OutlinedInput as MuiOutlinedInput,
+} from "@mui/material";
+import { withStyles } from 'tss-react/mui';
 import React, { useContext, useEffect, useState } from "react"
 import styled from "styled-components"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
@@ -9,11 +19,11 @@ const TextFields = styled.div`
     display: inline-flex;
     justify-content: space-around;
 `
-const OutlinedInput = withStyles({
+const OutlinedInput = withStyles(MuiOutlinedInput, {
     root: {
         width: "45%"
     }
-})(MuiOutlinedInput)
+})
 
 const DialogTargetEdit = ({ editingTarget, onClose }) => {
     const context = useContext(SimulatorContext)

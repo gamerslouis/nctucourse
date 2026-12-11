@@ -14,7 +14,7 @@ import {
     TableRow,
     TextField,
     Typography,
-} from "@material-ui/core";
+} from "@mui/material";
 import React, { useCallback, useEffect, useState } from "react";
 import {
     ConvertCourseType2StyleType,
@@ -25,8 +25,8 @@ import {
     secs,
 } from "../../../Util/style";
 import { themes } from "./theme";
-import { Add, FileCopy } from "@material-ui/icons";
-import { withSnackbar } from "notistack";
+import { Add, FileCopy } from "@mui/icons-material";
+import { withSnackbar } from "../../../Util/withSnackbar";
 import { copyToClipboard } from "../../../Util/utils";
 import { initTableOptions } from "./constants";
 import { pick } from "lodash";
@@ -509,7 +509,7 @@ const Setting = ({
                     }
                 />
                 {showExtraCourceConfig && (
-                    <IconButton onClick={handleAddUserAddCource}>
+                    <IconButton onClick={handleAddUserAddCource} size="large">
                         <Add />
                     </IconButton>
                 )}
@@ -695,7 +695,7 @@ const Setting = ({
                     onChange={() => setShowThemeConfig(!showThemeConfig)}
                 />
                 {showThemeConfig && (
-                    <IconButton onClick={handleCopyClick}>
+                    <IconButton onClick={handleCopyClick} size="large">
                         <FileCopy />
                     </IconButton>
                 )}

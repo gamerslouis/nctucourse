@@ -1,11 +1,12 @@
-import { Typography, withStyles, LinearProgress } from '@material-ui/core';
+import { Typography, LinearProgress } from '@mui/material';
+import { withStyles } from 'tss-react/mui';
 import React from 'react'
 import { Post } from '.'
 
 const style = theme => ({
     board: {
         width: '95%',
-        margin: `${theme.spacing(3)}px 0px`,
+        margin: `${theme.spacing(3)} 0px`,
         border: '1px solid #bbbbbb',
         borderRadius: '6px',
         display: 'flex',
@@ -67,4 +68,4 @@ class Board extends React.Component {
     }
 }
 
-export default withStyles(style)(Board);
+export default withStyles(Board, style);

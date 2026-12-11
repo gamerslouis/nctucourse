@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Paper, Typography, useTheme } from "@material-ui/core";
+import { Container, Paper, Typography, useTheme } from "@mui/material";
 import styled from "styled-components";
 
 import p1 from "./p1.PNG";

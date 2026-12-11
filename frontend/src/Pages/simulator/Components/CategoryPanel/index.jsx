@@ -1,26 +1,27 @@
-import { Button, Divider, IconButton, ListItemIcon, makeStyles, Menu, MenuItem, Typography } from "@material-ui/core"
-import { Add, DeleteForever, Edit, ExpandMore, List, MoreHoriz } from "@material-ui/icons"
+import { Button, Divider, IconButton, ListItemIcon, Menu, MenuItem, Typography } from "@mui/material";
+import { makeStyles } from 'tss-react/mui';
+import { Add, DeleteForever, Edit, ExpandMore, List, MoreHoriz } from "@mui/icons-material"
 import React, { useContext, useState } from "react"
 import { SimulatorContext, SimulatorPropsContext } from "../../Context"
 import { Accordion, AccordionDetails, AccordionSummary, Base, ButtonGroup } from "./style"
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles()(theme => ({
     category: {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
         padding: "0px 4px",
         borderBottom: "1px solid rgba(224, 224, 224, 1)",
-        [theme.breakpoints.down("sm")]: { padding: "0px 6px" }
+        [theme.breakpoints.down('md')]: { padding: "0px 6px" }
     },
     name: { flexGrow: 1 },
     iconButton: {
         padding: 6,
-        [theme.breakpoints.down("sm")]: { padding: 10 }
+        [theme.breakpoints.down('md')]: { padding: 10 }
     },
     button: {
         flexGrow: 1,
-        [theme.breakpoints.down("sm")]: {
+        [theme.breakpoints.down('md')]: {
             paddingTop: 12,
             paddingBottom: 12
         }
@@ -28,20 +29,20 @@ const useStyles = makeStyles(theme => ({
 }))
 
 const Category = ({ catid, cat_name, onMenuOpen }) => {
-    const classes = useStyles()
+    const { classes } = useStyles()
 
     const handleClick = evt => onMenuOpen(catid, evt.currentTarget)
 
     return (
         <div className={classes.category}>
             <Typography className={classes.name} variant="body2">{cat_name}</Typography>
-            <IconButton className={classes.iconButton} onClick={handleClick}><MoreHoriz /></IconButton>
+            <IconButton className={classes.iconButton} onClick={handleClick} size="large"><MoreHoriz /></IconButton>
         </div>
-    )
+    );
 }
 
 const CategoryPanel = () => {
-    const classes = useStyles()
+    const { classes } = useStyles()
 
     const {
         handleCategoryAddOpen,

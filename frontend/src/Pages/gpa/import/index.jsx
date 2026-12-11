@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
-import Button from "@material-ui/core/Button";
-import TextField from "@material-ui/core/TextField";
-import FormControl from "@material-ui/core/FormControl";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import FormControl from "@mui/material/FormControl";
 import { parse } from "../../../Util/dataUtil/gpa";
 import {
   Container,
@@ -12,7 +12,7 @@ import {
   Box,
   FormControlLabel,
   Switch,
-} from "@material-ui/core";
+} from "@mui/material";
 import { useSnackbar } from "notistack";
 import gpa_teach1 from "../../../Resources/gpa_teach1.png";
 import gpa_teach2 from "../../../Resources/gpa_teach2.png";
@@ -44,7 +44,7 @@ export default (props) => {
   );
   useEffect(() => {
     if (!fetching && error) {
-      enqueueSnackbar("載入舊資料失敗!(網路錯誤)", { variant: "error" });
+      enqueueSnackbar("載入舊資料失敗!(網路錯誤)", { variant: "error", preventDuplicate: true });
     }
   }, [fetching, error, enqueueSnackbar]);
 

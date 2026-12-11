@@ -1,5 +1,5 @@
-import { CircularProgress, Divider, Hidden, ListItemIcon, Menu, MenuItem } from "@material-ui/core"
-import { BarChart, Delete, FileCopy, Send, Settings, TextFields } from "@material-ui/icons"
+import { CircularProgress, Divider, Hidden, ListItemIcon, Menu, MenuItem } from "@mui/material"
+import { BarChart, Delete, FileCopy, Send, Settings, TextFields } from "@mui/icons-material"
 import axios from "axios"
 import { SnackbarProvider } from "notistack"
 import React from "react"
@@ -462,7 +462,7 @@ class Simulator extends React.PureComponent {
                                                 <DialogTemplatePort open={this.state.dialogTemplatePort}
                                                     onClose={this.handleTemplatePortClose} updateImport={this.updateImport} />
 
-                                                <Hidden smDown>
+                                                <Hidden mdDown>
                                                     <SimulatorDesktopView
                                                         dirty={this.state.contextDirty} onDirtyClose={this.handleDirtyClose}
                                                         importSuccess={this.state.importSuccess} onImportSuccessClose={this.handleImportSuccessClose} />
@@ -486,7 +486,7 @@ class Simulator extends React.PureComponent {
                     </SimulatorPropsContext.Provider>
                 </DragDropContext>
             </SnackbarProvider >
-        )
+        );
     }
 }
 

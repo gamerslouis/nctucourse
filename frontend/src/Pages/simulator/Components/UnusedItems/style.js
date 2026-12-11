@@ -1,19 +1,20 @@
-import { IconButton as MuiIconButton, Paper, Typography as MuiTypography, withStyles } from "@material-ui/core";
+import { IconButton as MuiIconButton, Paper, Typography as MuiTypography } from "@mui/material";
+import { withStyles } from 'tss-react/mui';
 import styled from "styled-components";
 
 export const Base = styled.div`
-    width: ${props => props.mobile ? "100vw" : "100%"};
+    width: ${props => props.$mobile ? "100vw" : "100%"};
     height: 100%;
 
     display: flex;
     flex-direction: column;
     justify-content: end;
 
-    position: ${props => props.mobile ? "fixed" : "absolute"};
+    position: ${props => props.$mobile ? "fixed" : "absolute"};
     left: 0;
     bottom: 0;
 
-    ${props => props.mobile && "margin-bottom: 106px;"}
+    ${props => props.$mobile && "margin-bottom: 106px;"}
 
     pointer-events: none;
 `
@@ -22,7 +23,7 @@ export const Background = styled.div`
     width: 100%;
     height: 100vh;
 
-    ${props => !props.open && "visibility: hidden;"}
+    ${props => !props.$open && "visibility: hidden;"}
 
     flex-grow: 1;
     flex-basis: 0;
@@ -32,7 +33,7 @@ export const Background = styled.div`
     border-top-right-radius: 4px;
 
     background-color: rgba(0, 0, 0, .3);
-    opacity: ${props => props.open ? 1 : 0};
+    opacity: ${props => props.$open ? 1 : 0};
 
     pointer-events: initial;
 
@@ -56,20 +57,20 @@ export const Title = styled.div`
     user-select: none;
     pointer-events: initial;
 
-    ${props => !props.open && `
+    ${props => !props.$open && `
         border-top-left-radius: 4px;
         border-top-right-radius: 4px;
         box-shadow: 0px -2px 1px -1px rgb(0 0 0 / 20%);
     `}
 `
 
-export const Typography = withStyles({
+export const Typography = withStyles(MuiTypography, {
     root: { flexGrow: 1 }
-})(MuiTypography)
+})
 
-export const IconButton = withStyles({
+export const IconButton = withStyles(MuiIconButton, {
     root: { padding: 6 }
-})(MuiIconButton)
+})
 
 export const CollapseBase = styled.div`
     width: 100%;
@@ -84,11 +85,11 @@ export const CollapseBase = styled.div`
     pointer-events: initial;
 `
 
-export const ContainerPaper = withStyles(theme => ({
+export const ContainerPaper = withStyles(Paper, theme => ({
     root: {
         height: "100%",
         padding: theme.spacing(1),
         background: "#fafafa",
         overflowY: "auto"
     }
-}))(Paper)
+}))

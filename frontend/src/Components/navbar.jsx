@@ -1,19 +1,29 @@
 import React, { useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
+import { makeStyles, withStyles } from 'tss-react/mui';
 import { connect } from 'react-redux'
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
-import Button from '@material-ui/core/Button';
-import IconButton from '@material-ui/core/IconButton';
-import MenuIcon from '@material-ui/icons/Menu';
-import { Hidden, Drawer, List, ListItem, Divider, ButtonBase, Menu, MenuItem, withStyles, Avatar } from '@material-ui/core';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import {
+    Hidden,
+    Drawer,
+    List,
+    ListItem,
+    Divider,
+    ButtonBase,
+    Menu,
+    MenuItem,
+    Avatar,
+} from '@mui/material';
 import logo256 from '../Resources/logo256.png'
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
-import { KeyboardArrowDown } from '@material-ui/icons';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { KeyboardArrowDown } from '@mui/icons-material';
 import { api_url } from '../Util/dev';
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles()((theme) => ({
     root: {
         flexGrow: 1,
         [theme.breakpoints.up('md')]: {
@@ -41,12 +51,12 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const NavMenuDropdown = withStyles(theme => ({
+const NavMenuDropdown = withStyles(Menu, theme => ({
     paper: {
         borderTopLeftRadius: '0px',
         borderTopRightRadius: '0px'
     }
-}))(Menu)
+}))
 
 const NavMenu = (props) => {
     const [anchorEl, setAnchorEl] = React.useState(null);
@@ -76,7 +86,6 @@ const NavMenu = (props) => {
                     style: { backgroundColor: "#3f51b5", color: "white" }
                 }}
                 elevation={0}
-                getContentAnchorEl={null}
                 anchorEl={anchorEl}
                 open={Boolean(anchorEl)}
                 onClose={handleClose}
@@ -112,12 +121,7 @@ const NavMenuItem = (props) => (
     />
 )
 
-const NavProfile = withStyles(theme => ({
-    navBtn: {
-        paddingLeft: '12px',
-        color: 'white'
-    }
-}))(({ classes, username, nickname }) => {
+const NavProfile = withStyles(({ classes, username, nickname }) => {
     const [anchorEl, setAnchorEl] = React.useState(null)
     return (
         <>
@@ -150,15 +154,20 @@ const NavProfile = withStyles(theme => ({
             </NavMenuDropdown>
         </>
     )
-})
+}, theme => ({
+    navBtn: {
+        paddingLeft: '12px',
+        color: 'white'
+    }
+}))
 
 const Navbar = (props) => {
-    const classes = useStyles();
+    const { classes } = useStyles();
     const { user } = props
     const [show, setShow] = useState(false)
     return (
         <div className={classes.root}>
-            <Hidden smDown>
+            <Hidden mdDown>
                 <AppBar position="static">
                     <Toolbar className={classes.toolbar}>
                         <ButtonBase href="/">
@@ -204,8 +213,12 @@ const Navbar = (props) => {
                             交大課程助理
                         </Typography>
                         <div className={classes.grow} />
-                        <IconButton edge="start" className={classes.menuButton} color="inherit"
-                            onClick={() => setShow(true)}>
+                        <IconButton
+                            edge="start"
+                            className={classes.menuButton}
+                            color="inherit"
+                            onClick={() => setShow(true)}
+                            size="large">
                             <MenuIcon />
                         </IconButton>
                     </Toolbar>
