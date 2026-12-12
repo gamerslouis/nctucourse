@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from django.db import IntegrityError, transaction
 
 from simulation.models import SemesterCoursesMapping, SimCollect, UserTimeTableExportTheme
 from tests.conftest import post_json
@@ -121,7 +122,6 @@ def test_clear_with_semester_none_is_noop_200(client_a, settings):
 
 
 def test_unique_constraint(user):
-    from django.db import IntegrityError, transaction
     SimCollect.objects.create(user=user, course_id='a', semester='1')
     with pytest.raises(IntegrityError), transaction.atomic():
         SimCollect.objects.create(user=user, course_id='a', semester='1')
@@ -142,7 +142,6 @@ def test_all_returns_url(anon, settings):
 
 
 def test_mapping_semester_is_unique():
-    from django.db import IntegrityError, transaction
     SemesterCoursesMapping.objects.create(semester='1131', file='a')
     with pytest.raises(IntegrityError), transaction.atomic():
         SemesterCoursesMapping.objects.create(semester='1131', file='b')

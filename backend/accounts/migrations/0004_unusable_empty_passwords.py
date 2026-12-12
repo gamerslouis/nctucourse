@@ -29,10 +29,7 @@ def make_empty_passwords_unusable(apps, schema_editor):
         while chunk := list(islice(rows, BATCH)):
             pks = [pk for pk in pool.map(_is_empty_password, chunk) if pk is not None]
             if pks:
-                users = list(User.objects.filter(pk__in=pks))
-                for user in users:
-                    user.password = make_password(None)  # same as set_unusable_password()
-                User.objects.bulk_update(users, ['password'])
+                User.objects.filter(pk__in=pks).update(password=make_password(None))  # unusable
 
 
 class Migration(migrations.Migration):
