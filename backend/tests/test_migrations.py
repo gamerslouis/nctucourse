@@ -37,23 +37,26 @@ def test_semester_dedupe_keeps_newest_row(migration_state):
         Mapping.objects.create(semester='1131', file='dup.json')
 
 
-def test_empty_passwords_become_unusable(migration_state):
+def test_non_staff_passwords_become_unusable_staff_untouched(migration_state):
+    # By design every non-staff, non-superuser password goes unusable (they have no way to use
+    # one), including a "real" one; staff and superusers keep theirs.
     from django.contrib.auth.hashers import check_password, is_password_usable, make_password
 
     old = migration_state([('accounts', '0003_profile')])
     User = old.get_model('auth', 'User')
-    empty = User.objects.create(username='empty', password=make_password(''))
-    real = User.objects.create(username='real', password=make_password('s3cret'))
-    staff = User.objects.create(username='staff', password=make_password(''), is_staff=True)
-    root = User.objects.create(username='root', password=make_password(''), is_superuser=True)
-    unusable = User.objects.create(username='oauth', password=make_password(None))
-    blank = User.objects.create(username='blank', password='')
+    User.objects.create(username='empty', password=make_password(''))
+    User.objects.create(username='blank', password='')
+    User.objects.create(username='real', password=make_password('s3cret'))
+    User.objects.create(username='staff', password=make_password(''), is_staff=True)
+    User.objects.create(username='root', password=make_password('r'), is_superuser=True)
+    User.objects.create(username='oauth', password=make_password(None))
     before = {u.username: u.password for u in User.objects.all()}
 
-    new = migration_state([('accounts', '0004_unusable_empty_passwords')])
+    new = migration_state([('accounts', '0004_unusable_nonstaff_passwords')])
     users = {u.username: u for u in new.get_model('auth', 'User').objects.all()}
-    assert not is_password_usable(users['empty'].password)
-    assert users['real'].password == before['real'] and check_password('s3cret', users['real'].password)
-    for name in ('staff', 'root', 'oauth', 'blank'):
+    for name in ('empty', 'blank', 'real'):
+        assert not is_password_usable(users[name].password)
+    for name in ('staff', 'root', 'oauth'):
         assert users[name].password == before[name]
-    assert is_password_usable(users['staff'].password)
+    assert check_password('', users['staff'].password)
+    assert check_password('r', users['root'].password)
