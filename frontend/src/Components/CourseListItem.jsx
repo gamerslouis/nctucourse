@@ -62,7 +62,7 @@ const CourseListItem = (props) => {
     if (!onClick) realOnClick = (courseId) => { window.open(makeInfoPageUrl(courseId)) }
     else { realOnClick = onClick }
     return (<ListItem dense button onClick={e => realOnClick(course.cos_id)}
-        className={multiAction === 2 ? classes.twoAction : multiAction === 3 ? classes.threeAction : undefined}
+        className={multiAction === 2 ? classes.twoAction : undefined}
     >
         <ListItemText
             primary={

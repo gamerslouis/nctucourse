@@ -175,7 +175,7 @@ const PrettierTable = ({
                     () => {
                         enqueueSnackbar(
                             "IOS匯出失敗，請稍後或重新整理後再嘗試。",
-                            "error"
+                            { variant: "error" }
                         );
                     }
                 );
