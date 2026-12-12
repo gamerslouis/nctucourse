@@ -37,9 +37,17 @@ def test_post_non_json_content_type_crashes(client_a):
     assert client_a.post(U, data={'course_id': 'a', 'visible': True}).status_code == 400
 
 
+def test_post_length_limits_are_400(client_a, user):
+    # course_id max 20 / semester (prefix before '_') max 5 are only enforced by MySQL/MariaDB
+    # (DataError -> 500); the view must answer 400 on every database.
+    assert post_json(client_a, U, {'course_id': '1131_' + 'x' * 15, 'visible': True}).status_code == 201
+    assert post_json(client_a, U, {'course_id': '1131_' + 'x' * 16, 'visible': True}).status_code == 400
+    assert post_json(client_a, U, {'course_id': '113111_1', 'visible': True}).status_code == 400
+    assert SimCollect.objects.count() == 1
+
+
 def test_post_course_id_without_underscore_uses_whole_id_as_semester(client_a, user):
-    # NOTE: no format validation; "abc" -> semester "abc". A >5 char prefix or
-    # course_id >20 chars is accepted by SQLite but would fail on MySQL strict mode.
+    # NOTE: no format validation; "abc" -> semester "abc".
     assert post_json(client_a, U, {'course_id': 'abc', 'visible': True}).status_code == 201
     assert SimCollect.objects.get(user=user).semester == 'abc'
 

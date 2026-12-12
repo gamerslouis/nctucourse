@@ -126,10 +126,19 @@ def test_setnickname_missing_is_noop_200(client_a, user):
     assert Profile.objects.get(user=user).nickname == 'Ali'
 
 
-def test_setnickname_no_validation(client_a, user):
-    # NOTE: the view does no validation; max_length=50 is only a DB constraint.
-    # SQLite does not enforce it (stores 51 chars), MySQL strict mode raises a
-    # DataError (500). Empty string and arbitrary markup are accepted.
+def test_setnickname_length_limit(client_a, user):
+    # max_length=50 is only enforced by MySQL/MariaDB (DataError -> 500); the view must
+    # reject too long values with 400 on every database.
+    assert post_json(client_a, NICK, {'nickname': 'n' * 50}).status_code == 200
+    assert Profile.objects.get(user=user).nickname == 'n' * 50
+    assert post_json(client_a, NICK, {'nickname': 'n' * 51}).status_code == 400
+    assert post_json(client_a, NICK, {'nickname': '暱' * 51}).status_code == 400
+    assert post_json(client_a, NICK, {'nickname': '暱' * 50}).status_code == 200
+    assert Profile.objects.get(user=user).nickname == '暱' * 50
+
+
+def test_setnickname_no_content_validation(client_a, user):
+    # NOTE: no content validation; empty string and arbitrary markup are accepted.
     assert post_json(client_a, NICK, {'nickname': ''}).status_code == 200
     assert post_json(client_a, NICK, {'nickname': '<script>alert(1)</script>'}).status_code == 200
     assert Profile.objects.get(user=user).nickname == '<script>alert(1)</script>'

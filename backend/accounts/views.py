@@ -160,6 +160,9 @@ class ChangeNicknameView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         nickname = request.JSON.get('nickname', None)
         if nickname is not None:
+            # max_length is only enforced by MySQL/MariaDB (DataError -> 500)
+            if len(str(nickname)) > models.Profile._meta.get_field('nickname').max_length:
+                return http.HttpResponseBadRequest()
             profile = request.user.profile
             profile.nickname = nickname
             profile.save()
