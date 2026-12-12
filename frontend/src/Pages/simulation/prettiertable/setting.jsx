@@ -58,8 +58,9 @@ const FormRowLabelContext = React.createContext(undefined);
 
 const FormRow = ({ title, children, dense, fullWidth, caption }) => {
     const titleId = useId();
+    const labelId = title ? titleId : undefined;
     return (
-        <FormRowLabelContext.Provider value={title ? titleId : undefined}>
+        <FormRowLabelContext.Provider value={labelId}>
         <div style={{ marginBottom: dense ? 5 : 20 }}>
             <div
                 style={{
@@ -68,7 +69,7 @@ const FormRow = ({ title, children, dense, fullWidth, caption }) => {
                     gap: 10,
                 }}
             >
-                <span id={title ? titleId : undefined} style={{ whiteSpace: "nowrap" }}>{title}</span>
+                <span id={labelId} style={{ whiteSpace: "nowrap" }}>{title}</span>
                 <div style={{ flexGrow: fullWidth ? 1 : 0 }}>{children}</div>
             </div>
             {caption && (

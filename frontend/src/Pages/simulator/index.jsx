@@ -148,13 +148,12 @@ class Simulator extends React.PureComponent {
     // Guard for the async load chain: false once this mount has been unmounted (React StrictMode
     // dev unmounts and remounts the same instance, which would otherwise run the chain twice).
     liveGuard() {
-        const mountId = this.mountId
-        return () => this.mounted && mountId === this.mountId
+        const token = this.mountToken
+        return () => token === this.mountToken
     }
 
     componentDidMount() {
-        this.mounted = true
-        this.mountId = (this.mountId ?? 0) + 1
+        this.mountToken = {}
         const live = this.liveGuard()
         window.addEventListener("beforeunload", this.handleBeforeUnload)
 
@@ -177,7 +176,7 @@ class Simulator extends React.PureComponent {
     }
 
     componentWillUnmount() {
-        this.mounted = false
+        this.mountToken = null
         window.removeEventListener("beforeunload", this.handleBeforeUnload)
     }
 
