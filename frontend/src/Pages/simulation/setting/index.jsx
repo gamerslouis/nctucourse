@@ -176,7 +176,7 @@ class Setting extends React.Component {
         else {
             return (
                 <React.Fragment>
-                    <Fab aria-label="add" size="small" color="secondary"
+                    <Fab aria-label="設定" size="small" color="secondary"
                         className={classes.fab} onClick={() => this.setState({ show: true })}>
                         <SettingsIcon />
                     </Fab>

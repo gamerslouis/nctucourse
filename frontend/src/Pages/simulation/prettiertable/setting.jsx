@@ -15,7 +15,7 @@ import {
     TextField,
     Typography,
 } from "@mui/material";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useId, useState } from "react";
 import {
     ConvertCourseType2StyleType,
     ConvertToNewCode,
@@ -53,8 +53,13 @@ function detectMobile() {
     });
 }
 
+// The row title labels the single control of its row (aria-labelledby).
+const FormRowLabelContext = React.createContext(undefined);
+
 const FormRow = ({ title, children, dense, fullWidth, caption }) => {
+    const titleId = useId();
     return (
+        <FormRowLabelContext.Provider value={title ? titleId : undefined}>
         <div style={{ marginBottom: dense ? 5 : 20 }}>
             <div
                 style={{
@@ -63,7 +68,7 @@ const FormRow = ({ title, children, dense, fullWidth, caption }) => {
                     gap: 10,
                 }}
             >
-                <span style={{ whiteSpace: "nowrap" }}>{title}</span>
+                <span id={title ? titleId : undefined} style={{ whiteSpace: "nowrap" }}>{title}</span>
                 <div style={{ flexGrow: fullWidth ? 1 : 0 }}>{children}</div>
             </div>
             {caption && (
@@ -76,8 +81,14 @@ const FormRow = ({ title, children, dense, fullWidth, caption }) => {
                 </Typography>
             )}
         </div>
+        </FormRowLabelContext.Provider>
     );
 };
+
+// Checkbox whose accessible name is the title of the enclosing FormRow.
+const RowCheckbox = (props) => (
+    <Checkbox inputProps={{ "aria-labelledby": React.useContext(FormRowLabelContext) }} {...props} />
+);
 
 const PositiveValidatedTextField = ({ value, onChange, ...props }) => {
     const [localValue, setLocalValue] = useState(value);
@@ -99,9 +110,14 @@ const PositiveValidatedTextField = ({ value, onChange, ...props }) => {
         [setLocalValue, onChange, setErrorMessage]
     );
 
+    const rowLabelId = React.useContext(FormRowLabelContext);
     return (
         <TextField
             {...props}
+            inputProps={{
+                ...(props.label ? {} : { "aria-labelledby": rowLabelId }),
+                ...props.inputProps,
+            }}
             value={localValue}
             onChange={handleChange}
             error={errorMessage !== ""}
@@ -479,7 +495,7 @@ const Setting = ({
                 </Select>
             </FormRow>
             <FormRow title="顯示課程類別設定" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={showCourseTypeConfig}
                     onChange={() =>
                         setShowCourseTypeConfig(!showCourseTypeConfig)
@@ -502,7 +518,7 @@ const Setting = ({
                 </FormRow>
             )}
             <FormRow title="顯示手動添加課程設定" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={showExtraCourceConfig}
                     onChange={() =>
                         setShowExtraCourceConfig(!showExtraCourceConfig)
@@ -531,19 +547,19 @@ const Setting = ({
                 </FormRow>
             )}
             <FormRow title="顯示授課教師:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={tableOptions.showTeacher}
                     onChange={() => toggleTableOptions("showTeacher")}
                 />
             </FormRow>
             <FormRow title="顯示教室:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={tableOptions.showRoom}
                     onChange={() => toggleTableOptions("showRoom")}
                 />
             </FormRow>
             <FormRow title="僅顯示教室代碼:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={tableOptions.showRoomCode}
                     onChange={() => toggleTableOptions("showRoomCode")}
                 />
@@ -580,7 +596,7 @@ const Setting = ({
                 ></Typography>
             </FormRow>
             <FormRow title="顯示舊版時間代碼:">
-                <Checkbox
+                <RowCheckbox
                     checked={!courseOptions.useNewTimeCode}
                     onChange={() =>
                         setCourseOptions({
@@ -645,7 +661,7 @@ const Setting = ({
                 <div>
                     <FormControlLabel
                         control={
-                            <Checkbox
+                            <RowCheckbox
                                 checked={tableOptions.enableNotchFix}
                                 onChange={() =>
                                     toggleTableOptions("enableNotchFix")
@@ -690,7 +706,7 @@ const Setting = ({
                 </Select>
             </FormRow>
             <FormRow title="顯示主題配置:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={showThemeConfig}
                     onChange={() => setShowThemeConfig(!showThemeConfig)}
                 />
@@ -734,13 +750,13 @@ const Setting = ({
                 />
             </FormRow>
             <FormRow title="扁平化:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={tableOptions.enableFlatStyle}
                     onChange={() => toggleTableOptions("enableFlatStyle")}
                 />
             </FormRow>
             <FormRow title="顯示格線:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={tableOptions.enableGrid}
                     onChange={() => toggleTableOptions("enableGrid")}
                 />
@@ -781,13 +797,13 @@ const Setting = ({
                 )}
             </FormRow>
             <FormRow title="課程文字置中:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={tableOptions.alignCourseTextCenter}
                     onChange={() => toggleTableOptions("alignCourseTextCenter")}
                 />
             </FormRow>
             <FormRow title="更多選項:" dense>
-                <Checkbox
+                <RowCheckbox
                     checked={showMore}
                     onChange={() => setShowMore(!showMore)}
                 />
@@ -863,7 +879,7 @@ const Setting = ({
                     caption="允許課程助理系統保存該自定義主題，並可能將其作為預設主題，以供其他人使用。"
                 >
                     <div>
-                        <Checkbox
+                        <RowCheckbox
                             checked={allowShareUserTheme}
                             onChange={() =>
                                 setAllowShareUserTheme(!allowShareUserTheme)
