@@ -33,7 +33,7 @@ def test_post_invalid_payload_400(client_a, payload):
     assert SimCollect.objects.count() == 0
 
 
-def test_post_non_json_content_type_crashes(client_a):
+def test_post_non_json_content_type_is_400(client_a):
     assert client_a.post(U, data={'course_id': 'a', 'visible': True}).status_code == 400
 
 

@@ -16,7 +16,6 @@ class JsonRequestMiddleware(MiddlewareMixin):
                     return HttpResponseBadRequest()
 
                 if not isinstance(request.JSON, dict):
-                    request.JSON = None
                     return JsonResponse({'error': 'JSON body must be an object'}, status=400)
             else:
                 request.JSON = {}

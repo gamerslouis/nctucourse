@@ -20,9 +20,9 @@ class Command(BaseCommand):
             courseIds = data['courseIds']
 
         with transaction.atomic():
-            # semester is not unique in the schema: update the newest row (the one the API
-            # serves) instead of get_or_create, which raises MultipleObjectsReturned on duplicates
-            obj = SemesterCoursesMapping.objects.filter(semester=semester).order_by('-id').first()
+            # update the newest row (the one the API serves); get_or_create would raise
+            # MultipleObjectsReturned on duplicate rows
+            obj = SemesterCoursesMapping.latest_for(semester)
             if obj is None:
                 SemesterCoursesMapping.objects.create(semester=semester, file=semesterDataFile)
             else:

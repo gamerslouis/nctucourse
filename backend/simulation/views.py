@@ -30,7 +30,7 @@ class UserCourseCollectView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
             return http.HttpResponseBadRequest()
         course, created = models.SimCollect.objects.get_or_create(user=request.user,
                                                                   course_id=parser.data['course_id'],
-                                                                  semester=parser.data['course_id'].split('_')[0])
+                                                                  semester=serializers.semester_of(parser.data['course_id']))
         course.visible = parser.data['visible']
         course.save()
         return http.HttpResponse('', status=201)
@@ -62,9 +62,7 @@ class AllCoursesUrlView(View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
-        # semester is not unique in the schema: if duplicates exist, the newest row wins
-        mapping = models.SemesterCoursesMapping.objects.filter(
-            semester=semester).order_by('-id').first()
+        mapping = models.SemesterCoursesMapping.latest_for(semester)
         if mapping is None:
             return http.HttpResponseNotFound()
 

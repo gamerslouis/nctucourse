@@ -20,6 +20,11 @@ class SemesterCoursesMapping(models.Model):
     semester = models.CharField(max_length=5)
     file = models.TextField()
 
+    @classmethod
+    def latest_for(cls, semester):
+        # semester is not unique in the schema: if duplicates exist, the newest row wins
+        return cls.objects.filter(semester=semester).order_by('-id').first()
+
 
 class UserTimeTableExportTheme(models.Model):
     user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
