@@ -8,12 +8,13 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ObjectDoesNotExist
 
+from core.mixins import JsonBodyRequiredMixin
 from . import models
 from . import serializers
 # Create your views here.
 
 
-class UserCourseCollectView(LoginRequiredMixin, View):
+class UserCourseCollectView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
         if semester is None:
@@ -80,7 +81,7 @@ class SemesterListView(View):
         return http.JsonResponse([s['semester'] for s in sems], safe=False)
 
 
-class TimetableExportCollectThemeView(LoginRequiredMixin, View):
+class TimetableExportCollectThemeView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         theme = request.JSON.get('theme')
         try:

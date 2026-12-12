@@ -98,14 +98,17 @@ def test_middleware_text_json_not_parsed(rf):
     assert req.JSON is None
 
 
-def test_middleware_json_list_body_crashes(rf):
-    # NOTE: a JSON body that is not an object (e.g. a list or number) makes the
-    # `'csrfmiddlewaretoken' in request.JSON` check misbehave: list -> fine (False),
-    # number -> TypeError (500).
-    req, resp = _mw(rf, b'[1]')
-    assert req.JSON == [1]
-    with pytest.raises(TypeError):
-        _mw(rf, b'5')
+@pytest.mark.parametrize('body', [b'[1]', b'5', b'1.5', b'true', b'null', b'"x"'])
+def test_middleware_non_object_json_body_is_400(rf, body):
+    # a JSON body that is not an object used to crash (number -> TypeError) or break the views later
+    req, resp = _mw(rf, body)
+    assert resp.status_code == 400
+    assert b'object' in resp.content
+
+
+def test_non_object_json_end_to_end_400(client_a):
+    assert post_json(client_a, '/api/accounts/setnickname/', '5').status_code == 400
+    assert post_json(client_a, '/api/accounts/courses_history/', '[1]').status_code == 400
 
 
 def test_middleware_csrf_token_copied_to_header(rf, settings):

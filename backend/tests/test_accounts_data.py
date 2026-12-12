@@ -43,11 +43,10 @@ def test_history_missing_data_is_400(client_a):
     assert post_json(client_a, H, {'data': None}).status_code == 400
 
 
-def test_history_non_json_body_crashes(client_a):
-    # NOTE: request.JSON is None for non-JSON content types, so views do
-    # None.get(...) -> AttributeError (500) instead of returning 400.
-    with pytest.raises(AttributeError):
-        client_a.post(H, data={'data': 'x'})
+def test_history_non_json_body_is_400(client_a):
+    r = client_a.post(H, data={'data': 'x'})
+    assert r.status_code == 400
+    assert 'application/json' in r.json()['error']
 
 
 def test_history_unicode_and_non_string_data(client_a):
@@ -147,3 +146,23 @@ def test_body_over_django_upload_limit_is_400(client_a):
     # request.body access; Django turns RequestDataTooBig into a 400.
     r = post_json(client_a, S + 'sim_update', {'data': big, 'imported_courses': big})
     assert r.status_code == 400
+
+
+@pytest.mark.parametrize('method,url', [
+    ('post', '/api/accounts/setnickname/'),
+    ('post', '/api/accounts/courses_history/'),
+    ('post', '/api/accounts/sim_update'),
+    ('post', '/api/simulation/user/'),
+    ('delete', '/api/simulation/user/'),
+    ('post', '/api/simulation/export/collect_theme/'),
+])
+def test_non_json_content_type_is_400_not_500(client_a, method, url):
+    client_a.post('/api/accounts/sim_confirm')
+    for kwargs in ({}, {'data': {'a': 'b'}}, {'data': 'x=1', 'content_type': 'text/plain'}):
+        r = getattr(client_a, method)(url, **kwargs)
+        assert r.status_code == 400, (url, kwargs)
+        assert 'application/json' in r.json()['error']
+
+
+def test_non_json_content_type_anonymous_still_redirects_to_login(anon):
+    assert anon.post('/api/accounts/setnickname/', data={'nickname': 'x'}).status_code == 302

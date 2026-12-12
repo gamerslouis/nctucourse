@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ObjectDoesNotExist
 
+from core.mixins import JsonBodyRequiredMixin
 from . import nctu_auth
 from . import models
 from . import serializers
@@ -70,7 +71,7 @@ class MeView(View):
             )
 
 
-class CoursesHistoryView(LoginRequiredMixin, View):
+class CoursesHistoryView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def get(self, request):
         history, created = models.CoursesHistory.objects.get_or_create(
             user=request.user,
@@ -116,7 +117,7 @@ class GetTrailSimView(LoginRequiredMixin, View):
         })
 
 
-class UpdateTrailSimView(LoginRequiredMixin, View):
+class UpdateTrailSimView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         if self.request.user.trialsimulationdata_set.count() == 0:
             return http.HttpResponseNotFound()
@@ -155,7 +156,7 @@ class GetTrialCoursesView(LoginRequiredMixin, View):
         })
 
 
-class ChangeNicknameView(LoginRequiredMixin, View):
+class ChangeNicknameView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         nickname = request.JSON.get('nickname', None)
         if nickname is not None:

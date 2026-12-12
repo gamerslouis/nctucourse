@@ -34,8 +34,6 @@ def test_post_invalid_payload_400(client_a, payload):
 
 
 def test_post_non_json_content_type_crashes(client_a):
-    # NOTE: request.JSON is None -> serializer(data=None) is invalid -> 400 here
-    # (unlike delete/other views which crash with AttributeError).
     assert client_a.post(U, data={'course_id': 'a', 'visible': True}).status_code == 400
 
 
@@ -84,10 +82,10 @@ def test_delete_missing_course_id_400(client_a):
     assert post_json(client_a, U, {}, method='delete').status_code == 400
 
 
-def test_delete_without_json_body_crashes(client_a):
-    # NOTE: request.JSON is None (no JSON content type) -> AttributeError / 500.
-    with pytest.raises(AttributeError):
-        client_a.delete(U)
+def test_delete_without_json_body_is_400(client_a):
+    r = client_a.delete(U)
+    assert r.status_code == 400
+    assert 'application/json' in r.json()['error']
 
 
 def test_clear_only_given_semester(client_a, user):

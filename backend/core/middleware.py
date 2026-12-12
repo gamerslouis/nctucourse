@@ -1,5 +1,6 @@
 import json
 from django.utils.deprecation import MiddlewareMixin
+from django.http import JsonResponse
 from django.http.response import HttpResponseBadRequest
 from django.conf import settings
 
@@ -14,6 +15,9 @@ class JsonRequestMiddleware(MiddlewareMixin):
                 except Exception:
                     return HttpResponseBadRequest()
 
+                if not isinstance(request.JSON, dict):
+                    request.JSON = None
+                    return JsonResponse({'error': 'JSON body must be an object'}, status=400)
             else:
                 request.JSON = {}
             if 'csrfmiddlewaretoken' in request.JSON:
