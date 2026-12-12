@@ -62,6 +62,7 @@ class Simulator extends React.PureComponent {
             importTemplate: null
         }
 
+        this.handleBeforeUnload = this.handleBeforeUnload.bind(this)
         this.setContext = this.setContext.bind(this)
         this.updateImport = this.updateImport.bind(this)
         this.syncToServer = this.syncToServer.bind(this)
@@ -135,17 +136,30 @@ class Simulator extends React.PureComponent {
             this.setState({ context: value, contextDirty: true }, callback)
     }
 
+    handleBeforeUnload(evt) {
+        if (this.state.contextDirty) {
+            const msg = "變更尚未保存！"
+            evt.returnValue = msg
+            return msg
+        }
+    }
+
+    // Guard for the async load chain: false once this mount has been unmounted (React StrictMode
+    // dev unmounts and remounts the same instance, which would otherwise run the chain twice).
+    liveGuard() {
+        const mountId = this.mountId
+        return () => this.mounted && mountId === this.mountId
+    }
+
     componentDidMount() {
-        window.addEventListener("beforeunload", evt => {
-            if (this.state.contextDirty) {
-                const msg = "變更尚未保存！"
-                evt.returnValue = msg
-                return msg
-            }
-        })
+        this.mounted = true
+        this.mountId = (this.mountId ?? 0) + 1
+        const live = this.liveGuard()
+        window.addEventListener("beforeunload", this.handleBeforeUnload)
 
         axios.post("/api/accounts/sim_data").then(res => res.data)
             .then(json => {
+                if (!live()) return
                 if (!json.success || json.data === "") {
                     // requestConfirm
                     this.setState({ dialogDisclaimer: true })
@@ -161,9 +175,16 @@ class Simulator extends React.PureComponent {
             })
     }
 
+    componentWillUnmount() {
+        this.mounted = false
+        window.removeEventListener("beforeunload", this.handleBeforeUnload)
+    }
+
     fetchCourseHistory(import_last_updated_time = null) {
+        const live = this.liveGuard()
         axios.get("/api/accounts/courses_history")
             .then(res => res.data).then(json => {
+                if (!live()) return
                 const { data, last_updated_time: course_last_updated_time } = json
                 const course_list = JSON.parse(data)
 
@@ -190,8 +211,10 @@ class Simulator extends React.PureComponent {
     }
 
     updateImport(reset = false, template = null) {
+        const live = this.liveGuard()
         axios.post("/api/accounts/sim_imported").then(res => res.data)
             .then(json => {
+                if (!live()) return
                 const { imported_courses } = json
                 const imported = imported_courses === "" ? [] : JSON.parse(imported_courses)
 
@@ -228,7 +251,9 @@ class Simulator extends React.PureComponent {
             data["imported_courses"] = JSON.stringify(imported_courses)
             data["last_updated_time"] = this.course_last_updated_time
         }
+        const live = this.liveGuard()
         axios.post("/api/accounts/sim_update", data).then(res => {
+            if (!live()) return
             this.setState({
                 contextReady: true,
                 contextDirty: false,
