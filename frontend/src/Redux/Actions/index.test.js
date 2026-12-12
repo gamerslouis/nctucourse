@@ -111,6 +111,42 @@ describe('fetchDatabase', () => {
       expect(thunks()).toHaveLength(1);
     });
 
+    it('two concurrent dispatches share one download of the data file', async () => {
+      const { dispatch, lastDb } = setup();
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      routeGet({
+        '/api/simulation/all/': apiRoute(),
+        [DB_URL]: () => gate.then(() => ({ data: makeData() })),
+      });
+
+      fetchDatabase('1151')(dispatch);
+      fetchDatabase('1151')(dispatch);
+      await vi.waitFor(() => expect(axios.get).toHaveBeenCalledWith(DB_URL, { withCredentials: false }));
+      await new Promise((r) => setTimeout(r, 20)); // let the second dispatch reach its download step
+      release();
+      await vi.waitFor(() => expect(lastDb().status).toBe(FETCH_STATUS.SUCCESS));
+
+      expect(axios.get.mock.calls.filter((c) => c[0] === DB_URL)).toHaveLength(1);
+      expect(Object.keys(lastDb().courses)).toEqual(courses.map((r) => r[0]));
+    });
+
+    it('a later dispatch after a failed download downloads again', async () => {
+      const { dispatch, lastDb } = setup();
+      let fail = true;
+      routeGet({
+        '/api/simulation/all/': apiRoute(),
+        [DB_URL]: () => (fail ? Promise.reject(new Error('net')) : Promise.resolve({ data: makeData() })),
+      });
+      fetchDatabase('1151')(dispatch);
+      await vi.waitFor(() => expect(console.log).toHaveBeenCalled());
+      fail = false;
+      window.localStorage.clear();
+      fetchDatabase('1151')(dispatch);
+      await vi.waitFor(() => expect(lastDb().status).toBe(FETCH_STATUS.SUCCESS));
+      expect(axios.get.mock.calls.filter((c) => c[0] === DB_URL)).toHaveLength(2);
+    });
+
     it('fetchUserCollect thunk dispatched afterwards carries the semester', async () => {
       const { dispatch, lastDb, thunks } = setup();
       routeGet({ '/api/simulation/all/': apiRoute(), [DB_URL]: { data: makeData() } });
