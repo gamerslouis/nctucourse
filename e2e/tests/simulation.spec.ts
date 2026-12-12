@@ -115,7 +115,7 @@ test.describe('simulation (desktop)', () => {
     await expect(await timetableCell(page, WEEKDAY_COURSE.day, WEEKDAY_COURSE.periods[0])).toContainText(WEEKDAY_COURSE.name);
 
     const clickClear = async () => {
-      if (!(await page.getByText('清除所有課程').isVisible())) await page.getByRole('button', { name: 'add' }).click();
+      if (!(await page.getByText('清除所有課程').isVisible())) await page.getByRole('button', { name: '設定', exact: true }).click();
       await page.getByText('清除所有課程').click();
     };
     // dismissing the confirm dialog must not delete anything
