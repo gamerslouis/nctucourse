@@ -74,12 +74,12 @@ Require Node.js >= 22.12 (CI uses 24), [pnpm](https://pnpm.io/) 11 (`corepack en
 ## Security audit
 CI (weekly via `.github/workflows/audit.yml`, and in the backend/frontend/e2e workflows) fails on known CVEs in locked dependencies. Run the same scans locally:
 ```
+# run from the repository root
 # backend (also covers the crawler, which uses the backend env)
-cd backend
-uv export --frozen --format requirements-txt --all-groups -o /tmp/requirements.txt
-uvx pip-audit@2.10.1 -r /tmp/requirements.txt --require-hashes --disable-pip
+(cd backend && uv export --frozen --format requirements-txt --all-groups -o /tmp/requirements.txt \
+  && uvx pip-audit@2.10.1 -r /tmp/requirements.txt --require-hashes --disable-pip)
 
 # frontend and e2e
-cd frontend && pnpm audit
-cd e2e && pnpm audit
+(cd frontend && pnpm audit)
+(cd e2e && pnpm audit)
 ```
