@@ -198,3 +198,14 @@ def test_google_login_begin_form_post_with_csrf_token(csrf_enforced):
 def test_google_login_begin_form_post_without_csrf_token_is_forbidden(csrf_enforced):
     assert csrf_enforced.get('/api/csrf_token/').status_code == 200
     assert csrf_enforced.post('/api/login/google-oauth2/').status_code == 403
+
+
+def test_oauth_login_works_for_user_with_unusable_password(anon, settings):
+    u = User.objects.create_user('legacy', 'legacy@nycu.edu.tw', 'x')
+    u.set_unusable_password()
+    u.save()
+    p1, p2 = _patch_oauth({'username': 'legacy', 'email': 'legacy@nycu.edu.tw'})
+    with p1, p2:
+        r = anon.get('/api/accounts/login/nycu/?code=abc')
+    assert r['Location'] == settings.LOGIN_REDIRECT_URL
+    assert anon.session['_auth_user_id'] == str(u.pk)

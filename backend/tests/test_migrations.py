@@ -35,3 +35,25 @@ def test_semester_dedupe_keeps_newest_row(migration_state):
     assert Mapping.objects.get(semester='1131').id == newest.id
     with pytest.raises(IntegrityError):
         Mapping.objects.create(semester='1131', file='dup.json')
+
+
+def test_empty_passwords_become_unusable(migration_state):
+    from django.contrib.auth.hashers import check_password, is_password_usable, make_password
+
+    old = migration_state([('accounts', '0003_profile')])
+    User = old.get_model('auth', 'User')
+    empty = User.objects.create(username='empty', password=make_password(''))
+    real = User.objects.create(username='real', password=make_password('s3cret'))
+    staff = User.objects.create(username='staff', password=make_password(''), is_staff=True)
+    root = User.objects.create(username='root', password=make_password(''), is_superuser=True)
+    unusable = User.objects.create(username='oauth', password=make_password(None))
+    blank = User.objects.create(username='blank', password='')
+    before = {u.username: u.password for u in User.objects.all()}
+
+    new = migration_state([('accounts', '0004_unusable_empty_passwords')])
+    users = {u.username: u for u in new.get_model('auth', 'User').objects.all()}
+    assert not is_password_usable(users['empty'].password)
+    assert users['real'].password == before['real'] and check_password('s3cret', users['real'].password)
+    for name in ('staff', 'root', 'oauth', 'blank'):
+        assert users[name].password == before[name]
+    assert is_password_usable(users['staff'].password)
