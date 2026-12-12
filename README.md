@@ -72,7 +72,7 @@ Require Node.js >= 22.12 (CI uses 24), [pnpm](https://pnpm.io/) 11 (`corepack en
    ```
 
 ## Security audit
-CI (`.github/workflows/audit.yml` weekly, plus the backend/frontend/e2e workflows) fails on known CVEs in locked dependencies. Run the same scans locally:
+CI (weekly via `.github/workflows/audit.yml`, and in the backend/frontend/e2e workflows) fails on known CVEs in locked dependencies. Run the same scans locally:
 ```
 # backend (also covers the crawler, which uses the backend env)
 cd backend

@@ -1,17 +1,11 @@
 name: Dependency audit
 
-# New CVEs are published without any code change, so scan weekly in addition to the
-# per-workflow audit steps (backend.yml, frontend.yml, e2e.yml run on code changes).
+# New CVEs are published without any code change, so scan weekly (and on demand) in addition to the
+# per-PR audit steps in backend.yml, frontend.yml and e2e.yml.
 on:
   schedule:
     - cron: '17 3 * * 1'
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'backend/uv.lock'
-      - 'frontend/pnpm-lock.yaml'
-      - 'e2e/pnpm-lock.yaml'
-      - '.github/workflows/audit.yml'
 
 permissions:
   contents: read
