@@ -41,7 +41,7 @@ def oauth_login(request, code, _type):
         user.email = data['email']
         user.save()
     except ObjectDoesNotExist:
-        user = User.objects.create_user(data['username'], data['email'], '')
+        user = User.objects.create_user(data['username'], data['email'], None)  # unusable password: login only via OAuth
 
     if user is not None and user.is_active:
         auth.login(request, user,
