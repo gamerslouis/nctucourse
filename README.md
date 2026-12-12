@@ -108,3 +108,19 @@ CI (weekly via `.github/workflows/audit.yml`, and in the backend/frontend/e2e wo
 (cd frontend && pnpm audit)
 (cd e2e && pnpm audit)
 ```
+
+## 發布
+推送 `v*` 格式的 tag 即會觸發 `.github/workflows/release.yml`：先跑後端 `pytest` 與前端 `lint` / `test`，通過後才會發布。
+```
+git tag v1.2.3
+git push origin v1.2.3
+```
+產出：
+- GitHub Release `v1.2.3`（自動產生 release notes），附件 `build.tar.gz`（前端建置結果，解開後為 `build/` 目錄）。
+- 後端 Docker image（linux/amd64）發布到 GitHub Container Registry：`ghcr.io/gamerslouis/nctucourse_backend:1.2.3`、`:1.2`、`:latest`，以及 `:sha-<短 commit>`。`latest` 只會在非 prerelease 的版本 tag（如 `v1.2.3`，不含 `v1.2.3-rc1`）時更新。
+
+取得 image：
+```
+docker pull ghcr.io/gamerslouis/nctucourse_backend:1.2.3
+```
+第一次發布時 package 預設為 private，需要時請到 GitHub 的 package 設定頁將 visibility 改為 public。若維持 private，拉取前要先用具有 `read:packages` 權限的 Personal Access Token 登入：`docker login ghcr.io -u <GitHub 帳號>`。
