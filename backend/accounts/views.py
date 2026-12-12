@@ -30,8 +30,11 @@ class LoginRedirectNCTUOauthView(View):
 
 
 def oauth_login(request, code, _type):
+    # auth_step1/2 return None once all retries failed (upstream error, bad code, ...)
     token = nctu_auth.auth_step1(code, _type)
-    data = nctu_auth.auth_step2(token, _type)
+    data = nctu_auth.auth_step2(token, _type) if token else None
+    if not data:
+        return http.HttpResponseRedirect(settings.LOGIN_FAIL_REDIRECT_URL)
 
     try:
         user = User.objects.get(username=data['username'])
