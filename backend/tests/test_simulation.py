@@ -141,18 +141,16 @@ def test_all_returns_url(anon, settings):
     assert anon.get('/api/simulation/all/').json()['url'] == 'https://cdn/x/1131.json'
 
 
-def test_all_duplicate_mapping_uses_latest_row(anon):
-    # semester is not unique in the schema; duplicate rows must not 500, the newest row wins.
+def test_mapping_semester_is_unique():
+    from django.db import IntegrityError, transaction
     SemesterCoursesMapping.objects.create(semester='1131', file='a')
-    SemesterCoursesMapping.objects.create(semester='1131', file='b')
-    r = anon.get('/api/simulation/all/')
-    assert r.status_code == 200
-    assert r.json() == {'sem': '1131', 'url': 'http://course-files.test/b'}
+    with pytest.raises(IntegrityError), transaction.atomic():
+        SemesterCoursesMapping.objects.create(semester='1131', file='b')
 
 
 def test_semesters_distinct(anon):
     assert anon.get('/api/simulation/semesters/').json() == []
-    for s, f in [('1131', 'a'), ('1122', 'b'), ('1131', 'c')]:
+    for s, f in [('1131', 'a'), ('1122', 'b')]:
         SemesterCoursesMapping.objects.create(semester=s, file=f)
     assert sorted(anon.get('/api/simulation/semesters/').json()) == ['1122', '1131']
 
