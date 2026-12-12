@@ -1,4 +1,5 @@
-import { Fab, withStyles } from "@material-ui/core"
+import { Fab } from "@mui/material";
+import { withStyles } from 'tss-react/mui';
 import styled from "styled-components"
 
 export const Base = styled.div`
@@ -13,10 +14,10 @@ export const LoadingContext = styled.div`
     align-items: center;
 `
 
-export const OptionFab = withStyles(theme => ({
+export const OptionFab = withStyles(Fab, theme => ({
     root: {
         position: 'absolute',
         bottom: 70,
         right: theme.spacing(2)
     }
-}))(Fab)
+}))

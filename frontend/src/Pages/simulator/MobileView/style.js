@@ -1,4 +1,5 @@
-import { BottomNavigation as MuiBottomNavigation, withStyles } from "@material-ui/core"
+import { BottomNavigation as MuiBottomNavigation } from "@mui/material";
+import { withStyles } from 'tss-react/mui';
 import styled from "styled-components"
 
 export const Base = styled.div`
@@ -6,7 +7,7 @@ export const Base = styled.div`
     height: 100%;
 `
 
-export const BottomNavigation = withStyles({
+export const BottomNavigation = withStyles(MuiBottomNavigation, {
     root: {
         width: "100vw",
         position: "fixed",
@@ -14,7 +15,7 @@ export const BottomNavigation = withStyles({
         marginBottom: 50,
         borderTop: "2px solid rgba(224, 224, 224, 1)"
     }
-})(MuiBottomNavigation)
+})
 
 export const PanelContainer = styled.div`
     width: 100%;
