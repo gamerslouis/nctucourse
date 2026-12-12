@@ -20,14 +20,9 @@ class Command(BaseCommand):
             courseIds = data['courseIds']
 
         with transaction.atomic():
-            # update the newest row (the one the API serves); get_or_create would raise
-            # MultipleObjectsReturned on duplicate rows
-            obj = SemesterCoursesMapping.latest_for(semester)
-            if obj is None:
-                SemesterCoursesMapping.objects.create(semester=semester, file=semesterDataFile)
-            else:
-                obj.file = semesterDataFile
-                obj.save()
+            SemesterCoursesMapping.objects.update_or_create(
+                semester=semester, defaults={'file': semesterDataFile}
+            )
 
             ids = set(
                 SimCollect.objects.filter(semester=semester).values_list('course_id',

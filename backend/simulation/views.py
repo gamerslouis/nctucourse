@@ -62,7 +62,7 @@ class AllCoursesUrlView(View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
-        mapping = models.SemesterCoursesMapping.latest_for(semester)
+        mapping = models.SemesterCoursesMapping.objects.filter(semester=semester).first()
         if mapping is None:
             return http.HttpResponseNotFound()
 
@@ -74,9 +74,8 @@ class AllCoursesUrlView(View):
 
 class SemesterListView(View):
     def get(self, request):
-        sems = models.SemesterCoursesMapping.objects.values(
-            'semester').distinct()
-        return http.JsonResponse([s['semester'] for s in sems], safe=False)
+        sems = models.SemesterCoursesMapping.objects.values_list('semester', flat=True)
+        return http.JsonResponse(list(sems), safe=False)
 
 
 class TimetableExportCollectThemeView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
