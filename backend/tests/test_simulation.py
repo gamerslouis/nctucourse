@@ -147,7 +147,7 @@ def test_mapping_semester_is_unique():
         SemesterCoursesMapping.objects.create(semester='1131', file='b')
 
 
-def test_semesters_distinct(anon):
+def test_semesters_list(anon):
     assert anon.get('/api/simulation/semesters/').json() == []
     for s, f in [('1131', 'a'), ('1122', 'b')]:
         SemesterCoursesMapping.objects.create(semester=s, file=f)

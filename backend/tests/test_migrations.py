@@ -1,4 +1,5 @@
 import pytest
+from django.contrib.auth.hashers import check_password, is_password_usable, make_password
 from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 from django.db.utils import IntegrityError
@@ -40,7 +41,6 @@ def test_semester_dedupe_keeps_newest_row(migration_state):
 def test_non_staff_passwords_become_unusable_staff_untouched(migration_state):
     # By design every non-staff, non-superuser password goes unusable (they have no way to use
     # one), including a "real" one; staff and superusers keep theirs.
-    from django.contrib.auth.hashers import check_password, is_password_usable, make_password
 
     old = migration_state([('accounts', '0003_profile')])
     User = old.get_model('auth', 'User')
