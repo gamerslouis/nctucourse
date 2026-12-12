@@ -1,6 +1,6 @@
 # nctucourse frontend
 
-React 16 + Material-UI v4 single page app, built with [Vite](https://vite.dev/) and tested with
+React 18 + MUI v5 single page app, built with [Vite](https://vite.dev/) and tested with
 [Vitest](https://vitest.dev/). Package manager: [pnpm](https://pnpm.io/) (version pinned in
 `package.json` `packageManager`; `corepack enable` will pick it up). Requires Node.js >= 22.12.
 
