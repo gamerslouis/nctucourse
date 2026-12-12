@@ -15,6 +15,7 @@ Run in this directory:
 | `pnpm build` | production build into `build/` (this is the directory that gets deployed) |
 | `pnpm preview` | serve `build/` locally on http://127.0.0.1:3000. The production bundle calls the API on its own origin, so `/api` is not proxied here |
 | `pnpm test` | run the unit tests once (`pnpm test:watch` for watch mode) |
+| `pnpm lint` | ESLint (flat config in `eslint.config.mjs`); errors fail CI, warnings are a cleanup to-do list (`pnpm lint:fix` applies safe autofixes) |
 
 The dev server must stay on `127.0.0.1:3000`: the OAuth redirects configured in the backend's
 development settings point there.

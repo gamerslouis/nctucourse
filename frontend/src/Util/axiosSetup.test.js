@@ -6,6 +6,7 @@ import { clearCsrfCookie, setCsrfCookie, useFakeXhr } from '../test/fakeXhr';
 // HTTP contract with the Django backend, pinned without network. The XSRF cookie->header logic
 // lives inside axios' XHR adapter (the production adapter), so we stub XMLHttpRequest (src/test/fakeXhr.js).
 // Production config: same-origin (baseURL ''), no withCredentials.
+// eslint-disable-next-line react-hooks/rules-of-hooks -- useFakeXhr is a test helper (registers beforeEach/afterEach), not a React hook
 const FakeXHR = useFakeXhr();
 
 const makeClient = (opts = { baseURL: '', dev: false }) => {

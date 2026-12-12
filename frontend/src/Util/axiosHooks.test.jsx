@@ -7,6 +7,7 @@ import { configureAxios } from './axiosSetup';
 import { clearCsrfCookie, setCsrfCookie, useFakeXhr } from '../test/fakeXhr';
 
 // axios-hooks uses the global axios instance, i.e. the defaults set by configureAxios().
+// eslint-disable-next-line react-hooks/rules-of-hooks -- useFakeXhr is a test helper (registers beforeEach/afterEach), not a React hook
 const FakeXHR = useFakeXhr();
 
 const Probe = ({ url }) => {
