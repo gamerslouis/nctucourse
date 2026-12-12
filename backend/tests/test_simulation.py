@@ -141,13 +141,13 @@ def test_all_returns_url(anon, settings):
     assert anon.get('/api/simulation/all/').json()['url'] == 'https://cdn/x/1131.json'
 
 
-def test_all_duplicate_mapping_raises(anon):
-    # NOTE: no unique constraint on SemesterCoursesMapping.semester; duplicates make .get() raise (500).
-    from django.core.exceptions import MultipleObjectsReturned
+def test_all_duplicate_mapping_uses_latest_row(anon):
+    # semester is not unique in the schema; duplicate rows must not 500, the newest row wins.
     SemesterCoursesMapping.objects.create(semester='1131', file='a')
     SemesterCoursesMapping.objects.create(semester='1131', file='b')
-    with pytest.raises(MultipleObjectsReturned):
-        anon.get('/api/simulation/all/')
+    r = anon.get('/api/simulation/all/')
+    assert r.status_code == 200
+    assert r.json() == {'sem': '1131', 'url': 'http://course-files.test/b'}
 
 
 def test_semesters_distinct(anon):

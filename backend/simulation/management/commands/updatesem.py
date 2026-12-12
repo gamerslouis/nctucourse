@@ -20,10 +20,12 @@ class Command(BaseCommand):
             courseIds = data['courseIds']
 
         with transaction.atomic():
-            obj, created = SemesterCoursesMapping.objects.get_or_create(
-                semester=semester, defaults={'file': semesterDataFile}
-            )
-            if not created:
+            # semester is not unique in the schema: update the newest row (the one the API
+            # serves) instead of get_or_create, which raises MultipleObjectsReturned on duplicates
+            obj = SemesterCoursesMapping.objects.filter(semester=semester).order_by('-id').first()
+            if obj is None:
+                SemesterCoursesMapping.objects.create(semester=semester, file=semesterDataFile)
+            else:
                 obj.file = semesterDataFile
                 obj.save()
 

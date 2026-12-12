@@ -62,10 +62,10 @@ class AllCoursesUrlView(View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
-        try:
-            mapping = models.SemesterCoursesMapping.objects.get(
-                semester=semester)
-        except ObjectDoesNotExist:
+        # semester is not unique in the schema: if duplicates exist, the newest row wins
+        mapping = models.SemesterCoursesMapping.objects.filter(
+            semester=semester).order_by('-id').first()
+        if mapping is None:
             return http.HttpResponseNotFound()
 
         return http.JsonResponse({
