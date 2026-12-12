@@ -2,7 +2,7 @@ import React from 'react'
 import { connect } from 'react-redux'
 import { withStyles } from 'tss-react/mui';
 import Grid from '@mui/material/Grid';
-import Hidden from '@mui/material/Hidden';
+import Hidden from '../../Components/Hidden';
 import BottomNavigation from '@mui/material/BottomNavigation';
 import BottomNavigationAction from '@mui/material/BottomNavigationAction';
 import SearchIcon from '@mui/icons-material/Search';
@@ -146,14 +146,13 @@ class Index extends React.Component {
                 </Hidden>
                 <Hidden lgUp>
                     <div className={classes.mobileRoot} style={{ backgroundColor: 'white' }}>
-                        <Hidden xlDown={mobileIndex !== 0}><QueryPage /></Hidden>
-                        <Hidden xlDown={mobileIndex !== 1}><CollectList /></Hidden>
-                        <Hidden xlDown={mobileIndex !== 2}>
+                        {mobileIndex === 0 && <QueryPage />}
+                        {mobileIndex === 1 && <CollectList />}
+                        {mobileIndex === 2 &&
                             <TimeTable 
                                 semester={this.props.semester}
                                 changeTabIndex={(newIndex) => this.setState({ mobileIndex: newIndex })}
-                            />
-                        </Hidden>
+                            />}
                         <BottomNavigation
                             value={mobileIndex}
                             onChange={(event, newValue) => {

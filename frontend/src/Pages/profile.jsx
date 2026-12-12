@@ -1,6 +1,7 @@
 import React from 'react'
 import { withStyles } from 'tss-react/mui';
-import { Card, Container, Divider, Hidden, TextField, Typography, Button } from '@mui/material';
+import { Card, Container, Divider, TextField, Typography, Button } from '@mui/material';
+import Hidden from '../Components/Hidden';
 import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'
 import { setNickname } from '../Redux/Actions'

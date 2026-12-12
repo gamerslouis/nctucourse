@@ -7,11 +7,12 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
+import Hidden from './Hidden';
 import {
-    Hidden,
     Drawer,
     List,
     ListItem,
+    ListItemButton,
     Divider,
     ButtonBase,
     Menu,
@@ -233,7 +234,7 @@ const Navbar = (props) => {
                                         window.location.pathname !== '/' &&
                                         <>
                                             <List>
-                                                <ListItem button onClick={() => window.location.href = "/"}>Login</ListItem>
+                                                <ListItemButton onClick={() => window.location.href = "/"}>Login</ListItemButton>
                                             </List>
                                             <Divider />
                                         </>
@@ -242,38 +243,38 @@ const Navbar = (props) => {
                                 :
                                 <>
                                     <List>
-                                        <ListItem button disabled>
+                                        <ListItemButton disabled>
                                             <Avatar style={{ width: '28px', height: '28px', marginRight: '6px' }} />
                                             {user.nickname === '' ? user.username : user.nickname}
-                                        </ListItem>
-                                        <ListItem button onClick={() => window.location.href = "/profile"}>關於我</ListItem>
-                                        <ListItem button onClick={() => window.location.href = api_url("/api/accounts/logout")}>Logout</ListItem>
+                                        </ListItemButton>
+                                        <ListItemButton onClick={() => window.location.href = "/profile"}>關於我</ListItemButton>
+                                        <ListItemButton onClick={() => window.location.href = api_url("/api/accounts/logout")}>Logout</ListItemButton>
                                     </List>
                                     <Divider />
                                 </>
                         }
                         <List>
                             <ListItem disabled >模擬排課</ListItem>
-                            <ListItem button onClick={() => window.location.href = "/simulation"}>當期排課</ListItem>
-                            <ListItem button onClick={() => window.location.href = "/simulation/history"}>歷年課程</ListItem>
-                            <ListItem button onClick={() => window.location.href = "/simulation/export"}>課表匯出</ListItem>
+                            <ListItemButton onClick={() => window.location.href = "/simulation"}>當期排課</ListItemButton>
+                            <ListItemButton onClick={() => window.location.href = "/simulation/history"}>歷年課程</ListItemButton>
+                            <ListItemButton onClick={() => window.location.href = "/simulation/export"}>課表匯出</ListItemButton>
                         </List>
                         <Divider />
                         <List>
                             <ListItem disabled >學分工具</ListItem>
-                            <ListItem button onClick={() => window.location.href = "/coursehistory"}>修課記錄</ListItem>
-                            <ListItem button onClick={() => window.location.href = "/gpa"}>GPA計算機</ListItem>
-                            <ListItem button onClick={() => window.location.href = "/simulator"}>學分模擬器</ListItem>
+                            <ListItemButton onClick={() => window.location.href = "/coursehistory"}>修課記錄</ListItemButton>
+                            <ListItemButton onClick={() => window.location.href = "/gpa"}>GPA計算機</ListItemButton>
+                            <ListItemButton onClick={() => window.location.href = "/simulator"}>學分模擬器</ListItemButton>
                         </List>
                         <Divider />
                         <List>
                             <ListItem disabled >外部連結</ListItem>
-                            <ListItem button onClick={() => window.location.href = "https://timetable.nycu.edu.tw/"}>交大課程時間表</ListItem>
-                            <ListItem button onClick={() => window.location.href = "https://course.nycu.edu.tw/"}>交大選課系統</ListItem>
+                            <ListItemButton onClick={() => window.location.href = "https://timetable.nycu.edu.tw/"}>交大課程時間表</ListItemButton>
+                            <ListItemButton onClick={() => window.location.href = "https://course.nycu.edu.tw/"}>交大選課系統</ListItemButton>
                         </List>
                         <Divider />
                         <List>
-                            <ListItem button onClick={() => window.location.href = "/tutorial"}>使用介紹</ListItem>
+                            <ListItemButton onClick={() => window.location.href = "/tutorial"}>使用介紹</ListItemButton>
                         </List>
                     </div>
                 </Drawer>

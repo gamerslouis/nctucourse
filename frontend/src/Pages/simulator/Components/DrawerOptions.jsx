@@ -1,4 +1,4 @@
-import { Divider, List, ListItem, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, SwipeableDrawer, Switch as MuiSwitch } from "@mui/material"
+import { Divider, List, ListItem, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, SwipeableDrawer, Switch as MuiSwitch } from "@mui/material"
 import { DeleteForever, FiberNew, GetApp, ImportExport, Input, PanTool, Sort, Subject, Vibration, Visibility } from "@mui/icons-material"
 import React, { useContext } from "react"
 import styled from "styled-components"
@@ -41,12 +41,12 @@ const DrawerOptions = ({ open, onOpen, onClose }) => {
         <SwipeableDrawer anchor="right" open={open} onOpen={onOpen} onClose={onClose}>
             <Base>
                 <List subheader={<ListSubheader>Settings</ListSubheader>}>
-                    <ListItem button onClick={handleSort}>
+                    <ListItemButton onClick={handleSort}>
                         <ListItemIcon>
                             <Sort />
                         </ListItemIcon>
                         <ListItemText primary="排序所有類別課程" />
-                    </ListItem>
+                    </ListItemButton>
 
                     <Divider />
 
@@ -108,33 +108,33 @@ const DrawerOptions = ({ open, onOpen, onClose }) => {
 
                     <Divider />
 
-                    <ListItem button component="a" href="/gpa/import?redir=simulator">
+                    <ListItemButton component="a" href="/gpa/import?redir=simulator">
                         <ListItemIcon>
                             <Input />
                         </ListItemIcon>
                         <ListItemText primary="匯入歷史成績" />
-                    </ListItem>
-                    <ListItem button onClick={handleTemplatePortOpen}>
+                    </ListItemButton>
+                    <ListItemButton onClick={handleTemplatePortOpen}>
                         <ListItemIcon>
                             <ImportExport />
                         </ListItemIcon>
                         <ListItemText primary="匯入/匯出模板" />
-                    </ListItem>
+                    </ListItemButton>
                     {
                         !mobile &&
-                        <ListItem button onClick={handleExportImageOpen}>
+                        <ListItemButton onClick={handleExportImageOpen}>
                             <ListItemIcon>
                                 <GetApp />
                             </ListItemIcon>
                             <ListItemText primary="另存為圖片" />
-                        </ListItem>
+                        </ListItemButton>
                     }
-                    <ListItem button onClick={handleContextResetOpen}>
+                    <ListItemButton onClick={handleContextResetOpen}>
                         <ListItemIcon>
                             <DeleteForever />
                         </ListItemIcon>
                         <ListItemText primary="初始化資料" />
-                    </ListItem>
+                    </ListItemButton>
                 </List>
             </Base>
         </SwipeableDrawer>

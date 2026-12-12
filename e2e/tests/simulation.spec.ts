@@ -87,8 +87,8 @@ test.describe('simulation (desktop)', () => {
     await expect(table.getByRole('cell', { name: 'y', exact: true })).toBeVisible();
     await expect(table.getByRole('cell', { name: 'd', exact: true })).toBeVisible();
 
-    // settings drawer (the FAB is labelled "add" in the app)
-    await page.getByRole('button', { name: 'add' }).click();
+    // settings drawer (the FAB)
+    await page.getByRole('button', { name: '設定', exact: true }).click();
     const setting = (label: string) => page.getByRole('listitem').filter({ hasText: label }).getByRole('checkbox');
     await setting('顯示周末').uncheck();
     await setting('擴展課表').uncheck();
@@ -103,7 +103,7 @@ test.describe('simulation (desktop)', () => {
     await expect(table.getByRole('cell', { name: 'S', exact: true })).toHaveCount(0);
     await expect(table.getByRole('cell', { name: 'y', exact: true })).toHaveCount(0);
     // old time-code setting switches headers to digits/letters
-    await page.getByRole('button', { name: 'add' }).click();
+    await page.getByRole('button', { name: '設定', exact: true }).click();
     await setting('使用新版代碼').uncheck();
     await page.keyboard.press('Escape');
     await expect(table.getByRole('cell', { name: '一', exact: true })).toBeVisible();

@@ -105,6 +105,19 @@ export const actions = createActions({
     },
 });
 
+// Downloads in flight, by url: concurrent fetchDatabase calls (e.g. the StrictMode dev double
+// effect) share one request instead of each downloading the whole data file.
+const dbDownloads = new Map();
+const downloadDatabase = (url) => {
+    if (!dbDownloads.has(url)) {
+        const request = axios.get(url, { withCredentials: false });
+        const forget = () => dbDownloads.delete(url);
+        request.then(forget, forget);
+        dbDownloads.set(url, request);
+    }
+    return dbDownloads.get(url);
+};
+
 export const fetchDatabase = (semester) => (dispatch) => {
     dispatch(actions.courseSim.collect.courseIds.store([]));
     dispatch(actions.courseSim.timetable.courseIds.store(new Set()));
@@ -168,7 +181,7 @@ export const fetchDatabase = (semester) => (dispatch) => {
         })
         .then(({ url, sem }) => {
             if (url == null) return;
-            return axios.get(url, { withCredentials: false }).then((res) => {
+            return downloadDatabase(url).then((res) => {
                 dispatch(
                     actions.courseSim.database.store({
                         status: FETCH_STATUS.SUCCESS,
