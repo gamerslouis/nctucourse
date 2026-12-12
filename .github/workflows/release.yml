@@ -74,7 +74,11 @@ jobs:
         working-directory: frontend
         run: tar -zcf build.tar.gz build
       - name: Create GitHub Release
-        run: gh release create "$GITHUB_REF_NAME" frontend/build.tar.gz --generate-notes --verify-tag
+        run: |
+          flags=()
+          # v1.2.3-rc1 style tags are published as prereleases
+          [[ "$GITHUB_REF_NAME" == *-* ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" frontend/build.tar.gz --generate-notes --verify-tag "${flags[@]}"
         env:
           GH_TOKEN: ${{ github.token }}
 

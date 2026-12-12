@@ -110,7 +110,7 @@ CI (weekly via `.github/workflows/audit.yml`, and in the backend/frontend/e2e wo
 ```
 
 ## 發布
-推送 `v*` 格式的 tag 即會觸發 `.github/workflows/release.yml`：先跑後端 `pytest` 與前端 `lint` / `test`，通過後才會發布。
+推送 `v*` 格式的 tag 即會觸發 `.github/workflows/release.yml`：先跑後端 `pytest` 與前端 `lint` / `test`，通過後才會發布（不含 e2e、audit、`check --deploy`；tag 請使用 `vX.Y.Z` 或 `vX.Y.Z-rc1` 格式，prerelease 會標為 GitHub prerelease）。
 ```
 git tag v1.2.3
 git push origin v1.2.3
