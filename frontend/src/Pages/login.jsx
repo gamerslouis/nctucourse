@@ -2,7 +2,8 @@ import React from 'react'
 import { withStyles } from 'tss-react/mui';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { Divider, Hidden } from '@mui/material';
+import { Divider } from '@mui/material';
+import Hidden from '../Components/Hidden';
 import Board from '../Components/BulletinBoard'
 import GoogleLoginButton from '../Components/GoogleLoginButton'
 import { connect } from 'react-redux'

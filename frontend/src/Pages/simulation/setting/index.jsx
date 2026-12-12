@@ -5,6 +5,7 @@ import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
 import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
 import ListItemText from '@mui/material/ListItemText';
@@ -143,13 +144,13 @@ class Setting extends React.Component {
                             </ListItemSecondaryAction>
                         </ListItem>}
                     <Divider />
-                    <ListItem button onClick={() => { if (window.confirm('是否確定清除所有課表和收藏課程')) clearCourse() }}>
+                    <ListItemButton onClick={() => { if (window.confirm('是否確定清除所有課表和收藏課程')) clearCourse() }}>
                         <ListItemIcon>
                             <DeleteIcon />
                         </ListItemIcon>
                         <ListItemText id="switch-list-label-wifi" primary="清除所有課程" />
-                    </ListItem>
-                    <ListItem button onClick={() => {
+                    </ListItemButton>
+                    <ListItemButton onClick={() => {
                         let ele = document.getElementById('timetable')
                         if (ele == null) {
                             window.alert("請先切至課表頁面，再次點選匯出課表")
@@ -164,7 +165,7 @@ class Setting extends React.Component {
                             <GetAppIcon />
                         </ListItemIcon>
                         <ListItemText id="switch-list-label-wifi" primary="匯出課表" />
-                    </ListItem>
+                    </ListItemButton>
                 </List>
             </div>
         )

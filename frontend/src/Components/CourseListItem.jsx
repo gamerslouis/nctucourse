@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux'
 import { makeStyles } from 'tss-react/mui';
 import ListItem from '@mui/material/ListItem';
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
+import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
@@ -22,7 +22,9 @@ const useStyles = makeStyles()((theme) => ({
         alignItems: 'center'
     },
     twoAction: {
-        paddingRight: 96
+        '&& > .MuiListItemButton-root': {
+            paddingRight: 96
+        }
     },
     cardRoot: {
         marginRight: theme.spacing(1),
@@ -61,9 +63,10 @@ const CourseListItem = (props) => {
     let realOnClick
     if (!onClick) realOnClick = (courseId) => { window.open(makeInfoPageUrl(courseId)) }
     else { realOnClick = onClick }
-    return (<ListItem dense button onClick={e => realOnClick(course.cos_id)}
+    return (<ListItem disablePadding secondaryAction={actions}
         className={multiAction === 2 ? classes.twoAction : undefined}
     >
+        <ListItemButton dense onClick={e => realOnClick(course.cos_id)}>
         <ListItemText
             primary={
                 <React.Fragment>
@@ -93,9 +96,7 @@ const CourseListItem = (props) => {
                 </React.Fragment>
             }
         />
-        <ListItemSecondaryAction>
-            {actions}
-        </ListItemSecondaryAction>
+        </ListItemButton>
     </ListItem>)
 }
 

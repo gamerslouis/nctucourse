@@ -1,4 +1,5 @@
-import { CircularProgress, Divider, Hidden, ListItemIcon, Menu, MenuItem } from "@mui/material"
+import { CircularProgress, Divider, ListItemIcon, Menu, MenuItem } from "@mui/material"
+import Hidden from "../../Components/Hidden"
 import { BarChart, Delete, FileCopy, Send, Settings, TextFields } from "@mui/icons-material"
 import axios from "axios"
 import { SnackbarProvider } from "notistack"
