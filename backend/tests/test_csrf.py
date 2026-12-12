@@ -42,8 +42,18 @@ def test_post_without_token_is_403(csrf_client_a):
 
 def test_delete_and_get_clear_without_token(csrf_client_a):
     assert post_json(csrf_client_a, '/api/simulation/user/', {'course_id': 'x'}, method='delete').status_code == 403
-    # NOTE: state-changing GET (/user/clear/) is not CSRF-protected (GET is a safe method).
-    assert csrf_client_a.get('/api/simulation/user/clear/').status_code == 200
+    # clear/ is POST-only and therefore CSRF-protected like the other mutating endpoints.
+    assert csrf_client_a.post('/api/simulation/user/clear/').status_code == 403
+    assert csrf_client_a.get('/api/simulation/user/clear/').status_code == 405
+
+
+def test_clear_with_token_succeeds(csrf_client_a, user):
+    from simulation.models import SimCollect
+    SimCollect.objects.create(user=user, course_id='1131_1', semester='1131')
+    token = csrf_client_a.get('/api/csrf_token/').cookies['csrftoken'].value
+    r = csrf_client_a.post('/api/simulation/user/clear/?sem=1131', HTTP_X_XSRF_TOKEN=token)
+    assert r.status_code == 200
+    assert SimCollect.objects.count() == 0
 
 
 def test_post_with_cookie_and_header_succeeds(csrf_client_a):

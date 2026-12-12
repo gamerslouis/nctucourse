@@ -93,7 +93,7 @@ def test_delete_without_json_body_crashes(client_a):
 def test_clear_only_given_semester(client_a, user):
     for cid in ['1131_1', '1131_2', '1122_1']:
         post_json(client_a, U, {'course_id': cid, 'visible': True})
-    r = client_a.get(U + 'clear/?sem=1131')
+    r = client_a.post(U + 'clear/?sem=1131')
     assert r.status_code == 200
     assert list(SimCollect.objects.filter(user=user).values_list('course_id', flat=True)) == ['1122_1']
 
@@ -102,7 +102,7 @@ def test_clear_defaults_to_settings_semester(client_a, user, settings):
     settings.SEMESTER = '1122'
     for cid in ['1131_1', '1122_1']:
         post_json(client_a, U, {'course_id': cid, 'visible': True})
-    client_a.get(U + 'clear/')
+    client_a.post(U + 'clear/')
     assert list(SimCollect.objects.values_list('course_id', flat=True)) == ['1131_1']
 
 
@@ -110,7 +110,7 @@ def test_clear_with_semester_none_is_noop_200(client_a, settings):
     # NOTE: unlike GET user/, clear/ does not 400 when SEMESTER is None; filter(semester=None) matches nothing.
     settings.SEMESTER = None
     post_json(client_a, U, {'course_id': '1131_1', 'visible': True})
-    assert client_a.get(U + 'clear/').status_code == 200
+    assert client_a.post(U + 'clear/').status_code == 200
     assert SimCollect.objects.count() == 1
 
 
@@ -186,3 +186,10 @@ def test_theme_list_value_stored(client_a):
     # NOTE: a short JSON list has len<=30, passes as-is, and is stored stringified (no type check).
     assert post_json(client_a, T, {'theme': [1]}).status_code == 201
     assert UserTimeTableExportTheme.objects.get().theme == '[1]'
+
+
+def test_clear_get_not_allowed_and_does_not_delete(client_a):
+    post_json(client_a, U, {'course_id': '1131_1', 'visible': True})
+    r = client_a.get(U + 'clear/')
+    assert r.status_code == 405
+    assert SimCollect.objects.count() == 1

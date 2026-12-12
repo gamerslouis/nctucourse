@@ -48,7 +48,7 @@ class UserCourseCollectView(LoginRequiredMixin, View):
 
 
 class ClearUserCoursesView(LoginRequiredMixin, View):
-    def get(self, request):
+    def post(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
         courses = models.SimCollect.objects.filter(user=request.user,

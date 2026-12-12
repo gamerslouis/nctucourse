@@ -456,13 +456,12 @@ describe('API thunks', () => {
     ]);
   });
 
-  it('clearAllUserCourse uses GET (with sem) and empties both lists', async () => {
-    axios.get.mockResolvedValue({});
+  it('clearAllUserCourse uses POST (with sem) and empties both lists', async () => {
+    axios.post.mockResolvedValue({});
     const dispatch = vi.fn();
     clearAllUserCourse('1151')(dispatch);
     await vi.waitFor(() => expect(dispatch).toHaveBeenCalledTimes(2));
-    // NOTE: a state-changing GET (already logged as a backend finding)
-    expect(axios.get).toHaveBeenCalledWith('/api/simulation/user/clear/?sem=1151');
+    expect(axios.post).toHaveBeenCalledWith('/api/simulation/user/clear/?sem=1151');
     expect(dispatch.mock.calls.map((c) => c[0].payload)).toEqual([[], []]);
   });
 

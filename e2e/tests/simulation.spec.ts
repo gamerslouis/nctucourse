@@ -109,6 +109,30 @@ test.describe('simulation (desktop)', () => {
     await expect(table.getByRole('cell', { name: '一', exact: true })).toBeVisible();
   });
 
+  test('settings "clear all courses" asks for confirmation and empties timetable and collection', async ({ page, api }) => {
+    await api.post('/api/simulation/user/', { data: { course_id: WEEKDAY_COURSE.id, visible: true } });
+    await openSimulation(page);
+    await expect(await timetableCell(page, WEEKDAY_COURSE.day, WEEKDAY_COURSE.periods[0])).toContainText(WEEKDAY_COURSE.name);
+
+    const clickClear = async () => {
+      if (!(await page.getByText('清除所有課程').isVisible())) await page.getByRole('button', { name: 'add' }).click();
+      await page.getByText('清除所有課程').click();
+    };
+    // dismissing the confirm dialog must not delete anything
+    page.once('dialog', (d) => d.dismiss());
+    await clickClear();
+    await expect.poll(() => userCourses(api)).toHaveLength(1);
+
+    const cleared = page.waitForResponse((r) => r.url().includes('/api/simulation/user/clear/') && r.ok());
+    page.once('dialog', (d) => d.accept());
+    await clickClear();
+    expect((await cleared).request().method()).toBe('POST');
+    await expect.poll(() => userCourses(api)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByText('總計: 0學分/0小時')).toBeVisible();
+    await expect(await timetableCell(page, WEEKDAY_COURSE.day, WEEKDAY_COURSE.periods[0])).not.toContainText(WEEKDAY_COURSE.name);
+  });
+
   test('free-time search: general courses only vs all courses for an empty slot', async ({ page }) => {
     await openSimulation(page);
     const list = page.getByRole('listitem').filter({ hasText: /\d{3,}\|/ });
