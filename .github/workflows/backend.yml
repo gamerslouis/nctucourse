@@ -78,3 +78,18 @@ jobs:
           DATABASE_NAME: nctucourse
           DATABASE_USER: root
           DATABASE_PASSWORD: root
+
+  audit:
+    # CVE scan of the locked dependencies (runtime + dev groups) against the PyPI/OSV advisory DBs.
+    # Hashes are included so pip-audit verifies the pins as-is (no resolver, no venv); fails on any finding.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: pip-audit (uv.lock)
+        run: |
+          uv export --frozen --format requirements-txt --all-groups -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit@2.10.1 -r "$RUNNER_TEMP/requirements.txt" --require-hashes --disable-pip
