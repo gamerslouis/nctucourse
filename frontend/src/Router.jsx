@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { connect } from 'react-redux'
 import Navbar from './Components/navbar'
@@ -26,8 +26,8 @@ const semProps = (name) => {
 }
 
 // Unknown path: hard reload of the landing page (not a client-side redirect).
-const HardRedirectHome = () => {
-    window.location.pathname = '/'
+export const HardRedirectHome = () => {
+    useEffect(() => { window.location.pathname = '/' }, [])
     return null
 }
 

@@ -22,7 +22,8 @@ vi.mock('./Pages/simulation/prettiertable', () => ({
     default: props => <div>page-export {JSON.stringify(props)}</div>,
 }))
 
-import Router from './Router'
+import { renderToString } from 'react-dom/server'
+import Router, { HardRedirectHome } from './Router'
 
 const storeFor = user => ({
     getState: () => ({ user }),
@@ -132,5 +133,14 @@ describe('Router', () => {
         renderRouter(member)
         expect(pathnameSet).toHaveBeenCalledWith('/')
         expect(screen.queryByText(/page-/)).toBeNull()
+    })
+})
+
+describe('HardRedirectHome', () => {
+    it('does not assign the location while rendering', () => {
+        const pathnameSet = vi.fn()
+        vi.spyOn(window, 'location', 'get').mockImplementation(() => ({ set pathname(v) { pathnameSet(v) } }))
+        expect(renderToString(<HardRedirectHome />)).toBe('')
+        expect(pathnameSet).not.toHaveBeenCalled()
     })
 })
