@@ -40,6 +40,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Full audit (incl. devDependencies such as vite); exits non-zero on any advisory
       - run: pnpm audit
+      - run: pnpm lint
       # The unit tests read fixtures from ../e2e/fixtures
       - run: pnpm test
       - run: pnpm build

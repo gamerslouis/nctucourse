@@ -4,10 +4,10 @@ import useAxios, { clearCache } from 'axios-hooks';
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { configureAxios } from './axiosSetup';
-import { clearCsrfCookie, setCsrfCookie, useFakeXhr } from '../test/fakeXhr';
+import { clearCsrfCookie, setCsrfCookie, installFakeXhr } from '../test/fakeXhr';
 
 // axios-hooks uses the global axios instance, i.e. the defaults set by configureAxios().
-const FakeXHR = useFakeXhr();
+const FakeXHR = installFakeXhr();
 
 const Probe = ({ url }) => {
   const [{ data, loading, error }] = useAxios(url);

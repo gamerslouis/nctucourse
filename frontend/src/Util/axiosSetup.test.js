@@ -1,12 +1,12 @@
 import axios from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configureAxios } from './axiosSetup';
-import { clearCsrfCookie, setCsrfCookie, useFakeXhr } from '../test/fakeXhr';
+import { clearCsrfCookie, setCsrfCookie, installFakeXhr } from '../test/fakeXhr';
 
 // HTTP contract with the Django backend, pinned without network. The XSRF cookie->header logic
 // lives inside axios' XHR adapter (the production adapter), so we stub XMLHttpRequest (src/test/fakeXhr.js).
 // Production config: same-origin (baseURL ''), no withCredentials.
-const FakeXHR = useFakeXhr();
+const FakeXHR = installFakeXhr();
 
 const makeClient = (opts = { baseURL: '', dev: false }) => {
   const instance = axios.create();

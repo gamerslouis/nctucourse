@@ -31,7 +31,7 @@ const CourseTable = (props) => {
         </TableHead>
         <TableBody>
           {courses.map((row, idx) => (
-            <TableRow hover>
+            <TableRow hover key={`${makeKey(row)}_${idx}`}>
               <TableCell style={{ fontSize: 12 }} component="th" scope="row">
                 {idx + 1}
               </TableCell>
