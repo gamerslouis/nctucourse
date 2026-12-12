@@ -149,7 +149,7 @@ class Simulator extends React.PureComponent {
     // dev unmounts and remounts the same instance, which would otherwise run the chain twice).
     liveGuard() {
         const token = this.mountToken
-        return () => token === this.mountToken
+        return () => token != null && token === this.mountToken
     }
 
     componentDidMount() {

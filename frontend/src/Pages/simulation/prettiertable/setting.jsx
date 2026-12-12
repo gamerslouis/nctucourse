@@ -88,7 +88,7 @@ const FormRow = ({ title, children, dense, fullWidth, caption }) => {
 
 // Checkbox whose accessible name is the title of the enclosing FormRow.
 const RowCheckbox = (props) => (
-    <Checkbox inputProps={{ "aria-labelledby": React.useContext(FormRowLabelContext) }} {...props} />
+    <Checkbox {...props} inputProps={{ "aria-labelledby": React.useContext(FormRowLabelContext), ...props.inputProps }} />
 );
 
 const PositiveValidatedTextField = ({ value, onChange, ...props }) => {
