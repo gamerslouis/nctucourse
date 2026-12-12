@@ -1,4 +1,3 @@
-import React from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -9,7 +8,7 @@ import useAxios from 'axios-hooks'
 import History from './history'
 
 describe('simulation history', () => {
-    afterEach(cleanup)
+    afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
     it('lists one link per semester without React key warnings', () => {
         const error = vi.spyOn(console, 'error').mockImplementation(() => { })

@@ -27,7 +27,7 @@ export class FakeXHR {
 }
 
 // Installs FakeXHR for each test (call at describe/file level) and resets its canned response.
-export const useFakeXhr = () => {
+export const installFakeXhr = () => {
   beforeEach(() => {
     FakeXHR.sent = [];
     FakeXHR.status = 200;
