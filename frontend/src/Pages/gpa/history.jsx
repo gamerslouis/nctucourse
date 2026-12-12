@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Container, Typography, Button, Paper, useTheme } from '@mui/material';
 import useAxios from 'axios-hooks'
 
@@ -15,9 +15,17 @@ const History = () => {
     const { enqueueSnackbar } = useSnackbar();
     const theme = useTheme()
 
+    // Once per error (the ref also survives the StrictMode dev double effect).
+    const notifiedError = useRef(null)
+    useEffect(() => {
+        if (error && notifiedError.current !== error) {
+            notifiedError.current = error
+            enqueueSnackbar('載入失敗')
+        }
+    }, [error, enqueueSnackbar])
+
     if (loading) return <FullLoading />
     const courses = error ? [] : JSON.parse(data.data)
-    if (error) enqueueSnackbar('載入失敗')
 
     return <Container>
         <Typography variant="h4" gutterBottom >修課記錄</Typography>

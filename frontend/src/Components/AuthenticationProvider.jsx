@@ -4,8 +4,7 @@ import { fetchUserInfo, FETCH_STATUS } from '../Redux/Actions/index'
 
 class AuthenticationProvider extends React.Component {
     componentDidMount() {
-        if (this.props.status !== FETCH_STATUS.FETCHING && this.props.state !== FETCH_STATUS.SUCCESS)
-            this.props.fetchUser()
+        this.props.fetchUser()
     }
 
     render() {
@@ -17,12 +16,14 @@ class AuthenticationProvider extends React.Component {
     }
 }
 
-const mapStateToProps = (state) => ({
-    status: state.user.status
-})
-
+// The guard reads the store (not props): the props are the same stale snapshot when React
+// StrictMode runs the mount effect twice in dev.
 const mapDispatchToProps = (dispatch) => ({
-    fetchUser: () => dispatch(fetchUserInfo())
+    fetchUser: () => dispatch((_, getState) => {
+        const { status } = getState().user
+        if (status !== FETCH_STATUS.FETCHING && status !== FETCH_STATUS.SUCCESS)
+            dispatch(fetchUserInfo())
+    })
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(AuthenticationProvider)
+export default connect(null, mapDispatchToProps)(AuthenticationProvider)
