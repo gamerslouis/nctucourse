@@ -339,7 +339,7 @@ export const clearAllUserCourse = (semester) => (dispatch) => {
         url += `?sem=${semester}`;
     }
     axios
-        .get(url)
+        .post(url)
         .then(() => {
             dispatch(actions.courseSim.timetable.courseIds.store([]));
             dispatch(actions.courseSim.collect.courseIds.store([]));

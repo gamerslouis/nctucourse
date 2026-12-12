@@ -8,12 +8,13 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ObjectDoesNotExist
 
+from core.mixins import JsonBodyRequiredMixin
 from . import models
 from . import serializers
 # Create your views here.
 
 
-class UserCourseCollectView(LoginRequiredMixin, View):
+class UserCourseCollectView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
         if semester is None:
@@ -29,7 +30,7 @@ class UserCourseCollectView(LoginRequiredMixin, View):
             return http.HttpResponseBadRequest()
         course, created = models.SimCollect.objects.get_or_create(user=request.user,
                                                                   course_id=parser.data['course_id'],
-                                                                  semester=parser.data['course_id'].split('_')[0])
+                                                                  semester=serializers.semester_of(parser.data['course_id']))
         course.visible = parser.data['visible']
         course.save()
         return http.HttpResponse('', status=201)
@@ -48,7 +49,7 @@ class UserCourseCollectView(LoginRequiredMixin, View):
 
 
 class ClearUserCoursesView(LoginRequiredMixin, View):
-    def get(self, request):
+    def post(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
         courses = models.SimCollect.objects.filter(user=request.user,
@@ -61,10 +62,8 @@ class AllCoursesUrlView(View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
-        try:
-            mapping = models.SemesterCoursesMapping.objects.get(
-                semester=semester)
-        except ObjectDoesNotExist:
+        mapping = models.SemesterCoursesMapping.latest_for(semester)
+        if mapping is None:
             return http.HttpResponseNotFound()
 
         return http.JsonResponse({
@@ -80,7 +79,7 @@ class SemesterListView(View):
         return http.JsonResponse([s['semester'] for s in sems], safe=False)
 
 
-class TimetableExportCollectThemeView(LoginRequiredMixin, View):
+class TimetableExportCollectThemeView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         theme = request.JSON.get('theme')
         try:

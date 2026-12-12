@@ -20,7 +20,7 @@ LOGIN_REQUIRED = [
     ('get', '/api/simulation/user/'),
     ('post', '/api/simulation/user/'),
     ('delete', '/api/simulation/user/'),
-    ('get', '/api/simulation/user/clear/'),
+    ('post', '/api/simulation/user/clear/'),
     ('post', '/api/simulation/export/collect_theme/'),
 ]
 
@@ -50,7 +50,7 @@ def test_simcollect_isolation(client_a, client_b, user, other_user):
     assert r.status_code == 200
     assert SimCollect.objects.filter(user=user, course_id='1131_1234').exists()
     # B clearing does not touch A's
-    client_b.get('/api/simulation/user/clear/?sem=1131')
+    client_b.post('/api/simulation/user/clear/?sem=1131')
     assert SimCollect.objects.filter(user=user).count() == 1
     # B posting same course creates a separate row
     post_json(client_b, '/api/simulation/user/', {'course_id': '1131_1234', 'visible': False})

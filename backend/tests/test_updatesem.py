@@ -65,3 +65,12 @@ def test_exactly_20_deletions_allowed_and_force(crawl, user):
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         call_command('updatesem', str(tmp_path / 'nope.json'))
+
+
+def test_updates_latest_row_when_duplicates_exist(crawl):
+    SemesterCoursesMapping.objects.create(semester='1131', file='old1.json')
+    SemesterCoursesMapping.objects.create(semester='1131', file='old2.json')
+    call_command('updatesem', crawl(file='new.json'))
+    assert SemesterCoursesMapping.objects.count() == 2
+    assert SemesterCoursesMapping.objects.order_by('-id').first().file == 'new.json'
+    assert SemesterCoursesMapping.objects.order_by('id').first().file == 'old1.json'

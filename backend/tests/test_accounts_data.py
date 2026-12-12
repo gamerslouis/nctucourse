@@ -43,11 +43,10 @@ def test_history_missing_data_is_400(client_a):
     assert post_json(client_a, H, {'data': None}).status_code == 400
 
 
-def test_history_non_json_body_crashes(client_a):
-    # NOTE: request.JSON is None for non-JSON content types, so views do
-    # None.get(...) -> AttributeError (500) instead of returning 400.
-    with pytest.raises(AttributeError):
-        client_a.post(H, data={'data': 'x'})
+def test_history_non_json_body_is_400(client_a):
+    r = client_a.post(H, data={'data': 'x'})
+    assert r.status_code == 400
+    assert 'application/json' in r.json()['error']
 
 
 def test_history_unicode_and_non_string_data(client_a):
@@ -127,10 +126,19 @@ def test_setnickname_missing_is_noop_200(client_a, user):
     assert Profile.objects.get(user=user).nickname == 'Ali'
 
 
-def test_setnickname_no_validation(client_a, user):
-    # NOTE: the view does no validation; max_length=50 is only a DB constraint.
-    # SQLite does not enforce it (stores 51 chars), MySQL strict mode raises a
-    # DataError (500). Empty string and arbitrary markup are accepted.
+def test_setnickname_length_limit(client_a, user):
+    # max_length=50 is only enforced by MySQL/MariaDB (DataError -> 500); the view must
+    # reject too long values with 400 on every database.
+    assert post_json(client_a, NICK, {'nickname': 'n' * 50}).status_code == 200
+    assert Profile.objects.get(user=user).nickname == 'n' * 50
+    assert post_json(client_a, NICK, {'nickname': 'n' * 51}).status_code == 400
+    assert post_json(client_a, NICK, {'nickname': '暱' * 51}).status_code == 400
+    assert post_json(client_a, NICK, {'nickname': '暱' * 50}).status_code == 200
+    assert Profile.objects.get(user=user).nickname == '暱' * 50
+
+
+def test_setnickname_no_content_validation(client_a, user):
+    # NOTE: no content validation; empty string and arbitrary markup are accepted.
     assert post_json(client_a, NICK, {'nickname': ''}).status_code == 200
     assert post_json(client_a, NICK, {'nickname': '<script>alert(1)</script>'}).status_code == 200
     assert Profile.objects.get(user=user).nickname == '<script>alert(1)</script>'
@@ -147,3 +155,23 @@ def test_body_over_django_upload_limit_is_400(client_a):
     # request.body access; Django turns RequestDataTooBig into a 400.
     r = post_json(client_a, S + 'sim_update', {'data': big, 'imported_courses': big})
     assert r.status_code == 400
+
+
+@pytest.mark.parametrize('method,url', [
+    ('post', '/api/accounts/setnickname/'),
+    ('post', '/api/accounts/courses_history/'),
+    ('post', '/api/accounts/sim_update'),
+    ('post', '/api/simulation/user/'),
+    ('delete', '/api/simulation/user/'),
+    ('post', '/api/simulation/export/collect_theme/'),
+])
+def test_non_json_content_type_is_400_not_500(client_a, method, url):
+    client_a.post('/api/accounts/sim_confirm')
+    for kwargs in ({}, {'data': {'a': 'b'}}, {'data': 'x=1', 'content_type': 'text/plain'}):
+        r = getattr(client_a, method)(url, **kwargs)
+        assert r.status_code == 400, (url, kwargs)
+        assert 'application/json' in r.json()['error']
+
+
+def test_non_json_content_type_anonymous_still_redirects_to_login(anon):
+    assert anon.post('/api/accounts/setnickname/', data={'nickname': 'x'}).status_code == 302

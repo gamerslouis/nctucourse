@@ -51,9 +51,9 @@ def test_oauth_login_creates_new_user(anon, settings):
     assert r['Location'] == settings.LOGIN_REDIRECT_URL
     u = User.objects.get(username='newuser')
     assert u.email == 'new@nycu.edu.tw'
-    # NOTE: create_user(..., '') stores a *usable* empty password rather than
-    # set_unusable_password(); check_password('') is True for OAuth-created users.
-    assert u.check_password('')
+    # OAuth-created users must not have a usable password (empty-password login must fail).
+    assert not u.has_usable_password()
+    assert not u.check_password('')
     assert Profile.objects.get(user=u).nickname == ''
     assert anon.session['_auth_user_id'] == str(u.pk)
     assert anon.get('/api/accounts/me/').json()['username'] == 'newuser'
@@ -90,14 +90,26 @@ def test_oauth_login_inactive_user_redirects_fail(anon, user, settings):
     assert '_auth_user_id' not in anon.session
 
 
-def test_oauth_login_with_failed_upstream_raises(anon):
-    # NOTE: retry() swallows all failures and returns None after 3 tries; step2 then
-    # is called with token None and the view ends in an unhandled TypeError (500)
-    # instead of redirecting to LOGIN_FAIL_REDIRECT_URL.
+def test_oauth_login_with_failed_upstream_redirects_to_fail_url(anon, settings):
+    # retry() returns None after 3 failed tries; the view must treat that as a failed login.
     with mock.patch('accounts.nctu_auth.requests.post', side_effect=RuntimeError('boom')) as post:
-        with pytest.raises(TypeError):
-            anon.get('/api/accounts/login/?code=bad')
+        with mock.patch('accounts.nctu_auth.requests.get') as get:
+            r = anon.get('/api/accounts/login/?code=bad')
     assert post.call_count == 3
+    get.assert_not_called()
+    assert r.status_code == 302
+    assert r['Location'] == settings.LOGIN_FAIL_REDIRECT_URL
+    assert '_auth_user_id' not in anon.session
+
+
+def test_oauth_login_with_failed_profile_fetch_redirects_to_fail_url(anon, settings):
+    with mock.patch('accounts.nctu_auth.auth_step1', return_value='tok'), \
+            mock.patch('accounts.nctu_auth.requests.get', side_effect=RuntimeError('boom')) as get:
+        r = anon.get('/api/accounts/login/?code=bad')
+    assert get.call_count == 3
+    assert r.status_code == 302
+    assert r['Location'] == settings.LOGIN_FAIL_REDIRECT_URL
+    assert User.objects.count() == 0
 
 
 def test_auth_step1_posts_expected_payload(settings):

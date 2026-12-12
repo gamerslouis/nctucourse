@@ -33,15 +33,21 @@ def test_post_invalid_payload_400(client_a, payload):
     assert SimCollect.objects.count() == 0
 
 
-def test_post_non_json_content_type_crashes(client_a):
-    # NOTE: request.JSON is None -> serializer(data=None) is invalid -> 400 here
-    # (unlike delete/other views which crash with AttributeError).
+def test_post_non_json_content_type_is_400(client_a):
     assert client_a.post(U, data={'course_id': 'a', 'visible': True}).status_code == 400
 
 
+def test_post_length_limits_are_400(client_a, user):
+    # course_id max 20 / semester (prefix before '_') max 5 are only enforced by MySQL/MariaDB
+    # (DataError -> 500); the view must answer 400 on every database.
+    assert post_json(client_a, U, {'course_id': '1131_' + 'x' * 15, 'visible': True}).status_code == 201
+    assert post_json(client_a, U, {'course_id': '1131_' + 'x' * 16, 'visible': True}).status_code == 400
+    assert post_json(client_a, U, {'course_id': '113111_1', 'visible': True}).status_code == 400
+    assert SimCollect.objects.count() == 1
+
+
 def test_post_course_id_without_underscore_uses_whole_id_as_semester(client_a, user):
-    # NOTE: no format validation; "abc" -> semester "abc". A >5 char prefix or
-    # course_id >20 chars is accepted by SQLite but would fail on MySQL strict mode.
+    # NOTE: no format validation; "abc" -> semester "abc".
     assert post_json(client_a, U, {'course_id': 'abc', 'visible': True}).status_code == 201
     assert SimCollect.objects.get(user=user).semester == 'abc'
 
@@ -84,16 +90,16 @@ def test_delete_missing_course_id_400(client_a):
     assert post_json(client_a, U, {}, method='delete').status_code == 400
 
 
-def test_delete_without_json_body_crashes(client_a):
-    # NOTE: request.JSON is None (no JSON content type) -> AttributeError / 500.
-    with pytest.raises(AttributeError):
-        client_a.delete(U)
+def test_delete_without_json_body_is_400(client_a):
+    r = client_a.delete(U)
+    assert r.status_code == 400
+    assert 'application/json' in r.json()['error']
 
 
 def test_clear_only_given_semester(client_a, user):
     for cid in ['1131_1', '1131_2', '1122_1']:
         post_json(client_a, U, {'course_id': cid, 'visible': True})
-    r = client_a.get(U + 'clear/?sem=1131')
+    r = client_a.post(U + 'clear/?sem=1131')
     assert r.status_code == 200
     assert list(SimCollect.objects.filter(user=user).values_list('course_id', flat=True)) == ['1122_1']
 
@@ -102,7 +108,7 @@ def test_clear_defaults_to_settings_semester(client_a, user, settings):
     settings.SEMESTER = '1122'
     for cid in ['1131_1', '1122_1']:
         post_json(client_a, U, {'course_id': cid, 'visible': True})
-    client_a.get(U + 'clear/')
+    client_a.post(U + 'clear/')
     assert list(SimCollect.objects.values_list('course_id', flat=True)) == ['1131_1']
 
 
@@ -110,7 +116,7 @@ def test_clear_with_semester_none_is_noop_200(client_a, settings):
     # NOTE: unlike GET user/, clear/ does not 400 when SEMESTER is None; filter(semester=None) matches nothing.
     settings.SEMESTER = None
     post_json(client_a, U, {'course_id': '1131_1', 'visible': True})
-    assert client_a.get(U + 'clear/').status_code == 200
+    assert client_a.post(U + 'clear/').status_code == 200
     assert SimCollect.objects.count() == 1
 
 
@@ -135,13 +141,13 @@ def test_all_returns_url(anon, settings):
     assert anon.get('/api/simulation/all/').json()['url'] == 'https://cdn/x/1131.json'
 
 
-def test_all_duplicate_mapping_raises(anon):
-    # NOTE: no unique constraint on SemesterCoursesMapping.semester; duplicates make .get() raise (500).
-    from django.core.exceptions import MultipleObjectsReturned
+def test_all_duplicate_mapping_uses_latest_row(anon):
+    # semester is not unique in the schema; duplicate rows must not 500, the newest row wins.
     SemesterCoursesMapping.objects.create(semester='1131', file='a')
     SemesterCoursesMapping.objects.create(semester='1131', file='b')
-    with pytest.raises(MultipleObjectsReturned):
-        anon.get('/api/simulation/all/')
+    r = anon.get('/api/simulation/all/')
+    assert r.status_code == 200
+    assert r.json() == {'sem': '1131', 'url': 'http://course-files.test/b'}
 
 
 def test_semesters_distinct(anon):
@@ -186,3 +192,10 @@ def test_theme_list_value_stored(client_a):
     # NOTE: a short JSON list has len<=30, passes as-is, and is stored stringified (no type check).
     assert post_json(client_a, T, {'theme': [1]}).status_code == 201
     assert UserTimeTableExportTheme.objects.get().theme == '[1]'
+
+
+def test_clear_get_not_allowed_and_does_not_delete(client_a):
+    post_json(client_a, U, {'course_id': '1131_1', 'visible': True})
+    r = client_a.get(U + 'clear/')
+    assert r.status_code == 405
+    assert SimCollect.objects.count() == 1
