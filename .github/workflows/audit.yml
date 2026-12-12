@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.14"
       - name: pip-audit (backend/uv.lock, also covers the crawler)
         working-directory: backend
         run: |
