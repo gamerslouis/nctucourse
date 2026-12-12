@@ -41,7 +41,7 @@ const History = () => {
       {
         data && (
           data.map(sem => (
-            <HistoryLink text={toText(sem)} href={`/simulation?sem=${sem}`} />
+            <HistoryLink key={sem} text={toText(sem)} href={`/simulation?sem=${sem}`} />
           ))
         )
       }
