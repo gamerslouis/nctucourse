@@ -70,3 +70,16 @@ Require Node.js >= 22.12 (CI uses 24), [pnpm](https://pnpm.io/) 11 (`corepack en
    cd ../crawler
    uv run --project ../backend python main.py -s 1102 -t course
    ```
+
+## Security audit
+CI (`.github/workflows/audit.yml` weekly, plus the backend/frontend/e2e workflows) fails on known CVEs in locked dependencies. Run the same scans locally:
+```
+# backend (also covers the crawler, which uses the backend env)
+cd backend
+uv export --frozen --format requirements-txt --all-groups -o /tmp/requirements.txt
+uvx pip-audit@2.10.1 -r /tmp/requirements.txt --require-hashes --disable-pip
+
+# frontend and e2e
+cd frontend && pnpm audit
+cd e2e && pnpm audit
+```

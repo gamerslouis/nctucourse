@@ -41,3 +41,5 @@ jobs:
       # The unit tests read fixtures from ../e2e/fixtures
       - run: pnpm test
       - run: pnpm build
+      # Full audit (incl. devDependencies such as vite); exits non-zero on any advisory
+      - run: pnpm audit

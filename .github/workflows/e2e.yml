@@ -61,6 +61,10 @@ jobs:
         working-directory: e2e
         run: pnpm install --frozen-lockfile
 
+      - name: Audit e2e dependencies
+        working-directory: e2e
+        run: pnpm audit
+
       - name: Install Playwright chromium (+ system deps and CJK fonts)
         working-directory: e2e
         run: pnpm exec playwright install --with-deps chromium
