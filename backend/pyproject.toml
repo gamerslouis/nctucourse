@@ -6,14 +6,14 @@ requires-python = ">=3.13"
 dependencies = [
     # Django 5.2 is an LTS release (extended support until April 2028)
     "Django>=5.2,<5.3",
-    "django-cors-headers>=4.9",
-    "django-filter>=26.2",
-    "djangorestframework>=3.18",
-    "gunicorn>=23",
-    "PyMySQL[rsa]>=1.1.1",
-    "python-dotenv>=1.0",
-    "requests>=2.32.4",
-    "social-auth-app-django>=8.2",
+    "django-cors-headers>=4.9,<5",
+    "django-filter>=26.2,<27",
+    "djangorestframework>=3.18,<4",
+    "gunicorn>=23,<28",
+    "PyMySQL[rsa]>=1.1.1,<2",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.32.4,<3",
+    "social-auth-app-django>=8.2,<9",
 ]
 
 [tool.uv]
@@ -21,9 +21,9 @@ package = false
 
 [dependency-groups]
 dev = [
-    "pytest>=9.2.0",
-    "pytest-cov>=7.1.0",
-    "pytest-django>=4.14.0",
+    "pytest>=9.2.0,<10",
+    "pytest-cov>=7.1.0,<8",
+    "pytest-django>=4.14.0,<5",
 ]
 
 [tool.pytest.ini_options]
