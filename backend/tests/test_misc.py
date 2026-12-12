@@ -81,3 +81,16 @@ def test_production_settings_manage_check():
     r = subprocess.run([sys.executable, 'manage.py', 'check'], cwd=ROOT, env=env,
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def test_production_drf_auth_is_session_only():
+    # Fresh interpreter: development.py mutates base.REST_FRAMEWORK in place, so importing
+    # production in the test process would see the dev override.
+    env = {k: v for k, v in os.environ.items() if not k.startswith('DATABASE_')}
+    env.update(DJANGO_SETTINGS_MODULE='nctucourse.settings.production', SECRET_KEY='x' * 60)
+    code = ('from django.conf import settings; '
+            'print(settings.REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"])')
+    r = subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.strip() == "('rest_framework.authentication.SessionAuthentication',)"
