@@ -549,3 +549,26 @@ describe('searchTimeCourses', () => {
     expect(run([2, 'E'], false).payload.courseSearchList.map((c) => c.cos_id)).toEqual(['b']);
   });
 });
+
+describe('canHover', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+
+  // canHover is evaluated once when the module loads, so re-import it per environment
+  const loadCanHover = async () => (await import('./index')).canHover;
+
+  it('is false when matchMedia is missing (jsdom)', async () => {
+    vi.resetModules();
+    vi.stubGlobal('matchMedia', undefined);
+    expect(await loadCanHover()).toBe(false);
+  });
+
+  it('follows the (hover: hover) media query', async () => {
+    for (const matches of [true, false]) {
+      vi.resetModules();
+      const matchMedia = vi.fn(() => ({ matches }));
+      vi.stubGlobal('matchMedia', matchMedia);
+      expect(await loadCanHover()).toBe(matches);
+      expect(matchMedia).toHaveBeenCalledWith('(hover: hover)');
+    }
+  });
+});
