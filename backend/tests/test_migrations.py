@@ -60,3 +60,14 @@ def test_non_staff_passwords_become_unusable_staff_untouched(migration_state):
         assert users[name].password == before[name]
     assert check_password('', users['staff'].password)
     assert check_password('r', users['root'].password)
+
+
+def test_custom_course_table_is_added_on_top_of_semester_unique(migration_state):
+    old = migration_state([('simulation', '0004_semestercoursesmapping_semester_unique')])
+    with pytest.raises(LookupError):
+        old.get_model('simulation', 'SimCustomCourse')
+    new = migration_state([('simulation', '0005_simcustomcourse')])
+    Custom = new.get_model('simulation', 'SimCustomCourse')
+    user = new.get_model('auth', 'User').objects.create(username='u')
+    c = Custom.objects.create(user=user, semester='1131', name='x')
+    assert (c.visible, c.credit, c.color, c.time) == (True, 0, '#aebed1', '')
