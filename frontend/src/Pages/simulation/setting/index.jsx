@@ -144,7 +144,7 @@ class Setting extends React.Component {
                             </ListItemSecondaryAction>
                         </ListItem>}
                     <Divider />
-                    <ListItemButton onClick={() => { if (window.confirm('是否確定清除所有課表和收藏課程')) clearCourse() }}>
+                    <ListItemButton onClick={() => { if (window.confirm('是否確定清除所有課程、收藏課程與自訂課程')) clearCourse() }}>
                         <ListItemIcon>
                             <DeleteIcon />
                         </ListItemIcon>

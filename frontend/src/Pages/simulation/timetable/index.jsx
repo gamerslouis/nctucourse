@@ -10,7 +10,7 @@ import { getCourseTimesAndRooms } from '../../../Util/dataUtil/course'
 import Tooltip from '@mui/material/Tooltip';
 import { ConvertCourseType2StyleType, CourseTypeColorMap } from '../../../Util/style'
 import { makeInfoPageUrl } from '../../../Util/dataUtil/course'
-import { removeCollectCourse, toggleCollectCourseVisible, searchTimeCourses, hoverCourse, cancelHoverCourse, canHover } from '../../../Redux/Actions/index'
+import { removeCollectCourse, toggleCollectCourseVisible, searchTimeCourses, removeCustomCourse, updateCustomCourse, hoverCourse, cancelHoverCourse, canHover } from '../../../Redux/Actions/index'
 import { Button } from '@mui/material';
 
 const styles = theme => ({
@@ -128,7 +128,7 @@ const TimeTableCourse = withStyles((props) => {
             aria-haspopup="true"
         >
             <Tooltip title={`${course.cos_cname} ${course.teacher}/${showRoomCode ? roomCode : roomName}`} arrow>
-                <div className={classes.course} style={{ backgroundColor: CourseTypeColorMap[ConvertCourseType2StyleType(course.cos_type)] }}>
+                <div className={classes.course} style={{ backgroundColor: course.color || CourseTypeColorMap[ConvertCourseType2StyleType(course.cos_type)] }}>
                     <span className={clsx(classes.textSpan, hideOverflowText ? classes.textSpanHide : "")}>
                         <Typography display="inline" variant="body2">{course.cos_cname} </Typography>
                         <div className={hideOverflowText ? classes.textTeacherHide : ""}>
@@ -165,10 +165,12 @@ class TimeTable extends React.Component {
         for (let course of Array.from(courseIds).map(id => allCourses[id])) {
             credits += Number(course['cos_credit'])
             let times = getCourseTimesAndRooms(course)
-            hours += times.length
             for (let time of times) {
                 const secIdx = this.secs.indexOf(time[1])
                 const timeIdx = time[0] - 1
+                // skip malformed slots (unknown section or missing weekday) instead of crashing the page
+                if (secIdx === -1 || timeIdx < 0 || timeIdx > 6) continue
+                hours += 1
                 classes[secIdx][timeIdx].push({
                     course: course,
                     roomCode: time[2],
@@ -211,6 +213,7 @@ class TimeTable extends React.Component {
         const { showWeekend, extendTimetable, classes, hideOverflowText, showRoomCode, newTimeCode,
             hoverCourseId } = this.props
         let [courseClasses, credits, hours] = this.makeCourseClasses()
+        const menuCustom = (this.props.allCourses[this.state.menuTarget] || {}).custom
         const previewCells = this.makePreviewCells()
         let titles = newTimeCode ? ['M', 'T', 'W', 'R', 'F'] : ['一', '二', '三', '四', '五']
         if (showWeekend) titles = titles.concat(newTimeCode ? ['S', 'U'] : ['六', '日'])
@@ -219,7 +222,7 @@ class TimeTable extends React.Component {
             <div className={classes.tableContainer}>
                 { this.props.semester && <Typography variant="h4">歷年課程：{this.props.semester}</Typography>}
                 <div style={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-                    <Typography>總計: {credits}學分/{hours}小時</Typography>
+                    <Typography>總計: {Math.round(credits * 100) / 100}學分/{hours}小時</Typography>
                     <Button href={`/simulation/export/?sem=${this.props.semester}`} style={{display: "inline", "float": "right"}}>匯出課表</Button>
                 </div>
                 <table className={classes.table} border={1} id="timetable">
@@ -267,16 +270,18 @@ class TimeTable extends React.Component {
                 {this.state.menuTargetIsCourse &&
                     <MenuItem onClick={() => {
                         this.closeMenu()
-                        this.props.setTimetableVisible(this.state.menuTarget, false)
+                        menuCustom ? this.props.updateCustom(menuCustom.id, { visible: false })
+                            : this.props.setTimetableVisible(this.state.menuTarget, false)
                     }}>隱藏</MenuItem>
                 }
                 {this.state.menuTargetIsCourse &&
                     <MenuItem onClick={() => {
                         this.closeMenu()
-                        this.props.removeCourse(this.state.menuTarget)
+                        menuCustom ? this.props.removeCustom(menuCustom.id)
+                            : this.props.removeCourse(this.state.menuTarget)
                     }}>移除</MenuItem>
                 }
-                {this.state.menuTargetIsCourse &&
+                {this.state.menuTargetIsCourse && !menuCustom &&
                     <MenuItem onClick={() => {
                         this.closeMenu()
                         window.open(makeInfoPageUrl(this.state.menuTarget))
@@ -307,6 +312,8 @@ const mapStateToProps = (state) => ({
 })
 
 const mapDispatchToProps = (dispatch, props) => ({
+    updateCustom: (id, course) => dispatch(updateCustomCourse(id, course)).catch((err) => console.log(err)),
+    removeCustom: (id) => dispatch(removeCustomCourse(id)).catch((err) => console.log(err)),
     removeCourse: (courseId) => {
         dispatch(removeCollectCourse(courseId))
     },

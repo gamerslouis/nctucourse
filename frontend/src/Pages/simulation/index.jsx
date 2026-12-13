@@ -131,7 +131,7 @@ class Index extends React.Component {
                                             <QueryPage />
                                         </TabPanel>
                                         <TabPanel className={classes.switchTab} value={tabIndex} index={1}>
-                                            <CollectList />
+                                            <CollectList semester={this.props.semester} />
                                         </TabPanel>
                                     </SwipeableViews>
                                 </Paper>
@@ -147,7 +147,7 @@ class Index extends React.Component {
                 <Hidden lgUp>
                     <div className={classes.mobileRoot} style={{ backgroundColor: 'white' }}>
                         {mobileIndex === 0 && <QueryPage />}
-                        {mobileIndex === 1 && <CollectList />}
+                        {mobileIndex === 1 && <CollectList semester={this.props.semester} />}
                         {mobileIndex === 2 &&
                             <TimeTable 
                                 semester={this.props.semester}

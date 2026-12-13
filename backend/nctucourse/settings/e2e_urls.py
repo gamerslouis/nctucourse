@@ -10,9 +10,10 @@ from nctucourse.urls import urlpatterns as app_urlpatterns
 def reset(request):
     """Delete all per-user data so every test starts from a blank account."""
     from accounts.models import CoursesHistory, Profile, TrialSimulationData
-    from simulation.models import SimCollect, UserTimeTableExportTheme
+    from simulation.models import SimCollect, SimCustomCourse, UserTimeTableExportTheme
 
     SimCollect.objects.all().delete()
+    SimCustomCourse.objects.all().delete()
     CoursesHistory.objects.all().delete()
     TrialSimulationData.objects.all().delete()
     UserTimeTableExportTheme.objects.all().delete()

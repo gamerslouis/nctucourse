@@ -441,10 +441,12 @@ describe('API thunks', () => {
     });
     const dispatch = vi.fn();
     fetchUserCollect()(dispatch);
-    await vi.waitFor(() => expect(dispatch).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(dispatch).toHaveBeenCalledTimes(3));
     expect(axios.get).toHaveBeenCalledWith('/api/simulation/user/');
     expect(dispatch.mock.calls[0][0]).toMatchObject({ type: 'COURSE_SIM/COLLECT/COURSE_IDS/STORE', payload: ['a', 'b'] });
     expect(dispatch.mock.calls[1][0]).toMatchObject({ type: 'COURSE_SIM/TIMETABLE/COURSE_IDS/STORE', payload: ['a'] });
+    // custom courses are merged in afterwards (fetchCustomCourses thunk)
+    expect(typeof dispatch.mock.calls[2][0]).toBe('function');
   });
 
   it('addCollectCourse posts then adds to collection and timetable', async () => {
