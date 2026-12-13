@@ -120,8 +120,6 @@ TIME_ZONE = 'Asia/Taipei'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -166,6 +164,10 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
     ],
+    # Session only: never enable BasicAuthentication (DRF's default) outside development.
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.SessionAuthentication',
+    ),
     'DATETIME_FORMAT': "%Y/%m/%d %H:%M",
     'PAGE_SIZE': 20
 }

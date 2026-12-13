@@ -1,38 +1,118 @@
 name: release
+
+# Push a tag such as v1.2.3 to publish a GitHub Release (frontend build.tar.gz)
+# and the backend image on GHCR (ghcr.io/<owner>/nctucourse_backend).
 on:
   push:
-    branches:
-      - "master"
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Upload Release Asset
+  test-backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
         with:
-          fetch-depth: 0
+          version: "0.11.14"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --frozen
+      - run: uv run pytest -q
 
-      - name: Set Node.js 16.x
-        uses: actions/setup-node@v3
+  test-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm must be installed before setup-node, which calls `pnpm store path` for the cache
+      - uses: pnpm/action-setup@v4
         with:
-          node-version: 16.x
-      
-      - uses: borales/actions-yarn@v4
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v4
         with:
-          cmd: --cwd frontend install --frozen-lockfile
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      # The unit tests read fixtures from ../e2e/fixtures
+      - run: pnpm test
 
-      - uses: borales/actions-yarn@v4
+  frontend:
+    name: Frontend release
+    needs: [test-backend, test-frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm must be installed before setup-node, which calls `pnpm store path` for the cache
+      - uses: pnpm/action-setup@v4
         with:
-          cmd: --cwd frontend build
-
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: Build frontend
+        working-directory: frontend
+        run: pnpm build
       - name: Tar files
-        working-directory: ./frontend
-        run: tar -zcvf build.tar.gz build
+        working-directory: frontend
+        run: tar -zcf build.tar.gz build
+      - name: Create GitHub Release
+        run: |
+          flags=()
+          # v1.2.3-rc1 style tags are published as prereleases
+          [[ "$GITHUB_REF_NAME" == *-* ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" frontend/build.tar.gz --generate-notes --verify-tag "${flags[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
-      - name: Upload frontend artifact
-        uses: actions/upload-artifact@v4
+  backend-image:
+    name: Backend image
+    needs: [test-backend, test-frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         with:
-          name: frontend_build
-          path: frontend/build.tar.gz
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          # image names are lowercased by metadata-action (GHCR requires lowercase)
+          images: ghcr.io/${{ github.repository_owner }}/nctucourse_backend
+          # `latest` is added automatically for non-prerelease semver tags
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=short
+      - uses: docker/build-push-action@v7
+        with:
+          context: backend
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ObjectDoesNotExist
 
+from core.mixins import JsonBodyRequiredMixin
 from . import nctu_auth
 from . import models
 from . import serializers
@@ -30,15 +31,18 @@ class LoginRedirectNCTUOauthView(View):
 
 
 def oauth_login(request, code, _type):
+    # auth_step1/2 return None once all retries failed (upstream error, bad code, ...)
     token = nctu_auth.auth_step1(code, _type)
-    data = nctu_auth.auth_step2(token, _type)
+    data = nctu_auth.auth_step2(token, _type) if token else None
+    if not data:
+        return http.HttpResponseRedirect(settings.LOGIN_FAIL_REDIRECT_URL)
 
     try:
         user = User.objects.get(username=data['username'])
         user.email = data['email']
         user.save()
     except ObjectDoesNotExist:
-        user = User.objects.create_user(data['username'], data['email'], '')
+        user = User.objects.create_user(data['username'], data['email'], None)  # unusable password: login only via OAuth
 
     if user is not None and user.is_active:
         auth.login(request, user,
@@ -67,7 +71,7 @@ class MeView(View):
             )
 
 
-class CoursesHistoryView(LoginRequiredMixin, View):
+class CoursesHistoryView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def get(self, request):
         history, created = models.CoursesHistory.objects.get_or_create(
             user=request.user,
@@ -113,7 +117,7 @@ class GetTrailSimView(LoginRequiredMixin, View):
         })
 
 
-class UpdateTrailSimView(LoginRequiredMixin, View):
+class UpdateTrailSimView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         if self.request.user.trialsimulationdata_set.count() == 0:
             return http.HttpResponseNotFound()
@@ -152,10 +156,13 @@ class GetTrialCoursesView(LoginRequiredMixin, View):
         })
 
 
-class ChangeNicknameView(LoginRequiredMixin, View):
+class ChangeNicknameView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         nickname = request.JSON.get('nickname', None)
         if nickname is not None:
+            # max_length is only enforced by MySQL/MariaDB (DataError -> 500)
+            if len(str(nickname)) > models.Profile._meta.get_field('nickname').max_length:
+                return http.HttpResponseBadRequest()
             profile = request.user.profile
             profile.nickname = nickname
             profile.save()

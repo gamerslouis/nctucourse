@@ -19,8 +19,6 @@
 .env.production.local
 
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
 /src/Resources/fake_data/fake_data.js
 

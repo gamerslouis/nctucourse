@@ -8,12 +8,13 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ObjectDoesNotExist
 
+from core.mixins import JsonBodyRequiredMixin
 from . import models
 from . import serializers
 # Create your views here.
 
 
-class UserCourseCollectView(LoginRequiredMixin, View):
+class UserCourseCollectView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
         if semester is None:
@@ -29,7 +30,7 @@ class UserCourseCollectView(LoginRequiredMixin, View):
             return http.HttpResponseBadRequest()
         course, created = models.SimCollect.objects.get_or_create(user=request.user,
                                                                   course_id=parser.data['course_id'],
-                                                                  semester=parser.data['course_id'].split('_')[0])
+                                                                  semester=serializers.semester_of(parser.data['course_id']))
         course.visible = parser.data['visible']
         course.save()
         return http.HttpResponse('', status=201)
@@ -48,7 +49,7 @@ class UserCourseCollectView(LoginRequiredMixin, View):
 
 
 class ClearUserCoursesView(LoginRequiredMixin, View):
-    def get(self, request):
+    def post(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
         courses = models.SimCollect.objects.filter(user=request.user,
@@ -63,10 +64,8 @@ class AllCoursesUrlView(View):
     def get(self, request):
         semester = request.GET.get('sem', settings.SEMESTER)
 
-        try:
-            mapping = models.SemesterCoursesMapping.objects.get(
-                semester=semester)
-        except ObjectDoesNotExist:
+        mapping = models.SemesterCoursesMapping.objects.filter(semester=semester).first()
+        if mapping is None:
             return http.HttpResponseNotFound()
 
         return http.JsonResponse({
@@ -77,12 +76,11 @@ class AllCoursesUrlView(View):
 
 class SemesterListView(View):
     def get(self, request):
-        sems = models.SemesterCoursesMapping.objects.values(
-            'semester').distinct()
-        return http.JsonResponse([s['semester'] for s in sems], safe=False)
+        sems = models.SemesterCoursesMapping.objects.values_list('semester', flat=True)
+        return http.JsonResponse(list(sems), safe=False)
 
 
-class TimetableExportCollectThemeView(LoginRequiredMixin, View):
+class TimetableExportCollectThemeView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def post(self, request):
         theme = request.JSON.get('theme')
         try:
@@ -98,9 +96,17 @@ class TimetableExportCollectThemeView(LoginRequiredMixin, View):
         return http.HttpResponse('', status=201)
 
 
-class CustomCourseListView(LoginRequiredMixin, View):
+def _semester_param(request):
+    """?sem= (default: current semester), or None when it cannot be a semester."""
+    semester = request.GET.get('sem', settings.SEMESTER)
+    if semester is None or len(semester) > serializers.max_length(models.SimCustomCourse, 'semester'):
+        return None
+    return semester
+
+
+class CustomCourseListView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def get(self, request):
-        semester = request.GET.get('sem', settings.SEMESTER)
+        semester = _semester_param(request)
         if semester is None:
             return http.HttpResponseBadRequest()
         courses = models.SimCustomCourse.objects.filter(user=request.user,
@@ -109,14 +115,12 @@ class CustomCourseListView(LoginRequiredMixin, View):
             {'courses': serializers.CustomCourseSerializer(courses, many=True).data})
 
     def post(self, request):
-        semester = request.GET.get('sem', settings.SEMESTER)
+        semester = _semester_param(request)
         if semester is None:
             return http.HttpResponseBadRequest()
 
         parser = serializers.CustomCourseSerializer(data=request.JSON)
         if not parser.is_valid():
-            return http.HttpResponseBadRequest()
-        if not parser.validated_data['name'].strip():
             return http.HttpResponseBadRequest()
 
         course = models.SimCustomCourse.objects.create(
@@ -125,8 +129,9 @@ class CustomCourseListView(LoginRequiredMixin, View):
             serializers.CustomCourseSerializer(course).data, status=201)
 
 
-class CustomCourseDetailView(LoginRequiredMixin, View):
+class CustomCourseDetailView(LoginRequiredMixin, JsonBodyRequiredMixin, View):
     def _get(self, request, pk):
+        # scoped to the owner: someone else's course is indistinguishable from a missing one
         try:
             return models.SimCustomCourse.objects.get(pk=pk, user=request.user)
         except ObjectDoesNotExist:
@@ -139,8 +144,6 @@ class CustomCourseDetailView(LoginRequiredMixin, View):
 
         parser = serializers.CustomCourseSerializer(data=request.JSON, partial=True)
         if not parser.is_valid():
-            return http.HttpResponseBadRequest()
-        if 'name' in parser.validated_data and not parser.validated_data['name'].strip():
             return http.HttpResponseBadRequest()
 
         for key, value in parser.validated_data.items():

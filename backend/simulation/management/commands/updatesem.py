@@ -20,12 +20,9 @@ class Command(BaseCommand):
             courseIds = data['courseIds']
 
         with transaction.atomic():
-            obj, created = SemesterCoursesMapping.objects.get_or_create(
+            SemesterCoursesMapping.objects.update_or_create(
                 semester=semester, defaults={'file': semesterDataFile}
             )
-            if not created:
-                obj.file = semesterDataFile
-                obj.save()
 
             ids = set(
                 SimCollect.objects.filter(semester=semester).values_list('course_id',

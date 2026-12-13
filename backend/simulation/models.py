@@ -17,7 +17,7 @@ class SimCollect(models.Model):
 
 
 class SemesterCoursesMapping(models.Model):
-    semester = models.CharField(max_length=5)
+    semester = models.CharField(max_length=5, unique=True)
     file = models.TextField()
 
 

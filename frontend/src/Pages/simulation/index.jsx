@@ -1,0 +1,192 @@
+import React from 'react'
+import { connect } from 'react-redux'
+import { withStyles } from 'tss-react/mui';
+import Grid from '@mui/material/Grid';
+import Hidden from '../../Components/Hidden';
+import BottomNavigation from '@mui/material/BottomNavigation';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+import SearchIcon from '@mui/icons-material/Search';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import DateRangeIcon from '@mui/icons-material/DateRange';
+import SettingsIcon from '@mui/icons-material/Settings';
+import Paper from '@mui/material/Paper';
+import Container from '@mui/material/Container';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import SwipeableViews from '../../Components/SwipeableViews';
+import SwipeableDrawer from '@mui/material/SwipeableDrawer';
+import TimeTable from './timetable'
+import CollectList from './collectList'
+import QueryPage from './query'
+import Setting from './setting'
+import { fetchDatabase } from '../../Redux/Actions/index'
+
+const styles = theme => ({
+    root: {
+        height: `calc( 100vh - 130px )`
+    },
+    gridout: {
+        height: `100%`
+    },
+    grid: {
+        height: `100%`
+    },
+    paper: {
+        height: `100%`
+    },
+    switchView: {
+        height: `calc( 100% - 48px )`,
+        '& > div': {
+            height: `100%`,
+        }
+    },
+    switchTab: {
+        height: `100%`,
+    },
+    mobileRoot: {
+        minHeight: `calc( 100vh - 120px )`,
+        paddingBottom: 70
+    },
+    nav: {
+        position: 'fixed',
+        bottom: 0,
+        marginBottom: 50,
+        width: '100vw'
+    }
+})
+
+function TabPanel(props) {
+    const { children, value, index, ...other } = props;
+
+    return (
+        <div
+            role="tabpanel"
+            id={`full-width-tabpanel-${index}`}
+            aria-labelledby={`full-width-tab-${index}`}
+            {...other}
+        >
+            {children}
+        </div>
+    );
+}
+
+
+function a11yProps(index) {
+    return {
+        id: `full-width-tab-${index}`,
+        'aria-controls': `full-width-tabpanel-${index}`,
+    };
+}
+
+class Index extends React.Component {
+    constructor(props) {
+        super(props)
+        this.state = {
+            tabIndex: 0,
+            selectCourses: {},
+            mobileIndex: props.semester === undefined ? 0 : 2,
+            mobileSetting: false
+        }
+        this.handleTabSwitch = this.handleTabSwitch.bind(this)
+        this.handleTabIndexChange = this.handleTabIndexChange.bind(this)
+    }
+
+    componentDidMount() {
+        this.props.fetchDatabase()
+    }
+
+    handleTabSwitch(event, newValue) {
+        this.setState({ tabIndex: newValue })
+    }
+    handleTabIndexChange(index) {
+        this.setState({ tabIndex: index })
+    }
+
+    render() {
+        const { classes } = this.props
+        const { tabIndex, mobileIndex, mobileSetting } = this.state
+        return (
+            <React.Fragment>
+                <Hidden lgDown>
+                    <Setting semester={this.props.semester} />
+                    <Container maxWidth={false} className={classes.root}>
+                        <Grid container spacing={2} className={classes.gridout}>
+                            <Grid item xs={12} lg={4} className={classes.grid}>
+                                <Paper className={classes.paper}>
+                                    <Tabs
+                                        value={tabIndex}
+                                        textColor="primary"
+                                        variant="fullWidth"
+                                        onChange={this.handleTabSwitch}
+                                    >
+                                        <Tab label="搜尋" {...a11yProps(0)} />
+                                        <Tab label="收藏" {...a11yProps(0)} />
+                                    </Tabs>
+                                    <SwipeableViews
+                                        className={classes.switchView}
+                                        index={tabIndex}
+                                        onChangeIndex={this.handleTabIndexChange}
+                                    >
+                                        <TabPanel className={classes.switchTab} value={tabIndex} index={0}>
+                                            <QueryPage />
+                                        </TabPanel>
+                                        <TabPanel className={classes.switchTab} value={tabIndex} index={1}>
+                                            <CollectList semester={this.props.semester} />
+                                        </TabPanel>
+                                    </SwipeableViews>
+                                </Paper>
+                            </Grid>
+                            <Grid item xs={12} lg={8} className={classes.grid}>
+                                <Paper className={classes.paper}>
+                                    <TimeTable semester={this.props.semester} />
+                                </Paper>
+                            </Grid>
+                        </Grid>
+                    </Container>
+                </Hidden>
+                <Hidden lgUp>
+                    <div className={classes.mobileRoot} style={{ backgroundColor: 'white' }}>
+                        {mobileIndex === 0 && <QueryPage />}
+                        {mobileIndex === 1 && <CollectList semester={this.props.semester} />}
+                        {mobileIndex === 2 &&
+                            <TimeTable 
+                                semester={this.props.semester}
+                                changeTabIndex={(newIndex) => this.setState({ mobileIndex: newIndex })}
+                            />}
+                        <BottomNavigation
+                            value={mobileIndex}
+                            onChange={(event, newValue) => {
+                                if (newValue !== 3)
+                                    this.setState({ mobileIndex: newValue })
+                            }}
+                            showLabels
+                            className={classes.nav}
+                        >
+                            <BottomNavigationAction label="搜尋" icon={<SearchIcon />} />
+                            <BottomNavigationAction label="收藏" icon={<FavoriteIcon />} />
+                            <BottomNavigationAction label="課表" icon={<DateRangeIcon />} />
+                            <BottomNavigationAction label="設定" icon={<SettingsIcon />} onClick={() => this.setState({ mobileSetting: true })} />
+                        </BottomNavigation>
+                        <SwipeableDrawer
+                            anchor="right"
+                            open={mobileSetting}
+                            onClose={() => this.setState({ mobileSetting: false })}
+                            onOpen={() => this.setState({ mobileSetting: true })}
+                        >
+                            <Setting mobile semester={this.props.semester} />
+                        </SwipeableDrawer>
+                    </div>
+                </Hidden>
+            </React.Fragment >
+        );
+    }
+}
+
+const mapStateToProps = (state) => ({
+})
+
+const mapDispatchToProps = (dispatch, ownProps) => ({
+    fetchDatabase: () => dispatch(fetchDatabase(ownProps.semester))
+})
+
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(Index, styles))
