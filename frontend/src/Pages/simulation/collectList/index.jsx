@@ -49,6 +49,8 @@ class CollectList extends React.Component {
         this.handleChange = this.handleChange.bind(this)
     }
 
+    closeDialog = () => this.setState({ customOpen: false, editing: null })
+
     handleChange(key) {
         return (e) => {
             this.setState({
@@ -61,7 +63,7 @@ class CollectList extends React.Component {
         const { classes, courseIds, allCourses, removeCourse, timetableIds, setTimetableVisible,
             addCustom, updateCustom, removeCustom } = this.props
         const { filter, customOpen, editing } = this.state
-        const typeOrder = ['必修', '選修', '通識', '體育', '外語', '軍訓']
+        const typeOrder = ['必修', '選修', '通識', '體育', '外語', '軍訓', '自訂']
         return (
             <div className={classes.root}>
                 <div className={classes.filter}>
@@ -144,12 +146,10 @@ class CollectList extends React.Component {
                 <CustomCourseDialog
                     open={customOpen}
                     initial={editing}
-                    onClose={() => this.setState({ customOpen: false, editing: null })}
-                    onSubmit={(course) => {
-                        const done = () => this.setState({ customOpen: false, editing: null })
-                        return (editing ? updateCustom(editing.id, course) : addCustom(course))
-                            .then(done)
-                    }}
+                    onClose={this.closeDialog}
+                    onSubmit={(course) =>
+                        (editing ? updateCustom(editing.id, course) : addCustom(course))
+                            .then(this.closeDialog)}
                 />
             </div>
         );

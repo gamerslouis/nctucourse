@@ -1,16 +1,12 @@
-from rest_framework import serializers
-
 import math
+
+from rest_framework import serializers
 
 from .models import SimCollect, SimCustomCourse
 
 
 def max_length(model, field):
     return model._meta.get_field(field).max_length
-
-
-def _max_length(field):
-    return max_length(SimCollect, field)
 
 
 def semester_of(course_id):
@@ -20,11 +16,11 @@ def semester_of(course_id):
 
 class CourseCollectSerializer(serializers.Serializer):
     # max_length mirrors the model: MySQL/MariaDB raise DataError (500) when exceeded
-    course_id = serializers.CharField(max_length=_max_length('course_id'))
+    course_id = serializers.CharField(max_length=max_length(SimCollect, 'course_id'))
     visible = serializers.BooleanField()
 
     def validate_course_id(self, value):
-        if len(semester_of(value)) > _max_length('semester'):
+        if len(semester_of(value)) > max_length(SimCollect, 'semester'):
             raise serializers.ValidationError('invalid semester prefix')
         return value
 

@@ -50,7 +50,9 @@ const CustomCourseDialog = ({ open, initial, onClose, onSubmit }) => {
     const timeOk = isValidTime(form.time)
     // "-" and "," are separators inside a course's time string
     const roomOk = !/[-,]/.test(form.room)
-    const canSubmit = form.name.trim() !== '' && timeOk && roomOk && !submitting
+    // the API accepts 0-99 credits
+    const creditOk = form.credit === '' || (Number(form.credit) >= 0 && Number(form.credit) <= 99)
+    const canSubmit = form.name.trim() !== '' && timeOk && roomOk && creditOk && !submitting
 
     const set = (key) => (evt) => setForm({ ...form, [key]: evt.target.value })
 
@@ -91,7 +93,8 @@ const CustomCourseDialog = ({ open, initial, onClose, onSubmit }) => {
                     error={!roomOk}
                     helperText={roomOk ? null : '地點不能包含「-」或「,」'} />
                 <TextField fullWidth margin="dense" variant="standard" label="學分（選填）" type="number"
-                    value={form.credit} onChange={set('credit')} />
+                    value={form.credit} onChange={set('credit')}
+                    error={!creditOk} helperText={creditOk ? null : '學分需介於 0 到 99'} />
 
                 <Typography variant="caption" color="text.secondary"
                     sx={{ display: 'block', mt: 1.5 }}>顏色</Typography>

@@ -163,7 +163,8 @@ const CourseTypeEditor = ({
                 </TableRow>
             </TableHead>
             <TableBody>
-                {Array.from(courseIds).map((courseId) => (
+                {/* custom courses carry their own colour, not a course type */}
+                {Array.from(courseIds).filter((courseId) => !allCourses[courseId].custom).map((courseId) => (
                     <TableRow key={courseId}>
                         <TableCell>{allCourses[courseId].cos_cname}</TableCell>
                         <TableCell>

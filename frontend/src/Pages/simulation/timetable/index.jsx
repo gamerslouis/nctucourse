@@ -172,6 +172,7 @@ class TimeTable extends React.Component {
     render() {
         const { showWeekend, extendTimetable, classes, hideOverflowText, showRoomCode, newTimeCode } = this.props
         let [courseClasses, credits, hours] = this.makeCourseClasses()
+        const menuCustom = (this.props.allCourses[this.state.menuTarget] || {}).custom
         let titles = newTimeCode ? ['M', 'T', 'W', 'R', 'F'] : ['一', '二', '三', '四', '五']
         if (showWeekend) titles = titles.concat(newTimeCode ? ['S', 'U'] : ['六', '日'])
 
@@ -179,7 +180,7 @@ class TimeTable extends React.Component {
             <div className={classes.tableContainer}>
                 { this.props.semester && <Typography variant="h4">歷年課程：{this.props.semester}</Typography>}
                 <div style={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-                    <Typography>總計: {credits}學分/{hours}小時</Typography>
+                    <Typography>總計: {Math.round(credits * 100) / 100}學分/{hours}小時</Typography>
                     <Button href={`/simulation/export/?sem=${this.props.semester}`} style={{display: "inline", "float": "right"}}>匯出課表</Button>
                 </div>
                 <table className={classes.table} border={1} id="timetable">
@@ -222,20 +223,18 @@ class TimeTable extends React.Component {
                 {this.state.menuTargetIsCourse &&
                     <MenuItem onClick={() => {
                         this.closeMenu()
-                        const custom = (this.props.allCourses[this.state.menuTarget] || {}).custom
-                        custom ? this.props.updateCustom(custom.id, { visible: false })
+                        menuCustom ? this.props.updateCustom(menuCustom.id, { visible: false })
                             : this.props.setTimetableVisible(this.state.menuTarget, false)
                     }}>隱藏</MenuItem>
                 }
                 {this.state.menuTargetIsCourse &&
                     <MenuItem onClick={() => {
                         this.closeMenu()
-                        const custom = (this.props.allCourses[this.state.menuTarget] || {}).custom
-                        custom ? this.props.removeCustom(custom.id)
+                        menuCustom ? this.props.removeCustom(menuCustom.id)
                             : this.props.removeCourse(this.state.menuTarget)
                     }}>移除</MenuItem>
                 }
-                {this.state.menuTargetIsCourse && !(this.props.allCourses[this.state.menuTarget] || {}).custom &&
+                {this.state.menuTargetIsCourse && !menuCustom &&
                     <MenuItem onClick={() => {
                         this.closeMenu()
                         window.open(makeInfoPageUrl(this.state.menuTarget))

@@ -478,32 +478,25 @@ export const customCourseToCourse = (c) => ({
     custom: c,
 });
 
-export const isCustomCourseId = (courseId) =>
+const isCustomCourseId = (courseId) =>
     typeof courseId === "string" && courseId.startsWith(CUSTOM_PREFIX);
 
+const stripCustom = (ids) => new Set([...ids].filter((id) => !isCustomCourseId(id)));
+
 const mergeCustomCourses = (dispatch, getState, list) => {
-    const courses = { ...getState().courseSim.database.courses };
+    const { courseSim } = getState();
+    const courses = { ...courseSim.database.courses };
     // drop the previous generation before merging, so edits and deletes stick
     for (const id of Object.keys(courses)) {
         if (isCustomCourseId(id)) delete courses[id];
     }
+    const collect = stripCustom(courseSim.collect.courseIds);
+    const timetable = stripCustom(courseSim.timetable.courseIds);
     for (const c of list) {
         const course = customCourseToCourse(c);
         courses[course.cos_id] = course;
-    }
-    const collect = new Set(
-        [...getState().courseSim.collect.courseIds].filter(
-            (id) => !isCustomCourseId(id)
-        )
-    );
-    const timetable = new Set(
-        [...getState().courseSim.timetable.courseIds].filter(
-            (id) => !isCustomCourseId(id)
-        )
-    );
-    for (const c of list) {
-        collect.add(CUSTOM_PREFIX + c.id);
-        if (c.visible) timetable.add(CUSTOM_PREFIX + c.id);
+        collect.add(course.cos_id);
+        if (c.visible) timetable.add(course.cos_id);
     }
     // one render for all three stores, so no consumer ever sees an id
     // whose course has already been dropped (or not yet added)
