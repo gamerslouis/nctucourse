@@ -1,5 +1,5 @@
 import React from 'react';
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { makeStyles } from 'tss-react/mui';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -8,6 +8,7 @@ import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
 import GradeIcon from '@mui/icons-material/Grade';
 import { makeInfoPageUrl, origin_time_key_to_new } from '../Util/dataUtil/course'
+import { canHover, cancelHoverCourse, hoverCourse } from '../Redux/Actions/index'
 import { CourseTypeColorMap } from '../Util/style'
 
 
@@ -68,7 +69,25 @@ const CourseListItem = (props) => {
     let realOnClick
     if (!onClick) realOnClick = (courseId) => { if (!course.custom) window.open(makeInfoPageUrl(courseId)) }
     else { realOnClick = onClick }
-    return (<ListItem disablePadding secondaryAction={actions}
+    const dispatch = useDispatch()
+    const hovering = React.useRef(false)
+    // removing an item from under the cursor unmounts it without a mouseleave
+    React.useEffect(() => () => {
+        if (hovering.current) dispatch(cancelHoverCourse())
+    }, [dispatch])
+    // on the <li> rather than the button, which the secondaryAction sits beside, so moving onto the
+    // action buttons keeps the preview
+    const hoverProps = canHover ? {
+        onMouseEnter: () => {
+            hovering.current = true
+            dispatch(hoverCourse(course.cos_id))
+        },
+        onMouseLeave: () => {
+            hovering.current = false
+            dispatch(cancelHoverCourse())
+        },
+    } : {}
+    return (<ListItem disablePadding secondaryAction={actions} {...hoverProps}
         className={multiAction === 2 ? classes.twoAction : multiAction === 3 ? classes.threeAction : undefined}
     >
         <ListItemButton dense onClick={e => realOnClick(course.cos_id)}>
