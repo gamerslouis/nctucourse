@@ -17,6 +17,11 @@
 **/.pytest_cache/
 **/.mypy_cache/
 **/.coverage*
+**/.tox/
+**/.hypothesis/
+**/.ruff_cache/
+**/*.pid
+**/.DS_Store
 **/htmlcov/
 **/media/
 backend/static/

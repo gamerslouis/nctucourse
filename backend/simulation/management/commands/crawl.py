@@ -9,10 +9,6 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
-# Top-level modules of the crawler directory. They import each other by bare name
-# (`import api`, `from utils import ...`), and `utils` collides with backend/utils.
-CRAWLER_MODULES = ('main', 'api', 'fetch', 'build_simdata', 'utils')
-
 
 def find_crawler_dir():
     """The crawler sources: ../crawler in the repo checkout, ./crawler in the Docker image."""
@@ -31,14 +27,17 @@ def crawler_imports(crawler_dir):
     crawler dir goes first on sys.path and any same-named modules are set aside only while
     importing; the crawler keeps its own references, the backend's modules are restored.
     """
+    # The crawler's modules import each other by bare name (`import api`, `from utils import ...`)
+    # and `utils` collides with backend/utils.
+    names = [f[:-3] for f in os.listdir(crawler_dir) if f.endswith('.py') and f != '__init__.py']
     saved_path = list(sys.path)
-    saved_modules = {n: sys.modules.pop(n) for n in CRAWLER_MODULES if n in sys.modules}
+    saved_modules = {n: sys.modules.pop(n) for n in names if n in sys.modules}
     sys.path.insert(0, crawler_dir)
     importlib.invalidate_caches()
     try:
         yield
     finally:
-        for n in CRAWLER_MODULES:
+        for n in names:
             sys.modules.pop(n, None)
         sys.modules.update(saved_modules)
         sys.path[:] = saved_path

@@ -23,11 +23,12 @@ ENV DJANGO_SETTINGS_MODULE=nctucourse.settings.production
 # copy only the dependencies installation from the 1st stage image
 COPY --from=builder /home/app/.venv /home/app/.venv
 COPY backend/ /home/app/
-# crawler sources (run via `python manage.py crawl`); the root .dockerignore keeps out crawler/storage etc.
-COPY crawler/ /home/app/crawler/
 WORKDIR /home/app
 
 RUN python manage.py collectstatic --noinput --clear
+
+# crawler sources, run via `python manage.py crawl` (after collectstatic so crawler edits keep that layer cached)
+COPY crawler/ /home/app/crawler/
 
 EXPOSE 8000
 CMD ["gunicorn", "--workers=4", "--error-logfile", "-", "--access-logfile", "-", "--bind=0.0.0.0:8000", "nctucourse.wsgi"]
