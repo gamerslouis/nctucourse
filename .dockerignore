@@ -22,6 +22,8 @@
 **/.ruff_cache/
 **/*.pid
 **/.DS_Store
+**/local_settings.py
+**/.vscode/
 **/htmlcov/
 **/media/
 backend/static/

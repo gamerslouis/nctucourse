@@ -26,6 +26,7 @@ def crawler_imports(crawler_dir):
     The crawler's `utils` would otherwise be shadowed by (or shadow) backend/utils, so the
     crawler dir goes first on sys.path and any same-named modules are set aside only while
     importing; the crawler keeps its own references, the backend's modules are restored.
+    This assumes the crawler only imports its own modules at top level (no in-function imports).
     """
     # The crawler's modules import each other by bare name (`import api`, `from utils import ...`)
     # and `utils` collides with backend/utils.
