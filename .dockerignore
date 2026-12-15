@@ -1,0 +1,31 @@
+# Build context is the repo root (docker build -f backend/Dockerfile .).
+# Allowlist: ignore everything, then re-include what the backend image needs.
+*
+
+!backend/
+!crawler/*.py
+
+# Never in the image, even inside re-included dirs
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/.env
+**/*.sqlite3
+**/*.db
+**/*.log
+**/.pytest_cache/
+**/.mypy_cache/
+**/.coverage*
+**/htmlcov/
+**/media/
+backend/static/
+
+# e2e-only settings (used from source by the Playwright harness, never in the image)
+backend/nctucourse/settings/e2e.py
+backend/nctucourse/settings/e2e_urls.py
+# tests are not shipped
+backend/tests/
+
+# crawler dev helpers, not needed to crawl
+crawler/simpleserver.py
