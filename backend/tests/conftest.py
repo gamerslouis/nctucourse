@@ -53,3 +53,9 @@ def csrf_client_a(csrf_enforced, user):
 def post_json(client, url, payload, method='post', **extra):
     body = payload if isinstance(payload, (str, bytes)) else json.dumps(payload)
     return getattr(client, method)(url, data=body, content_type='application/json', **extra)
+
+
+def seed_collects(user, sem, n):
+    from simulation.models import SimCollect
+    for i in range(n):
+        SimCollect.objects.create(user=user, course_id=f'{sem}_{i}', semester=sem)

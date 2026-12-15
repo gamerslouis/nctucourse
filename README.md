@@ -89,12 +89,36 @@ Require Node.js >= 22.12 (CI uses 24), [pnpm](https://pnpm.io/) 11 (`corepack en
    ```
 
 6. Start crawler to collect course data
+
+   本機開發：
    ```
    cd nctucourse/backend
    uv sync
    cd ../crawler
-   uv run --project ../backend python main.py -s 1102 -t course
+   uv run --project ../backend python main.py -s 1102 --storage storage -o result.json
    ```
+   省略 `-s` 時會自動偵測目前學期。結果寫在 `--storage` 底下（`<學期>/<時間戳>/all.json`），`-o` 是給資料庫更新用的摘要檔。
+   要把結果登記進資料庫（建立／更新學期對應，並刪除已不存在課程的收藏）：
+   ```
+   cd ../backend
+   uv run python manage.py updatesem ../crawler/result.json     # 一次刪除超過 20 門課時需加 -f
+   ```
+   或是一個指令完成爬取加更新：`uv run python manage.py crawl --storage ../crawler/storage -s 1102`。
+
+### Production：用 backend image 執行 crawler
+backend image 內含 crawler，不需要 clone 原始碼或在主機安裝 Python。`python manage.py crawl` 會執行 crawler，成功後套用與 `updatesem` 完全相同的更新邏輯；crawler 失敗（沒有產生結果）時會以非 0 結束。
+```
+docker run --rm --network <network> \
+  -v <env file>:/home/app/.env:ro \
+  -v <storage dir>:/storage \
+  ghcr.io/gamerslouis/nctucourse_backend:<version> \
+  python manage.py crawl --storage /storage
+```
+- `--storage`（必填）：爬取結果的存放目錄，通常就是提供給前端的課程資料目錄。
+- `-s/--semester`：指定學期，預設自動偵測目前學期。
+- `-f/--force`：同 `updatesem`，允許一次刪除超過 20 門課的收藏。
+- container 以 uid 1000 執行，所以主機上的 storage 目錄必須可被 uid 1000 寫入（`chown 1000 <storage dir>`），或加上 `-u 0` 以 root 執行。
+- 資料庫連線等設定與網站本身相同（`.env` / 環境變數），container 需連得到資料庫（`--network`）。
 
 ## Security audit
 CI (the backend/frontend/e2e workflows) fails on known CVEs in locked dependencies. Run the same scans locally:
@@ -117,7 +141,9 @@ git push origin v1.2.3
 ```
 產出：
 - GitHub Release `v1.2.3`（自動產生 release notes），附件 `build.tar.gz`（前端建置結果，解開後為 `build/` 目錄）。
-- 後端 Docker image（linux/amd64）發布到 GitHub Container Registry：`ghcr.io/gamerslouis/nctucourse_backend:1.2.3`、`:1.2`、`:latest`，以及 `:sha-<短 commit>`。`latest` 只會在非 prerelease 的版本 tag（如 `v1.2.3`，不含 `v1.2.3-rc1`）時更新。
+- 後端 Docker image（linux/amd64，build context 為 repo 根目錄、使用 `backend/Dockerfile`，內含 `crawler/` 的 Python 原始碼，見上方「用 backend image 執行 crawler」）發布到 GitHub Container Registry：`ghcr.io/gamerslouis/nctucourse_backend:1.2.3`、`:1.2`、`:latest`，以及 `:sha-<短 commit>`。`latest` 只會在非 prerelease 的版本 tag（如 `v1.2.3`，不含 `v1.2.3-rc1`）時更新。
+
+本機建置 image（須在 repo 根目錄執行）：`docker build -f backend/Dockerfile -t nctucourse_backend .`
 
 取得 image：
 ```

@@ -5,10 +5,12 @@ on:
     branches: [master]
     paths:
       - 'backend/**'
+      - 'crawler/**'
       - '.github/workflows/backend.yml'
   pull_request:
     paths:
       - 'backend/**'
+      - 'crawler/**'
       - '.github/workflows/backend.yml'
 
 permissions:

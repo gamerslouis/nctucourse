@@ -6,6 +6,8 @@ from django.core.management.base import CommandError
 
 from simulation.models import SemesterCoursesMapping, SimCollect
 
+from .conftest import seed_collects as seed
+
 pytestmark = pytest.mark.django_db
 
 
@@ -16,11 +18,6 @@ def crawl(tmp_path):
         p.write_text(json.dumps({'semester': semester, 'semesterDataFile': file, 'courseIds': list(ids)}))
         return str(p)
     return make
-
-
-def seed(user, sem, n):
-    for i in range(n):
-        SimCollect.objects.create(user=user, course_id=f'{sem}_{i}', semester=sem)
 
 
 def test_creates_mapping(crawl):
